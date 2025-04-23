@@ -1,6 +1,4 @@
-# BTP Game Zone 
-
-
+# BTP Game Management 
 
 ## Getting started
 
