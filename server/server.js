@@ -1,9 +1,9 @@
-const express = require("express");
+import express, { json } from "express";
 const app = express();
 const port = 3000;
 
 // Middleware to handle JSON requests
-app.use(express.json());
+app.use(json());
 
 // Example route
 app.get("/", (req, res) => {

@@ -16,5 +16,9 @@ const pool = new Pool({
   ssl: isProduction ? { rejectUnauthorized: false } : false,
 });
 
-export function query(text, params) { return pool.query(text, params); }
-export function end() { return pool.end(); }
+export function query(text, params) {
+  return pool.query(text, params);
+}
+export function end() {
+  return pool.end();
+}
