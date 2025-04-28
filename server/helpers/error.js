@@ -1,4 +1,5 @@
 import { logger } from "../utils/logger";
+
 class ErrorHandler extends Error {
   constructor(statusCode, message) {
     super();
@@ -18,7 +19,5 @@ const handleError = (err, req, res, next) => {
   });
   next();
 };
-export default {
-  ErrorHandler,
-  handleError,
-};
+
+export { ErrorHandler, handleError };
