@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-// import routes from "./routes";
+import routes from "./routes";
 import unknownEndpoint from "./middlewares/unknownEndpoint.js";
 import { handleError } from "./helpers/error.js";
 
