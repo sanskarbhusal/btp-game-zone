@@ -1,4 +1,5 @@
-require("dotenv").config();
+import dotenv from 'dotenv';
+dotenv.config();
 import { Pool } from "pg";
 
 const isProduction = process.env.NODE_ENV === "production";
@@ -22,3 +23,5 @@ export function query(text, params) {
 export function end() {
   return pool.end();
 }
+
+export default pool;

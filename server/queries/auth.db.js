@@ -15,7 +15,7 @@ export const isValidTokenDb = async ({ token, email, currentDate }) => {
 
 export const createResetTokenDb = async ({ email, expireDate, fpSalt }) => {
   await pool.query(
-    "INSERT INTO reset_tokens (email, expiration, token) VALUES ($1, $2, $3)",
+    "INSERT INTO reset_tokens (email, expires_at, token) VALUES ($1, $2, $3)",
     [email, expireDate, fpSalt],
   );
 

@@ -11,6 +11,6 @@ export const createAccount = async (req, res) => {
   });
   res.status(201).json({
     token,
-    user,
+    user
   });
 };

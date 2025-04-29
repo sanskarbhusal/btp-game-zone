@@ -37,8 +37,9 @@ class AuthService {
         }
 
         const newUser = await createUserDb({
-          ...user,
-          password: hashedPassword,
+          email,
+          username,
+          password_hash: hashedPassword,
         });
 
         const token = await this.signToken({
