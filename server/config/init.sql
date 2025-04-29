@@ -14,12 +14,12 @@ CREATE TABLE users (
 );
 
 -- Create refresh_tokens table
-CREATE TABLE refresh_tokens (
-    token_id SERIAL PRIMARY KEY,                    
-    token_hash VARCHAR(255) NOT NULL,                
-    is_expired BOOLEAN DEFAULT FALSE NOT NULL,                      
+CREATE TABLE reset_tokens (
+    id SERIAL PRIMARY KEY NOT NULL,
+    email CHARACTER VARYING NOT NULL,                  
+    token CHARACTER VARYING NOT NULL,                
+    is_used BOOLEAN DEFAULT FALSE NOT NULL,                      
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,   
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,  
-    user_id INT NOT NULL,                            
-    FOREIGN KEY (user_id) REFERENCES users(id)      
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    expires_at TIMESTAMP WITHOUT TIME ZONE,      
 );
