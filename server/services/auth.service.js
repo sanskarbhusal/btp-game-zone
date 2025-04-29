@@ -31,4 +31,19 @@ class AuthService {
       throw new ErrorHandler(500, error.message);
     }
   }
+
+  async verifyResetToken(token, email) {
+    try {
+      await deleteResetTokenDb(currentDate);
+      const isTokenValid = await isValidTokenDb({
+        token,
+        email,
+        currentDate,
+      });
+
+      return isTokenValid;
+    } catch (error) {
+      throw new ErrorHandler(error.statusCode || 500, error.message);
+    }
+  }
 }
