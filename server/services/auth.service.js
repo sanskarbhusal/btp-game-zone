@@ -20,6 +20,18 @@ import validateUser from "../helpers/validateUser.js";
 let currentDate = moment().format();
 
 class AuthService {
+  async generateRefreshToken(data) {
+    const payload = await this.verifyRefreshToken(data);
+
+    const token = await this.signToken(payload);
+    const refreshToken = await this.signRefreshToken(payload);
+
+    return {
+      token,
+      refreshToken,
+    };
+  }
+
   async verifyRefreshToken(token) {
     try {
       const payload = jwt.verify(token, process.env.REFRESH_SECRET);
