@@ -46,4 +46,13 @@ class AuthService {
       throw new ErrorHandler(error.statusCode || 500, error.message);
     }
   }
+
+  async signToken(data) {
+    try {
+      return jwt.sign(data, process.env.SECRET, { expiresIn: "18h" });
+    } catch (error) {
+      logger.error(error);
+      throw new ErrorHandler(500, "An error occurred");
+    }
+  }
 }
