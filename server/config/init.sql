@@ -21,5 +21,5 @@ CREATE TABLE reset_tokens (
     is_used BOOLEAN DEFAULT FALSE NOT NULL,                      
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,   
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    expires_at TIMESTAMP WITHOUT TIME ZONE,      
+    expires_at TIMESTAMP WITHOUT TIME ZONE    
 );
