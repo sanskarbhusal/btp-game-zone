@@ -1,0 +1,2 @@
+Run the following script to migrate database tables:
+psql -h <HOSTNAME> -U <USERNAME> -d <DATABASE_NAME> -f <init.sql file path> 

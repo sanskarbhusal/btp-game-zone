@@ -17,7 +17,7 @@ CREATE TABLE users (
 CREATE TABLE refresh_tokens (
     token_id SERIAL PRIMARY KEY,                    
     token_hash VARCHAR(255) NOT NULL,                
-    is_expired BOOLEAN NOT NULL,                      
+    is_expired BOOLEAN DEFAULT FALSE NOT NULL,                      
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,   
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,  
     user_id INT NOT NULL,                            
