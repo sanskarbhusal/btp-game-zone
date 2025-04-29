@@ -18,9 +18,24 @@ export const createUserDb = async ({ username, email, password_hash }) => {
 };
 
 export const getUserByIdDb = async (id) => {
+  const { rows: user } = await pool.query("SELECT * FROM users WHERE id = $1", [
+    id,
+  ]);
+  return user[0];
+};
+
+export const getUserByUsernameDb = async (username) => {
   const { rows: user } = await pool.query(
-    "SELECT * FROM users WHERE id = $1",
-    [id],
+    "SELECT * FROM users WHERE LOWER(username) = LOWER($1)",
+    [username],
+  );
+  return user[0];
+};
+
+export const getUserByEmailDb = async (email) => {
+  const { rows: user } = await pool.query(
+    "SELECT * FROM users WHERE LOWER(email) = LOWER($1)",
+    [email],
   );
   return user[0];
 };
