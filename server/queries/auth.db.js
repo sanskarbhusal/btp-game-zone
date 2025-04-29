@@ -32,7 +32,7 @@ export const setTokenStatusDb = async (email) => {
 };
 
 export const deleteResetTokenDb = async (currentDate) => {
-  await pool.query('DELETE FROM reset_tokens WHERE expires_at <= $1', [
+  await pool.query("DELETE FROM reset_tokens WHERE expires_at <= $1", [
     currentDate,
   ]);
 
