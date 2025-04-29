@@ -1,22 +1,25 @@
--- Create Users table
-CREATE TABLE Users (
-    id SERIAL PRIMARY KEY,
-    username VARCHAR(50)  UNIQUE,
-    Email VARCHAR(100) NOT NULL UNIQUE,
-    PasswordHash VARCHAR(255) NOT NULL,
-    Gender ENUM('male', 'female', 'others'),
-    DateOfBirth DATE,
-    CreatedAt TIMESTAMP DEFAULT NOT NULL CURRENT_TIMESTAMP,
-    UpdatedAt TIMESTAMP DEFAULT NOT NULL CURRENT_TIMESTAMP
+-- Create ENUM type for gender
+CREATE TYPE gender_type AS ENUM ('male', 'female', 'others');
+
+-- Create users table
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,                           
+    username VARCHAR(50) UNIQUE,                     
+    email VARCHAR(100) NOT NULL UNIQUE,              
+    password_hash VARCHAR(255) NOT NULL,             
+    gender gender_type,                           
+    date_of_birth DATE,                              
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,  
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP   
 );
 
--- Create RefreshTokens table
-CREATE TABLE RefreshTokens (
-    TokenID SERIAL PRIMARY KEY,
-    TokenHash VARCHAR(255) NOT NULL,
-    isExpires boolean NOT NULL,
-    CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    UpdatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    UserID INT NOT NULL,
-    FOREIGN KEY (UserID) REFERENCES Users(UserID)
+-- Create refresh_tokens table
+CREATE TABLE refresh_tokens (
+    token_id SERIAL PRIMARY KEY,                    
+    token_hash VARCHAR(255) NOT NULL,                
+    is_expired BOOLEAN NOT NULL,                      
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,   
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,  
+    user_id INT NOT NULL,                            
+    FOREIGN KEY (user_id) REFERENCES users(id)      
 );
