@@ -1,15 +1,9 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import crypto from "crypto";
 import moment from "moment";
 import { logger } from "../utils/logger.js";
 import { ErrorHandler } from "../helpers/error.js";
-import {
-  setTokenStatusDb,
-  createResetTokenDb,
-  deleteResetTokenDb,
-  isValidTokenDb,
-} from "../queries/auth.db.js";
+import { deleteResetTokenDb, isValidTokenDb } from "../queries/auth.db.js";
 import {
   getUserByEmailDb,
   getUserByUsernameDb,
@@ -20,6 +14,58 @@ import validateUser from "../helpers/validateUser.js";
 let currentDate = moment().format();
 
 class AuthService {
+  async signUp(user) {
+    try {
+      const { password, email, username } = user;
+      if (!email || !password || !username) {
+        throw new ErrorHandler(401, "all fields required");
+      }
+
+      if (validateUser(email, password)) {
+        const salt = await bcrypt.genSalt();
+        const hashedPassword = await bcrypt.hash(password, salt);
+
+        const userByEmail = await getUserByEmailDb(email);
+        const userByUsername = await getUserByUsernameDb(username);
+
+        if (userByEmail) {
+          throw new ErrorHandler(401, "email taken already");
+        }
+
+        if (userByUsername) {
+          throw new ErrorHandler(401, "username taken already");
+        }
+
+        const newUser = await createUserDb({
+          ...user,
+          password: hashedPassword,
+        });
+
+        const token = await this.signToken({
+          id: newUser.id,
+        });
+
+        const refreshToken = await this.signRefreshToken({
+          id: newUser.id,
+        });
+
+        return {
+          token,
+          refreshToken,
+          user: {
+            id: newUser.id,
+            username: newUser.username,
+            email: newUser.email,
+          },
+        };
+      } else {
+        throw new ErrorHandler(401, "Input validation error");
+      }
+    } catch (error) {
+      throw new ErrorHandler(error.statusCode || 500, error.message);
+    }
+  }
+
   async generateRefreshToken(data) {
     const payload = await this.verifyRefreshToken(data);
 
@@ -77,3 +123,5 @@ class AuthService {
     }
   }
 }
+
+export default new AuthService();
