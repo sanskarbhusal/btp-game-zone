@@ -12,3 +12,12 @@ export const isValidTokenDb = async ({ token, email, currentDate }) => {
   );
   return rows[0].exists;
 };
+
+export const setTokenStatusDb = async (email) => {
+  await pool.query("UPDATE reset_tokens SET is_used = $1 WHERE email = $2", [
+    true,
+    email,
+  ]);
+
+  return true;
+};
