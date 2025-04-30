@@ -7,6 +7,7 @@
     "start": "cross-env NODE_ENV=production node index",
     "dev": "cross-env NODE_ENV=development nodemon index --legacy-watch",
     "test": "cross-env NODE_ENV=test jest --verbose --runInBand",
+    "test:watch": "cross-env NODE_ENV=test jest --verbose --runInBand --watch",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write ."
@@ -29,7 +30,8 @@
     "nodemon": "^3.1.10",
     "pg": "^8.15.6",
     "pino": "^9.6.0",
-    "prettier": "^3.5.3"
+    "prettier": "^3.5.3",
+    "supertest": "^7.1.0"
   },
   "devDependencies": {
     "eslint-plugin-prettier": "^5.2.6"
