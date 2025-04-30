@@ -67,6 +67,44 @@ class AuthService {
     }
   }
 
+  async login(email, password) {
+    try {
+      if (!email || !password) {
+        throw new ErrorHandler(401, "all fields required");
+      }
+
+      const user = await getUserByEmailDb(email);
+      if (!user) {
+        throw new ErrorHandler(401, "Invalid credentials");
+      }
+
+      const match = await bcrypt.compare(password, user.password_hash);
+      if (!match) {
+        throw new ErrorHandler(401, "Invalid credentials");
+      }
+
+      const token = await this.signToken({
+        id: user.id,
+      });
+
+      const refreshToken = await this.signRefreshToken({
+        id: user.id,
+      });
+
+      return {
+        token,
+        refreshToken,
+        user: {
+          id: user.id,
+          username: user.username,
+          email: user.email,
+        },
+      };
+    } catch (error) {
+      throw new ErrorHandler(error.statusCode, error.message);
+    }
+  }
+
   async generateRefreshToken(data) {
     const payload = await this.verifyRefreshToken(data);
 
