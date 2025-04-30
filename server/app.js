@@ -12,7 +12,7 @@ app.use(express.json());
 
 app.use("/api", routes);
 
-app.get("/", (req, res) =>
+app.get("/", (_, res) =>
   res.send("<h1 style='text-align: center'>BTP GAME ZONE API</h1>"),
 );
 app.use(unknownEndpoint);
