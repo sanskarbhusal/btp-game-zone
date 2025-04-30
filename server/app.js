@@ -15,6 +15,10 @@ app.use("/api", routes);
 app.get("/", (_, res) =>
   res.send("<h1 style='text-align: center'>BTP GAME ZONE API</h1>"),
 );
+
+// Prevent "unknown endpoint" error for browser's automatic /favicon.ico request
+app.get("/favicon.ico", (req, res) => res.status(204).end());
+
 app.use(unknownEndpoint);
 app.use(handleError);
 
