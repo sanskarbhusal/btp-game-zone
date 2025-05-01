@@ -1,3 +1,5 @@
+
+
 document.querySelector(".signup__form").addEventListener("submit", function (e) {
     e.preventDefault();
   
@@ -23,4 +25,7 @@ document.querySelector(".signup__form").addEventListener("submit", function (e) 
   
     alert(`${mockResponse.message}\n\nToken: ${mockResponse.token}`);
   });
+
+
+
   
