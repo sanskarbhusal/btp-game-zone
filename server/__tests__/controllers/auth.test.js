@@ -70,3 +70,49 @@ describe("/api/auth/signup", () => {
     expect(res.body).toHaveProperty("status", "error");
   });
 });
+
+describe("/api/auth/login", () => {
+  beforeEach(async () => {
+    await supertest(app).post("/api/auth/signup").send({
+      email: "testuser@bajratechnologies.com",
+      password: "secretpass",
+      username: "testuser",
+    });
+  });
+
+  it("should login a user", async () => {
+    const res = await supertest(app).post("/api/auth/login").send({ 
+      email: "testuser@bajratechnologies.com",
+      password: "secretpass" 
+    });
+
+    expect(res.body).toHaveProperty("token");
+    expect(res.body).toHaveProperty("user");
+    expect(res.header).toHaveProperty("auth-token");
+    expect(res.header).toHaveProperty("set-cookie");
+    expect(res.statusCode).toBe(200);
+  });
+
+  it("should login a user", async () => {
+    const res = await supertest(app).post("/api/auth/login").send({ 
+      email: "testuser@bajratechnologies.com",
+      password: "secretpass" 
+    });
+
+    expect(res.body).toHaveProperty("token");
+    expect(res.body).toHaveProperty("user");
+    expect(res.header).toHaveProperty("auth-token");
+    expect(res.header).toHaveProperty("set-cookie");
+    expect(res.statusCode).toBe(200);
+  });
+
+  it("should return error if invalid credentials is entered", async () => {
+    const res = await supertest(app)
+      .post("/api/auth/login")
+      .send({ email: "testuser@bajratechnologies.com", password: "secretpass1" })
+      .expect(401);
+
+    expect(res.body).toHaveProperty("status", "error");
+    expect(res.body).toHaveProperty("message", "Invalid credentials");
+  });
+});
