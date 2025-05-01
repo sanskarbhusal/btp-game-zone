@@ -1,33 +1,31 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // --------------------------
-    // Configuration
-    // --------------------------
+    
     const config = {
         images: [
             {
-                src: 'assets/img1.jpg',
-                gameName: 'Cyber Adventure',
-                devName: 'Neon Studios'
+                src: '/client/assets/images/img1.jpg',
+                gameName: 'Emoji Game',
+                devName: 'Joanna Thakur'
             },
             {
-                src: 'assets/img2.jpg',
-                gameName: 'Space Odyssey',
-                devName: 'Galactic Games'
+                src: '/client/assets/images/img2.jpg',
+                gameName: 'Block Stack',
+                devName: 'Brick Builders'
             },
             {
-                src: 'assets/img3.jpg',
-                gameName: 'Dragon Quest',
-                devName: 'Fantasy Forge'
+                src: '/client/assets/images/img3.jpg',
+                gameName: 'Zombie Survival',
+                devName: 'Apocalypse Co'
             },
             {
-                src: 'assets/img4.jpg',
+                src: '/client/assets/images/img4.jpg',
                 gameName: 'Racing Legends',
                 devName: 'Speed Devils'
             },
             {
-                src: 'assets/img5.jpg',
-                gameName: 'Zombie Survival',
-                devName: 'Apocalypse Co'
+                src: '/client/assets/images/img5.jpg',
+                gameName: 'Dragon Quest',
+                devName: 'Fantasy Forge'
             }
         ],
         autoAdvance: true,
@@ -142,12 +140,9 @@ document.addEventListener('DOMContentLoaded', function() {
         
         const infoOverlay = slides[index].querySelector('.info-overlay');
         if (slideClass === 'center-slide') {
-            infoOverlay.style.transform = 'translateY(0)';
-            infoOverlay.querySelectorAll("p, button").forEach((el) => el.style.opacity = "1.0")
+            infoOverlay.style.opacity = '1';
         } else {
-            infoOverlay.style.transform = 'translateY(60%)';
-            infoOverlay.querySelectorAll("p, button").forEach((el) => el.style.opacity = "0.0")
-
+            infoOverlay.style.opacity = '0';
         }
     }
     
