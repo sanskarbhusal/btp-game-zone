@@ -44,7 +44,7 @@ export const updateUserDb = async ({ username, date_of_birth, gender, id }) => {
   const { rows } = await pool.query(
     `UPDATE users
      SET username = $1, date_of_birth = $2, gender = $3
-     WHERE user_id = $4
+     WHERE id = $4
      RETURNING id, username, date_of_birth, gender`,
     [username, date_of_birth, gender, id],
   );
