@@ -11,11 +11,10 @@
     <!-- Link to shared/global styles -->
     <link rel="stylesheet" href="/client/styles/navbar.css" />
 
-    <link rel="stylesheet" href="/client/styles/base.css">
-    <link rel="stylesheet" href="/client/styles/styles.css">
-    
-    <link rel="stylesheet" href="/client/styles/footer.css">
-   
+    <link rel="stylesheet" href="/client/styles/base.css" />
+    <link rel="stylesheet" href="/client/styles/styles.css" />
+
+    <link rel="stylesheet" href="/client/styles/footer.css" />
   </head>
 
   <body>
@@ -23,22 +22,26 @@
     <!-- Contains logo and top navigation links -->
     <div class="navbar">
       <div class="logo">
-        <img src="/client/assets/icons/burger.svg" alt="Menu">
-        <img src="/client/assets/icons/Logo.svg" alt="Logo">
+        <img src="/client/assets/icons/burger.svg" alt="Menu" />
+        <img src="/client/assets/icons/Logo.svg" alt="Logo" />
       </div>
       <div class="navbar-right">
         <div class="search-bar">
-          <input type="text" placeholder="Search">
+          <input type="text" placeholder="Search" />
           <button class="search-button">
-            <img src="/client/assets/icons/Search.svg" alt="Search Icon">
+            <img src="/client/assets/icons/Search.svg" alt="Search Icon" />
           </button>
         </div>
         <button id="login-button" class="login-button">Login</button>
         <div class="profile" id="profile-section">
-          <img src="/client/assets/icons/Logo.svg" alt="Profile" id="profile-icon">
+          <img
+            src="/client/assets/icons/Logo.svg"
+            alt="Profile"
+            id="profile-icon"
+          />
           <div class="overlay" id="overlay">
             <div class="profile-info">
-              <img src="/client/assets/icons/Logo.svg" alt="Profile Picture">
+              <img src="/client/assets/icons/Logo.svg" alt="Profile Picture" />
               <div class="details">
                 <div class="name">John Doe</div>
                 <div class="email">john.doe@example.com</div>
@@ -46,26 +49,26 @@
             </div>
             <ul class="menu">
               <li>
-                <img src="/client/assets/icons/Settings.svg" alt=""> Account Settings
+                <img src="/client/assets/icons/Settings.svg" alt="" /> Account
+                Settings
               </li>
-              <li>
-                <img src="/client/assets/icons/SignOut.svg" alt=""> Sign Out
+              <li id="signout-button">
+                <img src="/client/assets/icons/SignOut.svg" alt="" /> Sign Out
               </li>
             </ul>
           </div>
         </div>
       </div>
     </div>
-<section class="carosels">
-  <div class="game-carousel-container">
-    <div class="slider">
-        <!-- Slides will be added dynamically with JavaScript -->
-    </div>
-</div>
-<div class="dots-container"></div>
-</section>
-  
- 
+    <section class="carosels">
+      <div class="game-carousel-container">
+        <div class="slider">
+          <!-- Slides will be added dynamically with JavaScript -->
+        </div>
+      </div>
+      <div class="dots-container"></div>
+    </section>
+
     <!-- ================== SIDEBAR ================== -->
     <!-- Vertical menu with navigation items -->
     <div class="sidebar">
@@ -74,181 +77,189 @@
 
     <section class="new-games-section">
       <div class="header">
-          <h2>New Games <span class="arrow">></span></h2>
-          <div class="categories">
-              <button class="active">All</button>
-              <button>Animal Games</button>
-              <button>VR Games</button>
-              <button>Candy Crush</button>
-              <button>Race Games</button>
-              <button>Puzzle</button>
-          </div>
-      </div>
-      <div id="gamesGrid" class="games-grid">
-          <!-- Games will be dynamically injected here -->
-      </div>
-  </section>
-
-  <!-- Similar Games Section -->
-  <div class="similar-games-container">
-      <div class="similar-games-left">
-          <div class="similar-games-overlay">
-              <h1>Angry Bird Games</h1>
-              <p>Collection of all angry bird games</p>
-              <button>View Details</button>
-          </div>
-      </div>
-      <div class="similar-games-right">
-          <h2>Angry Bird <span style="color: #be263b">Games</span> ></h2>
-          <div class="similar-game-card">
-              <img src="/client/assets/images/angry_bird.png" alt="Angry Bird" />
-              <div>
-                  <h4>Ruffled Feathers: The Ultimate...</h4>
-                  <p>Robert Fox</p>
-              </div>
-          </div>
-          <div class="similar-game-card">
-              <img src="/client/assets/images/angry_bird.png" alt="Angry Bird" />
-              <div>
-                  <h4>Skyward Slingshot: The Angry A...</h4>
-                  <p>Leslie Alexander</p>
-              </div>
-          </div>
-          <div class="similar-game-card">
-              <img src="/client/assets/images/angry_bird.png" alt="Angry Bird" />
-              <div>
-                  <h4>Feathered Fury: A Bird's Quest</h4>
-                  <p>Eleanor Pena</p>
-              </div>
-          </div>
-          <div class="similar-game-card">
-              <img src="/client/assets/images/angry_bird.png" alt="Angry Bird" />
-              <div>
-                  <h4>Avian Assault: The Battle Begins</h4>
-                  <p>Jerome Bell</p>
-              </div>
-          </div>
-      </div>
-  </div>
-
-  <!-- Most Popular Games Section -->
-  <section class="game-section">
-      <div class="header">
-          <h2>Most Popular Games <span class="arrow">></span></h2>
-      </div>
-      <div class="buttons">
+        <h2>New Games <span class="arrow">></span></h2>
+        <div class="categories">
           <button class="active">All</button>
           <button>Animal Games</button>
           <button>VR Games</button>
           <button>Candy Crush</button>
           <button>Race Games</button>
           <button>Puzzle</button>
+        </div>
+      </div>
+      <div id="gamesGrid" class="games-grid">
+        <!-- Games will be dynamically injected here -->
+      </div>
+    </section>
+
+    <!-- Similar Games Section -->
+    <div class="similar-games-container">
+      <div class="similar-games-left">
+        <div class="similar-games-overlay">
+          <h1>Angry Bird Games</h1>
+          <p>Collection of all angry bird games</p>
+          <button>View Details</button>
+        </div>
+      </div>
+      <div class="similar-games-right">
+        <h2>Angry Bird <span style="color: #be263b">Games</span> ></h2>
+        <div class="similar-game-card">
+          <img src="/client/assets/images/angry_bird.png" alt="Angry Bird" />
+          <div>
+            <h4>Ruffled Feathers: The Ultimate...</h4>
+            <p>Robert Fox</p>
+          </div>
+        </div>
+        <div class="similar-game-card">
+          <img src="/client/assets/images/angry_bird.png" alt="Angry Bird" />
+          <div>
+            <h4>Skyward Slingshot: The Angry A...</h4>
+            <p>Leslie Alexander</p>
+          </div>
+        </div>
+        <div class="similar-game-card">
+          <img src="/client/assets/images/angry_bird.png" alt="Angry Bird" />
+          <div>
+            <h4>Feathered Fury: A Bird's Quest</h4>
+            <p>Eleanor Pena</p>
+          </div>
+        </div>
+        <div class="similar-game-card">
+          <img src="/client/assets/images/angry_bird.png" alt="Angry Bird" />
+          <div>
+            <h4>Avian Assault: The Battle Begins</h4>
+            <p>Jerome Bell</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Most Popular Games Section -->
+    <section class="game-section">
+      <div class="header">
+        <h2>Most Popular Games <span class="arrow">></span></h2>
+      </div>
+      <div class="buttons">
+        <button class="active">All</button>
+        <button>Animal Games</button>
+        <button>VR Games</button>
+        <button>Candy Crush</button>
+        <button>Race Games</button>
+        <button>Puzzle</button>
       </div>
       <div id="gameContainer" class="games"></div>
-  </section>
+    </section>
 
-  <!-- Top Games Section -->
-  <div class="top-games-section">
+    <!-- Top Games Section -->
+    <div class="top-games-section">
       <div class="top-games-header">
-          <h2>
-              Top Game Collections
-              <span style="font-size: 72px; position: relative; top: 12px">></span>
-          </h2>
+        <h2>
+          Top Game Collections
+          <span style="font-size: 72px; position: relative; top: 12px">></span>
+        </h2>
       </div>
       <div class="top-games-grid">
-          <!-- Left Card -->
-          <div class="top-games-highlight">
-              <div class="top-games-overlay">
-                  <button class="top-games-batch">Batch J-23-12</button>
-                  <div class="top-games-info">
-                      <h3>VR Games</h3>
-                      <p>Jacob Jones</p>
-                  </div>
-                  <div class="top-games-arrow">
-                      <span>→</span>
-                  </div>
-              </div>
+        <!-- Left Card -->
+        <div class="top-games-highlight">
+          <div class="top-games-overlay">
+            <button class="top-games-batch">Batch J-23-12</button>
+            <div class="top-games-info">
+              <h3>VR Games</h3>
+              <p>Jacob Jones</p>
+            </div>
+            <div class="top-games-arrow">
+              <span>→</span>
+            </div>
           </div>
-          <!-- Right 4 Cards (2x2 Grid) -->
-          <div class="top-games-grid-right">
-              <div class="top-games-mini">
-                  <div class="top-games-overlay">
-                      <button class="top-games-batch">Batch J-23-12</button>
-                      <div class="top-games-info">
-                          <h3>Quest Games</h3>
-                          <p>Guy Hawkins</p>
-                      </div>
-                      <div class="top-games-arrow">
-                          <span>→</span>
-                      </div>
-                  </div>
+        </div>
+        <!-- Right 4 Cards (2x2 Grid) -->
+        <div class="top-games-grid-right">
+          <div class="top-games-mini">
+            <div class="top-games-overlay">
+              <button class="top-games-batch">Batch J-23-12</button>
+              <div class="top-games-info">
+                <h3>Quest Games</h3>
+                <p>Guy Hawkins</p>
               </div>
-              <div class="top-games-mini">
-                  <div class="top-games-overlay">
-                      <button class="top-games-batch">Batch J-23-12</button>
-                      <div class="top-games-info">
-                          <h3>Best of Miracle Games</h3>
-                          <p>Albert Flores</p>
-                      </div>
-                      <div class="top-games-arrow">
-                          <span>→</span>
-                      </div>
-                  </div>
+              <div class="top-games-arrow">
+                <span>→</span>
               </div>
-              <div class="top-games-mini">
-                  <div class="top-games-overlay">
-                      <button class="top-games-batch">Batch J-23-12</button>
-                      <div class="top-games-info">
-                          <h3>Sports Games</h3>
-                          <p>Wade Warren</p>
-                      </div>
-                      <div class="top-games-arrow">
-                          <span>→</span>
-                      </div>
-                  </div>
-              </div>
-              <div class="top-games-mini">
-                  <div class="top-games-overlay">
-                      <button class="top-games-batch">Batch J-23-12</button>
-                      <div class="top-games-info">
-                          <h3>Battle Games</h3>
-                          <p>Leslie Alexander</p>
-                      </div>
-                      <div class="top-games-arrow">
-                          <span>→</span>
-                      </div>
-                  </div>
-              </div>
+            </div>
           </div>
+          <div class="top-games-mini">
+            <div class="top-games-overlay">
+              <button class="top-games-batch">Batch J-23-12</button>
+              <div class="top-games-info">
+                <h3>Best of Miracle Games</h3>
+                <p>Albert Flores</p>
+              </div>
+              <div class="top-games-arrow">
+                <span>→</span>
+              </div>
+            </div>
+          </div>
+          <div class="top-games-mini">
+            <div class="top-games-overlay">
+              <button class="top-games-batch">Batch J-23-12</button>
+              <div class="top-games-info">
+                <h3>Sports Games</h3>
+                <p>Wade Warren</p>
+              </div>
+              <div class="top-games-arrow">
+                <span>→</span>
+              </div>
+            </div>
+          </div>
+          <div class="top-games-mini">
+            <div class="top-games-overlay">
+              <button class="top-games-batch">Batch J-23-12</button>
+              <div class="top-games-info">
+                <h3>Battle Games</h3>
+                <p>Leslie Alexander</p>
+              </div>
+              <div class="top-games-arrow">
+                <span>→</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-  </div>
+    </div>
 
     <!-- ================== FOOTER ================== -->
     <footer>
       <div class="footer-container">
         <div class="footer-top">
           <div class="footer-left">
-            <img src="/client/assets/icons/Logo.svg" alt="Logo">
+            <img src="/client/assets/icons/Logo.svg" alt="Logo" />
             <span>| Mini Games</span>
           </div>
-    
+
           <div class="footer-menu">
             <a href="#">About</a>
             <a href="#">Features</a>
             <a href="#">Works</a>
             <a href="#">Support</a>
           </div>
-    
+
           <div class="footer-icons">
-            <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
-            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="#" class="youtube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="Twitter"
+              ><i class="fab fa-x-twitter"></i
+            ></a>
+            <a href="#" aria-label="Facebook"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a href="#" class="youtube" aria-label="YouTube"
+              ><i class="fab fa-youtube"></i
+            ></a>
           </div>
         </div>
-    
+
         <div class="footer-divider"></div>
-    
+
         <div class="footer-bottom">
           <div>© Copyright 2025, All Rights Reserved</div>
           <div>
