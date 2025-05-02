@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign-Up</title>
+    <link rel="stylesheet" href="/client/styles/signup.css" />
+  </head>
+  <body>
+    <section class="signup__page">
+      <div class="logo__detail">
+        <div class="logo">
+          <img src="/client/assets/icons/Logo.svg" alt="Bajra Company Logo" />
+        </div>
+        <div class="logo__divider"></div>
+        <div class="logo__name">
+          <img
+            src="/client/assets/icons/Header Text.svg"
+            alt="Name of Website"
+          />
+        </div>
+      </div>
+
+      <div class="signup">
+        <h2 class="signup__title">Sign Up</h2>
+
+        <button class="signup__google-button">
+          <img
+            src="/client/assets/icons/icons8-google.svg"
+            alt="Google Icon"
+            class="signup__google-icon"
+          />
+          Continue with Google
+        </button>
+
+        <div class="signup__separator">or use your email</div>
+
+        <form class="signup__form">
+          <div class="signup__input-group">
+            <label for="email" class="signup__label">Email</label>
+            <input
+              type="email"
+              id="email"
+              class="signup__input"
+              placeholder="example@bajratechnologies.com"
+            />
+          </div>
+
+          <div class="signup__input-group">
+            <label for="password" class="signup__label">Password</label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="password"
+                class="signup__input"
+                placeholder="Enter Password"
+              />
+              <img
+                src="/client/assets/icons/Eye.svg"
+                alt="Show Password"
+                class="eye-icon"
+              />
+            </div>
+          </div>
+
+          <div class="signup__checkbox-group">
+            <input type="checkbox" id="terms" class="signup__checkbox" />
+            <label for="terms" class="signup__terms">
+              I accept the <a href="#">Terms & Conditions</a> and
+              <a href="#">Privacy Policy</a>
+            </label>
+          </div>
+
+          <button type="submit" class="signup__submit-button">Sign Up</button>
+        </form>
+      </div>
+    </section>
+    <div class="signup__login-link">
+      Already have an account? <a href="/client/pages/login.html">Log In</a>
+    </div>
+
+    <script src="/client/scripts/api/auth/signup.js"></script>
+  </body>
+</html>
