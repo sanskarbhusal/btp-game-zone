@@ -38,8 +38,7 @@ document.querySelector(".login__form").addEventListener("submit", function (e) {
         // Save the token to localStorage
         localStorage.setItem("auth-token", data.token);
 
-        // Redirect to the homepage (or wherever you want after successful login)
-        window.location.href = "/client/index.html"; // Change '/home' to your desired URL for the home page
+        window.location.href = "/client/index.html";
       } else {
         alert(`Error: ${data.message}`);
       }

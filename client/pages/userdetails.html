@@ -5,17 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>User Details</title>
 
-    <link rel="stylesheet" href="userdetails.css" />
+    <link rel="stylesheet" href="/client/styles/userdetails.css" />
   </head>
   <body>
     <section class="user__page">
       <div class="logo__detail">
         <div class="logo">
-          <img src="../assets/Logo.svg" alt="Bajra Company Logo" />
+          <img src="/client/assets/icons/Logo.svg" alt="Bajra Company Logo" />
         </div>
         <div class="logo__divider"></div>
         <div class="logo__name">
-          <img src="../assets/Header Text.svg" alt="Name of Website" />
+          <img
+            src="/client/assets/icons/Header Text.svg"
+            alt="Name of Website"
+          />
         </div>
       </div>
 
@@ -30,7 +33,7 @@
               type="text"
               id="username"
               class="user__input"
-              placeholder="example@bajratechnologies.com"
+              placeholder=""
             />
           </div>
 
@@ -54,14 +57,14 @@
               <option value="Male">Male</option>
             </select>
           </div>
-          <button type="submit" class="user__submit-button">Sign Up</button>
+          <button type="submit" class="user__submit-button">Save</button>
         </form>
       </div>
     </section>
     <div class="skip__link">
-      <a href="#">Skip for Now</a>
+      <a href="/client/index.html">Skip for Now</a>
     </div>
 
-    <script src="userdetails.js"></script>
+    <script src="/client/scripts/api/auth/userdetails.js"></script>
   </body>
 </html>

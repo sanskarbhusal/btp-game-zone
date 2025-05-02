@@ -50,9 +50,8 @@ document
       .then((data) => {
         if (data.token) {
           localStorage.setItem("auth-token", data.token);
-
-          alert("Sign Up successful!");
-          window.location.href = "/userdetail.html";
+          localStorage.setItem("username", userData.username);
+          window.location.href = "/client/pages/userdetails.html";
         } else {
           alert(`Error: ${data.message}`);
         }
