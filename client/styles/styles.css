@@ -1,24 +1,6 @@
-:root {
-  --accent_color: #951e2e;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f9f9f9;
-  margin: 0;
-  padding: 20px;
-}
-
-h2 {
-  font-size: 44px;
-  font-weight: 500;
-}
-
 /* Similar Games Section */
 .similar-games-container {
   display: flex;
-  max-width: 1600px; /* Increased from 1400px to make the section wider */
-  margin: 40px auto; /* Increased top/bottom margin from 20px to 40px for more spacing */
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
@@ -157,7 +139,7 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .card {
@@ -282,7 +264,8 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
-  justify-content: center;
+  justify-content: space-between;
+  width: 100%;
 }
 
 .new-games-section .game-container {
@@ -946,7 +929,7 @@ h2 {
   --carousel-grey-500: #d4d4d4;
   --carousel-grey-700: #2d2d2d;
 
-  width: 100vw;
+  width: 100%;
   height: 60vh;
   display: flex;
   position: relative;
@@ -1096,16 +1079,6 @@ h2 {
 }
 
 /* Sidbar-extra */
-a {
-  color: var(--grey-600);
-  text-decoration: none;
-}
-.btn {
-  background-color: transparent;
-  border: none;
-  cursor: pointer;
-  color: var(--grey-600);
-}
 
 #backdrop {
   background-color: black;
@@ -1161,7 +1134,7 @@ a {
   display: flex;
   align-items: center;
   gap: 2em;
-  margin-bottom: 24px;
+  margin-bottom: 36px;
 }
 
 #sidebar-brand {

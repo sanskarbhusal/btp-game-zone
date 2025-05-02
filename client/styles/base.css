@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
 :root {
   --primary-50: #fceef0;
   --primary-100: #f3c3ca;
@@ -20,13 +22,63 @@
   --text-primary: #141414;
   --text-secondary: #2d2d2d;
   --color-base: #be263b;
+  --accent_color: #951e2e;
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  /* border: 1px solid greenyellow; */
 }
 body {
-  background-color: #ffffff;
+  font-family: Inter, Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 14px;
+  font-weight: normal;
+  line-height: 24px;
+  font-smooth: auto;
+  -webkit-font-smoothing: antialiased;
+  color: var(--text-primary);
+  background-color: var(--grey-50);
+}
+
+h2 {
+  font-size: 44px;
+  font-weight: 500;
+}
+
+a {
+  color: var(--grey-600);
+  text-decoration: none;
+}
+section {
+  margin-bottom: 6em;
+}
+
+.container {
+  max-width: 90%;
+  width: 1224px;
+  margin: 0 auto;
+}
+
+.btn {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--grey-600);
+}
+
+.btn-outline-base {
+  border: 1px solid var(--color-base);
+  color: var(--color-base);
+  padding: 8px 42px;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.btn-outline-base:hover,
+.btn-outline-base:active {
+  background-color: var(--color-base);
+  border: 1px solid var(--color-base);
+  color: var(--grey-50);
 }
