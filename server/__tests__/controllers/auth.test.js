@@ -81,9 +81,9 @@ describe("/api/auth/login", () => {
   });
 
   it("should login a user", async () => {
-    const res = await supertest(app).post("/api/auth/login").send({ 
+    const res = await supertest(app).post("/api/auth/login").send({
       email: "testuser@bajratechnologies.com",
-      password: "secretpass" 
+      password: "secretpass",
     });
 
     expect(res.body).toHaveProperty("token");
@@ -96,7 +96,10 @@ describe("/api/auth/login", () => {
   it("should return error if invalid credentials is entered", async () => {
     const res = await supertest(app)
       .post("/api/auth/login")
-      .send({ email: "testuser@bajratechnologies.com", password: "secretpass1" })
+      .send({
+        email: "testuser@bajratechnologies.com",
+        password: "secretpass1",
+      })
       .expect(401);
 
     expect(res.body).toHaveProperty("status", "error");
