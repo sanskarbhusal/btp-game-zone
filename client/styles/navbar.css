@@ -1,11 +1,14 @@
 .navbar {
   display: flex;
+  position: sticky;
+  top: 0;
   align-items: center;
   justify-content: space-between;
   height: 110px;
   background-color: #fff;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   padding: 0 30px;
+  z-index: 85;
 }
 
 .navbar .logo {
@@ -71,17 +74,17 @@
 }
 
 .profile img {
-  width: 36px;
-  height: 36px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   cursor: pointer;
 }
 
 .overlay {
   position: absolute;
-  top: 50px;
-  right: 0;
-  width: 250px;
+  top: 75px;
+  right: -15px;
+  width: 290px;
   background-color: #fff;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   border-radius: 8px;
@@ -137,6 +140,9 @@
   margin-right: 12px;
   width: 24px;
 }
+#profile-email {
+  word-break: break-word;
+}
 
 /* Media Query for Smaller Screens */
 @media (max-width: 768px) {
@@ -169,8 +175,8 @@
   }
 
   .overlay .profile-info img {
-    width: 32px;
-    height: 32px;
+    width: 48px;
+    height: 48px;
   }
 }
 
