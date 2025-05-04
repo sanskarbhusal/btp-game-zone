@@ -46,6 +46,7 @@ signOutButton.addEventListener("click", () => {
   localStorage.removeItem("auth-token");
   localStorage.removeItem("email");
   localStorage.removeItem("username");
+  localStorage.removeItem("user-id");
   window.location.href = "/client/index.html";
 });
 

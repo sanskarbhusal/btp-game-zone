@@ -1,6 +1,6 @@
 // Redirect to homepage if already logged in
 if (localStorage.getItem("auth-token")) {
-  window.location.href = "/client/index.html"; // or your homepage
+  window.location.href = "/client/index.html";
 }
 
 document
@@ -35,7 +35,7 @@ document
     const userData = {
       email,
       password,
-      username: email.split("@")[0], // You can change this to capture a username field if needed
+      username: email.split("@")[0],
     };
 
     // Send POST request to backend
@@ -52,6 +52,7 @@ document
           localStorage.setItem("auth-token", data.token);
           localStorage.setItem("username", userData.username);
           localStorage.setItem("email", email);
+          localStorage.setItem("user-id", data.user.id);
           window.location.href = "/client/pages/userdetails.html";
         } else {
           alert(`Error: ${data.message}`);

@@ -35,6 +35,7 @@ document.querySelector(".login__form").addEventListener("submit", function (e) {
         localStorage.setItem("auth-token", data.token);
         localStorage.setItem("username", data.user.username);
         localStorage.setItem("email", email);
+        localStorage.setItem("user-id", data.user.id);
         window.location.href = "/client/index.html";
         console.log(data);
       } else {
