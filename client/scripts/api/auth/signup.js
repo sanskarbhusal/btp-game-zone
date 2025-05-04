@@ -51,6 +51,7 @@ document
         if (data.token) {
           localStorage.setItem("auth-token", data.token);
           localStorage.setItem("username", userData.username);
+          localStorage.setItem("email", email);
           window.location.href = "/client/pages/userdetails.html";
         } else {
           alert(`Error: ${data.message}`);
