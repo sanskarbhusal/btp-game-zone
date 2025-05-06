@@ -46,10 +46,15 @@ To run this project, you need to set up the following environment variables. Cre
 ### PostgreSQL Database
 
 `POSTGRES_USER=<add your database username>`
+
 `POSTGRES_HOST=<add your database hostname>`
+
 `POSTGRES_PASSWORD=<add your database password>`
+
 `POSTGRES_DB=<add your database name>`
+
 `POSTGRES_DB_TEST=<add your test database name>`
+
 `POSTGRES_PORT=<add your database port>`
 
 ### Application Port
@@ -59,6 +64,7 @@ To run this project, you need to set up the following environment variables. Cre
 ### Secret Keys
 
 `SECRET=<add your JWT access secret>`
+
 `REFRESH_SECRET=<add your JWT refresh secret>`
 
 ---
@@ -91,7 +97,7 @@ Run the following command to create database tables:
 psql -h <HOSTNAME> -U <USERNAME> -d <DATABASE_NAME> -f <init.sql file path>
 ```
 
-### Step 8: Run the Development Server
+### Step 5: Run the Development Server
 
 Start the express development server by running the following command:
 
