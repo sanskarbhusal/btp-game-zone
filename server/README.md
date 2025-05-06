@@ -1,6 +1,6 @@
 # BTP GAME ZONE API
 
- APIs for BTP GAME ZONE Platform
+APIs for BTP GAME ZONE Platform
 
 ---
 
