@@ -1,6 +1,6 @@
 # BTP GAME ZONE API
 
- BTP Game Zone is a web-based platform that allows users to explore, categorize, and interact with a curated collection of video games. The application features a rich set of tools for discovering and playing games, managing favorites, tagging and organizing content, and tracking user engagement.
+ APIs for BTP GAME ZONE Platform
 
 ---
 
