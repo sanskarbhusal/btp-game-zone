@@ -22,7 +22,7 @@ document.querySelector(".login__form").addEventListener("submit", function (e) {
     return;
   }
 
-  fetch("http://localhost:9000/api/auth/login", {
+  fetch(`${window.btp_config.BTP_API_URL}/api/auth/login`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

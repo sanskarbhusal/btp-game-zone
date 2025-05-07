@@ -39,7 +39,7 @@ document
     };
 
     // Send POST request to backend
-    fetch("http://localhost:9000/api/auth/signup", {
+    fetch(`${window.btp_config.BTP_API_URL}/api/auth/signup`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

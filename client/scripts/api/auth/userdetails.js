@@ -37,7 +37,7 @@ document.querySelector(".user__form").addEventListener("submit", function (e) {
     date_of_birth: birthdate || null,
     gender: gender.toLowerCase(),
   };
-  fetch(`http://localhost:9000/api/user/${userId}`, {
+  fetch(`${window.btp_config.BTP_API_URL}/api/user/${userId}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
