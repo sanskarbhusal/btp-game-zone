@@ -89,3 +89,8 @@ lerna-debug.log
 # System Files
 .DS_Store
 Thumbs.db
+
+
+#cypressAutomation
+/automation/package-lock.json
+/automation/cypress/fixtures
