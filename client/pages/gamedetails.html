@@ -4,9 +4,54 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Virtual Raid</title>
+    <!-- Preconnect to Google Fonts for better performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Load Inter font with all needed weights -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="../styles/gamedetail.css" />
   </head>
   <body>
+    <div class="head__container">
+      <div class="game-card">
+        <div class="card-image">
+          <!-- <img src="../assets/images/game.png" alt="Virtual Raid" /> -->
+           <iframe src="http://basket-egg-assignment-cff16a.pages.bajratechnologies.com/" frameborder="0" scrolling="no"></iframe>
+          <div class="card-info">
+            <h2>Basket Egg</h2>
+            <p>Sambid</p>
+            <button class="play-button">
+              <span>Play Now</span>
+            </button>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="footer-left">
+            <img src="../assets/icons/People.svg" alt="People icon" />
+            <span>1,000 people have played this</span>
+          </div>
+          <div class="footer-right">
+            <button class="icon-button no-tooltip" style="padding-right: 4rem; gap: 5px">
+              <img src="../assets/icons/Heart.svg" alt="Favorite" />
+              Add to Favorites
+            </button>
+            <button class="icon-button" data-tooltip="Game Controls">
+              <img src="../assets/icons/control.svg" alt="Controls" />
+            </button>
+            <button class="icon-button" data-tooltip="Share">
+              <img src="../assets/icons/share.svg" alt="Share button" />
+            </button>
+            <button class="icon-button" id="iconfs" data-tooltip="Fullscreen">
+              <img src="../assets/icons/fullscreen.svg" alt="Fullscreen mode" />
+            </button>
+          </div>
+          <button class="fullscreen-hide-btn" id="toggleFooterBtn">Hide this panel</button>
+        </div>
+      </div>
+    </div>
     <div class="container">
       <div class="main-content">
         <div class="header">

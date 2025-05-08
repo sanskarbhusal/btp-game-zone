@@ -6,6 +6,20 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Fetch game data
   const gameDetails = await getData(url + id);
 
+  // Dynamic game card details for head__container
+  const gameCardImage = document.querySelector(".head__container .card-image img");
+  const gameCardTitle = document.querySelector(".head__container .card-info h2");
+  const gameCardDeveloper = document.querySelector(".head__container .card-info p");
+
+  if (gameDetails) {
+    if (gameCardImage) {
+      gameCardImage.src = gameDetails.image_url;
+      gameCardImage.alt = gameDetails.title;
+    }
+    if (gameCardTitle) gameCardTitle.textContent = gameDetails.title;
+    if (gameCardDeveloper) gameCardDeveloper.textContent = gameDetails.developer_name;
+  }
+
   // Containers
   const breadcrumb = document.querySelector(".breadcrumb");
 
@@ -75,6 +89,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   gameContainer.appendChild(gameBox);
+
+  addButtonTooltips(gameDetails);
 });
 
 async function getData(url) {
@@ -87,3 +103,76 @@ async function getData(url) {
     console.error("Fetch error:", error);
   }
 }
+
+// Fullscreen functionality implementation
+const fullscreenBtn = document.getElementById("iconfs");
+const gameContainer = document.querySelector(".head__container");
+const toggleFooterBtn = document.getElementById("toggleFooterBtn");
+const cardFooter = document.querySelector(".card-footer");
+const cardImage = document.querySelector(".card-image");
+
+// Press esc key to exit
+const escHint = document.createElement('div');
+escHint.className = 'esc-hint';
+escHint.textContent = 'Press ESC to exit full view mode';
+document.body.appendChild(escHint);
+
+// Fullscreen on and off
+fullscreenBtn.addEventListener("click", function() {
+  gameContainer.classList.toggle("fullscreen-mode");
+  document.body.style.overflow = gameContainer.classList.contains("fullscreen-mode") ? "hidden" : "auto";
+  
+});
+
+// Footer hide
+if (toggleFooterBtn && cardFooter && cardImage) {
+  toggleFooterBtn.addEventListener("click", function() {
+    cardFooter.classList.toggle("hidden");
+    cardImage.classList.toggle("expanded");
+    this.textContent = cardFooter.classList.contains("hidden") 
+      ? "Show Footer" 
+      : "Hide Footer";
+    
+    if (gameContainer.classList.contains('fullscreen-mode') && cardFooter.classList.contains('hidden')) {
+      showEscHint();
+    }
+  });
+}
+
+//Escape key handling
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape' && gameContainer.classList.contains('fullscreen-mode')) {
+    exitFullscreen();
+  }
+});
+
+
+function showEscHint() {
+  escHint.classList.add('show');
+  setTimeout(() => escHint.classList.remove('show'), 2000);
+}
+
+function exitFullscreen() {
+  gameContainer.classList.remove('fullscreen-mode');
+  document.body.style.overflow = 'auto';
+  cardFooter.classList.remove('hidden');
+  cardImage.classList.remove('expanded');
+  if (toggleFooterBtn) toggleFooterBtn.textContent = 'Hide this panel';
+  escHint.classList.remove('show');
+}
+
+
+//hide play button
+document.querySelector('.play-button')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  const cardImage = document.querySelector('.card-image iframe')
+  const cardInfo = document.querySelector('.card-info');
+  cardImage.style.opacity = '1'
+  cardImage.style.transition = '0.3s ease'
+  if (cardInfo) {
+    cardInfo.style.opacity = '0';
+    setTimeout(() => {
+      cardInfo.style.visibility = 'hidden';
+    }, 300); 
+  }
+});
