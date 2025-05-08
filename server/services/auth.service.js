@@ -65,27 +65,21 @@ class AuthService {
 
   async login(email, password) {
     try {
-      if (!email || !password) {
-        throw new ErrorHandler(401, "all fields required");
-      }
+      if (!email) throw new ErrorHandler(400, "Email is required.");
+      if (!password) throw new ErrorHandler(400, "Password is required.");
 
       const user = await getUserByEmailDb(email);
       if (!user) {
-        throw new ErrorHandler(401, "Invalid credentials");
+        throw new ErrorHandler(401, "Invalid email.");
       }
 
       const match = await bcrypt.compare(password, user.password_hash);
       if (!match) {
-        throw new ErrorHandler(401, "Invalid credentials");
+        throw new ErrorHandler(401, "Invalid password.");
       }
 
-      const token = await this.signToken({
-        id: user.id,
-      });
-
-      const refreshToken = await this.signRefreshToken({
-        id: user.id,
-      });
+      const token = await this.signToken({ id: user.id });
+      const refreshToken = await this.signRefreshToken({ id: user.id });
 
       return {
         token,
@@ -97,7 +91,7 @@ class AuthService {
         },
       };
     } catch (error) {
-      throw new ErrorHandler(error.statusCode, error.message);
+      throw new ErrorHandler(error.statusCode || 500, error.message);
     }
   }
 
