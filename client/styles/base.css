@@ -36,7 +36,6 @@ body {
   font-size: 14px;
   font-weight: normal;
   line-height: 24px;
-  font-smooth: auto;
   -webkit-font-smoothing: antialiased;
   color: var(--text-primary);
   background-color: var(--grey-50);
