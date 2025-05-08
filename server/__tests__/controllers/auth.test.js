@@ -29,8 +29,8 @@ describe("/api/auth/signup", () => {
       username: "testuser",
     });
 
-    expect(res.statusCode).toBe(401);
-    expect(res.body).toHaveProperty("message", "username taken already");
+    expect(res.statusCode).toBe(409);
+    expect(res.body).toHaveProperty("message", "Username is already taken.");
     expect(res.body).toHaveProperty("status", "error");
   });
 
@@ -54,7 +54,10 @@ describe("/api/auth/signup", () => {
     });
 
     expect(res.statusCode).toBe(400);
-    expect(res.body).toHaveProperty("message", "Invalid email or password format.");
+    expect(res.body).toHaveProperty(
+      "message",
+      "Invalid email or password format.",
+    );
     expect(res.body).toHaveProperty("status", "error");
   });
 
@@ -66,7 +69,10 @@ describe("/api/auth/signup", () => {
     });
 
     expect(res.statusCode).toBe(400);
-    expect(res.body).toHaveProperty("message", "Invalid email or password format.");
+    expect(res.body).toHaveProperty(
+      "message",
+      "Invalid email or password format.",
+    );
     expect(res.body).toHaveProperty("status", "error");
   });
 });
