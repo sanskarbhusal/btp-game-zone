@@ -25,7 +25,7 @@ beforeEach(async () => {
   await pool.query(
     `INSERT INTO users(username, email, password_hash)
      VALUES($1, $2, $3)`,
-    ["testuser2", "test.user2@bajratechnologies.com", hashedPassword]
+    ["testuser2", "test.user2@bajratechnologies.com", hashedPassword],
   );
 
   // Login and store token
