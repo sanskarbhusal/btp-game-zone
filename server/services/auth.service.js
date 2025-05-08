@@ -17,51 +17,47 @@ class AuthService {
   async signUp(user) {
     try {
       const { password, email, username } = user;
-      if (!email || !password || !username) {
-        throw new ErrorHandler(401, "all fields required");
+
+      // Field-level validations
+      if (!email) throw new ErrorHandler(400, "Email is required.");
+      if (!password) throw new ErrorHandler(400, "Password is required.");
+      if (!username) throw new ErrorHandler(400, "Username is required.");
+
+      if (!validateUser(email, password)) {
+        throw new ErrorHandler(400, "Invalid email or password format.");
       }
 
-      if (validateUser(email, password)) {
-        const salt = await bcrypt.genSalt();
-        const hashedPassword = await bcrypt.hash(password, salt);
-
-        const userByEmail = await getUserByEmailDb(email);
-        const userByUsername = await getUserByUsernameDb(username);
-
-        if (userByEmail) {
-          throw new ErrorHandler(401, "email taken already");
-        }
-
-        if (userByUsername) {
-          throw new ErrorHandler(401, "username taken already");
-        }
-
-        const newUser = await createUserDb({
-          email,
-          username,
-          password_hash: hashedPassword,
-        });
-
-        const token = await this.signToken({
-          id: newUser.id,
-        });
-
-        const refreshToken = await this.signRefreshToken({
-          id: newUser.id,
-        });
-
-        return {
-          token,
-          refreshToken,
-          user: {
-            id: newUser.id,
-            username: newUser.username,
-            email: newUser.email,
-          },
-        };
-      } else {
-        throw new ErrorHandler(401, "Input validation error");
+      const userByEmail = await getUserByEmailDb(email);
+      if (userByEmail) {
+        throw new ErrorHandler(409, "Email is already in use.");
       }
+
+      const userByUsername = await getUserByUsernameDb(username);
+      if (userByUsername) {
+        throw new ErrorHandler(409, "Username is already taken.");
+      }
+
+      const salt = await bcrypt.genSalt();
+      const hashedPassword = await bcrypt.hash(password, salt);
+
+      const newUser = await createUserDb({
+        email,
+        username,
+        password_hash: hashedPassword,
+      });
+
+      const token = await this.signToken({ id: newUser.id });
+      const refreshToken = await this.signRefreshToken({ id: newUser.id });
+
+      return {
+        token,
+        refreshToken,
+        user: {
+          id: newUser.id,
+          username: newUser.username,
+          email: newUser.email,
+        },
+      };
     } catch (error) {
       throw new ErrorHandler(error.statusCode || 500, error.message);
     }
