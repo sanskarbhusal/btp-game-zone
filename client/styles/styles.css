@@ -1087,16 +1087,6 @@
 }
 
 /* Sidbar-extra */
-a {
-  color: var(--grey-600);
-  text-decoration: none;
-}
-.btn {
-  background-color: transparent;
-  border: none;
-  cursor: pointer;
-  color: var(--grey-600);
-}
 
 #backdrop {
   background-color: black;
@@ -1125,6 +1115,10 @@ a {
   border-top-right-radius: 8px;
   border-bottom-right-radius: 8px;
   z-index: 90;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2em;
 }
 
 #sidebar::-webkit-scrollbar {
@@ -1160,12 +1154,8 @@ a {
 }
 
 #sidebar-footer {
-  position: absolute;
-  bottom: 3em;
-  left: 50%;
   width: 100%;
   text-align: center;
-  transform: translateX(-50%);
   font-size: 12px;
 }
 
