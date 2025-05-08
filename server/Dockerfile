@@ -1,4 +1,4 @@
-FROM node:23-slim
+FROM node:23-alpine
 
 WORKDIR /app
 
@@ -7,6 +7,6 @@ RUN npm install
 
 COPY . .
 
-EXPOSE 3000
+EXPOSE 9000
 
 CMD ["node", "index.js"]
