@@ -72,9 +72,9 @@ CREATE TABLE games (
     play_count INT DEFAULT 0,
     description TEXT,
     image_url TEXT,
-    game_url TEXT NOT NULL,
+    game_slug VARCHAR NOT NULL UNIQUE,
+    game_url TEXT NOT NULL UNIQUE,
     is_fullscreen BOOLEAN DEFAULT TRUE,
-    has_manifest BOOLEAN,
     game_control TEXT,
     batch_id INT,
     developer_id INT,
@@ -118,3 +118,13 @@ CREATE TABLE game_categories (
     FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE SET NULL,
     FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL
 );
+
+
+CREATE TABLE game_config (
+    id SERIAL PRIMARY KEY,
+    path VARCHAR(500) NOT NULL,
+    game_id INT,
+    CONSTRAINT fk_game FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE
+);
+
+Create Score
