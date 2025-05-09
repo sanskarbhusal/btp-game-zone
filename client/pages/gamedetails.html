@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtual Raid</title>
+    <!-- Preconnect to Google Fonts for better performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Load Inter font with all needed weights -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles/gamedetail.css" />
+  </head>
+  <body>
+    <div class="head__container">
+      <div class="game-card">
+        <div class="card-image">
+          <!-- <img src="../assets/images/game.png" alt="Virtual Raid" /> -->
+           <iframe src="http://basket-egg-assignment-cff16a.pages.bajratechnologies.com/" frameborder="0" scrolling="no"></iframe>
+          <div class="card-info">
+            <h2>Basket Egg</h2>
+            <p>Sambid</p>
+            <button class="play-button">
+              <span>Play Now</span>
+            </button>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="footer-left">
+            <img src="../assets/icons/People.svg" alt="People icon" />
+            <span>1,000 people have played this</span>
+          </div>
+          <div class="footer-right">
+            <button class="icon-button no-tooltip" style="padding-right: 4rem; gap: 5px">
+              <img src="../assets/icons/Heart.svg" alt="Favorite" />
+              Add to Favorites
+            </button>
+            <button class="icon-button" data-tooltip="Game Controls">
+              <img src="../assets/icons/control.svg" alt="Controls" />
+            </button>
+            <button class="icon-button" data-tooltip="Share">
+              <img src="../assets/icons/share.svg" alt="Share button" />
+            </button>
+            <button class="icon-button" id="iconfs" data-tooltip="Fullscreen">
+              <img src="../assets/icons/fullscreen.svg" alt="Fullscreen mode" />
+            </button>
+          </div>
+          <button class="fullscreen-hide-btn" id="toggleFooterBtn">Hide this panel</button>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="main-content">
+        <div class="header">
+          <h1>Virtual Raid</h1>
+          <div class="actions">
+            <button class="action-btn" id="shareBtn">
+              <img src="../assets/icons/Share Android.svg" alt="" srcset="" />
+            </button>
+            <button class="action-btn" id="favoriteBtn">
+              <img src="../assets/icons/heart-icon.svg" alt="" srcset="" />
+            </button>
+          </div>
+        </div>
+
+        <div class="breadcrumb"></div>
+
+        <div class="tagCollection">
+          <ul class="tags">
+            <li></li>
+          </ul>
+        </div>
+
+        <div class="details">
+          <div class="detail-row">
+            <div class="detail-label">Developer:</div>
+            <div class="detail-value developer-name">John Doe</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-label">Play Count:</div>
+            <div class="detail-value play-count">1,000</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-label">Released:</div>
+            <div class="detail-value released-date">25 Mar, 2025</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-label">Last Updated:</div>
+            <div class="detail-value updated-date">25 Mar, 2025</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-label">Technology:</div>
+            <div class="detail-value">HTML5, CSS, Javascript</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-label">Stack:</div>
+            <div class="detail-value stack-name">ROR Trainee</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-label">Batch:</div>
+            <div class="detail-value batch-name">Batch J-24-11</div>
+          </div>
+        </div>
+
+        <div class="game-description">
+          <p>
+            Virtual Raid is an immersive multiplayer online game that transports
+            players into a dynamic world filled with thrilling adventures and
+            strategic challenges. In this game, players form teams to embark on
+            epic quests, battling fierce enemies and uncovering hidden
+            treasures. Venture into a dungeon, bringing to life a vibrant
+            landscape filled with diverse environments, from lush forests to
+            treacherous mountains.
+          </p>
+        </div>
+
+        <div class="game__control__section">
+          <h2>Game Controls</h2>
+          <div class="game-controls">
+            <p>
+              In Virtual Raid, players navigate a captivating multiplayer online
+              world filled with exhilarating quests and strategic challenges.
+            </p>
+            <p>
+              To start, form a team with friends or join forces with players
+              worldwide. Together, embark on epic adventures, battling fierce
+              foes and discovering hidden treasures. The game features stunning
+              graphics that showcase a vibrant landscape, including lush forests
+              and daunting mountains.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-similar">
+        <div class="similar-games">
+          <h2>Similar Games</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- <script src="../scripts/api/game/gamedetailstemp.js"></script> -->
+    <script src="../scripts/api/game/gamedetails.js"></script>
+  </body>
+</html>
