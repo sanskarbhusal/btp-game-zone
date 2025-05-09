@@ -162,6 +162,21 @@ a {
   cursor: pointer;
 }
 
+.error-message {
+  color: #be263b;
+  font-size: 0.875rem;
+  margin-top: 4px;
+  display: none;
+}
+
+.login__input.invalid {
+  border: 2px solid #be263b;
+}
+
+/* .login__input.valid {
+  border: 2px solid green;
+} */
+
 .login__title {
   margin: 0;
   font-weight: 600;

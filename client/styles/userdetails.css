@@ -160,3 +160,15 @@ body {
     rgba(255, 255, 255, 0.845)
   );
 } */
+
+.userdetails__error {
+  color: #be263b;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  margin-left: 2px;
+  display: none;
+}
+
+.user__input.invalid {
+  border-color: #be263b;
+}
