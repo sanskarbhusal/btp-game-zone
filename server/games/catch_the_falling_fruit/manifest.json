@@ -9,8 +9,8 @@
   "developer": "Binamra Khadka",
   "batchName": "Neptune",
   "stackName": "Ruby on Rails",
-  "tags": ["arcade", "casual"],
-  "categories": ["Adventure", "Arcade"],
+  "tags": ["Fruits", "basket", "bomb", "casual"],
+  "categories": ["Arcade"],
   "thumbnail": "catch_the_falling_fruit/Catch_the_Falling_Fruit.png"
 }
 
