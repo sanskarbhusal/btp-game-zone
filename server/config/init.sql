@@ -127,4 +127,12 @@ CREATE TABLE game_config (
     CONSTRAINT fk_game FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE
 );
 
-Create Score
+CREATE TABLE game_scores (
+    id SERIAL PRIMARY KEY,
+    game_id INT NOT NULL,
+    user_id INT NOT NULL,
+    score INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_game_score_game FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE,
+    CONSTRAINT fk_game_score_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
