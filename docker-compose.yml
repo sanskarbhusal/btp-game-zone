@@ -11,7 +11,7 @@ services:
       - pgdata:/var/lib/postgresql/data
       - ./server/config/init.sql:/docker-entrypoint-initdb.d/init.sql
     ports:
-      - "5434:5432"
+      - "5433:5432"
 
   server:
     container_name: game-zone-server
