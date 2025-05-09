@@ -39,13 +39,14 @@ section {
 
 .signup {
   background-color: #ffffff;
-  padding: 2rem;
+  /* Using clamp function to improve responsiveness */
+  padding: clamp(4px, 2rem, 4rem);
   display: flex;
   flex-direction: column;
-  width: 32rem;
+  width: clamp(200px, 90%, 450px);
   gap: 2rem;
   border-radius: 16px;
-  box-shadow: 5px 10px 20px rgba(105, 105, 172, 0.6);
+  box-shadow: 5px 10px 20px rgba(150, 150, 220, 0.362);
 }
 
 .signup__title {

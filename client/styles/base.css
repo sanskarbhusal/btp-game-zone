@@ -36,7 +36,6 @@ body {
   font-size: 14px;
   font-weight: normal;
   line-height: 24px;
-  font-smooth: auto;
   -webkit-font-smoothing: antialiased;
   color: var(--text-primary);
   background-color: var(--grey-50);
@@ -65,7 +64,7 @@ section {
   background-color: transparent;
   border: none;
   cursor: pointer;
-  color: var(--grey-600);
+  /* color: var(--grey-600); */
 }
 
 .btn-outline-base {
