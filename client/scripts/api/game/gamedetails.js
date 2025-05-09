@@ -7,9 +7,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   const gameDetails = await getData(url + id);
 
   // Dynamic game card details for head__container
-  const gameCardImage = document.querySelector(".head__container .card-image img");
-  const gameCardTitle = document.querySelector(".head__container .card-info h2");
-  const gameCardDeveloper = document.querySelector(".head__container .card-info p");
+  const gameCardImage = document.querySelector(
+    ".head__container .card-image img"
+  );
+  const gameCardTitle = document.querySelector(
+    ".head__container .card-info h2"
+  );
+  const gameCardDeveloper = document.querySelector(
+    ".head__container .card-info p"
+  );
 
   if (gameDetails) {
     if (gameCardImage) {
@@ -17,7 +23,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       gameCardImage.alt = gameDetails.title;
     }
     if (gameCardTitle) gameCardTitle.textContent = gameDetails.title;
-    if (gameCardDeveloper) gameCardDeveloper.textContent = gameDetails.developer_name;
+    if (gameCardDeveloper)
+      gameCardDeveloper.textContent = gameDetails.developer_name;
   }
 
   // Containers
@@ -35,13 +42,32 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   const tagList = document.querySelector(".tags");
-  const tags = gameDetails.tags;
-  tags.forEach((tag) => {
-    const tagElement = document.createElement("li");
-    tagElement.textContent = tag;
-    tagElement.setAttribute("class", "tag");
-    tagList.appendChild(tagElement);
-  });
+
+  if (gameDetails) {
+    if (gameDetails.tags) {
+      const tags = gameDetails.tags;
+      tags.forEach((tag) => {
+        const tagElement = document.createElement("li");
+        tagElement.textContent = tag;
+        tagElement.setAttribute("class", "tag");
+        tagList.appendChild(tagElement);
+      });
+    }
+
+    developerName.textContent = gameDetails.developer_name;
+    playCount.textContent = gameDetails.play_count;
+    stackName.textContent = gameDetails.stack_name;
+    batchName.textContent = gameDetails.batch_name;
+    releasedDate.textContent = new Date(gameDetails.release_date)
+      .toISOString()
+      .slice(0, 10);
+    updatedDate.textContent = new Date(gameDetails.updated_at)
+      .toISOString()
+      .slice(0, 10);
+
+    gameDescriptionContainer.textContent = gameDetails.description;
+    gameControl.textContent = gameDetails.game_control;
+  }
 
   const developerName = document.querySelector(".developer-name");
   const playCount = document.querySelector(".play-count");
@@ -50,22 +76,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   const updatedDate = document.querySelector(".updated-date");
   const batchName = document.querySelector(".batch-name");
 
-  developerName.textContent = gameDetails.developer_name;
-  playCount.textContent = gameDetails.play_count;
-  stackName.textContent = gameDetails.stack_name;
-  batchName.textContent = gameDetails.batch_name;
-  releasedDate.textContent = new Date(gameDetails.release_date)
-    .toISOString()
-    .slice(0, 10);
-  updatedDate.textContent = new Date(gameDetails.updated_at)
-    .toISOString()
-    .slice(0, 10);
-
   const gameDescriptionContainer = document.querySelector(".game-description");
-  gameDescriptionContainer.textContent = gameDetails.description;
 
   const gameControl = document.querySelector(".game-controls");
-  gameControl.textContent = gameDetails.game_control;
 
   //similar games portion
 
@@ -73,11 +86,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const gameBox = document.querySelector(".similar-games");
   const allgames = await getData(url);
-  allgames.forEach((game) => {
-    const gameCard = document.createElement("div");
-    gameCard.setAttribute("class", "similar-game");
 
-    gameCard.innerHTML = `
+  if (allgames) {
+    allgames.forEach((game) => {
+      const gameCard = document.createElement("div");
+      gameCard.setAttribute("class", "similar-game");
+
+      gameCard.innerHTML = `
         <img src="${game.image_url}" alt="${game.title}" class="game-img" />
         <div class="game-info">
           <h3>${game.title}</h3>
@@ -85,12 +100,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         </div>
       `;
 
-    gameBox.appendChild(gameCard);
-  });
+      gameBox.appendChild(gameCard);
+    });
+  }
 
   gameContainer.appendChild(gameBox);
 
-  addButtonTooltips(gameDetails);
+  // addButtonTooltips(gameDetails);
 });
 
 async function getData(url) {
@@ -112,67 +128,74 @@ const cardFooter = document.querySelector(".card-footer");
 const cardImage = document.querySelector(".card-image");
 
 // Press esc key to exit
-const escHint = document.createElement('div');
-escHint.className = 'esc-hint';
-escHint.textContent = 'Press ESC to exit full view mode';
+const escHint = document.createElement("div");
+escHint.className = "esc-hint";
+escHint.textContent = "Press ESC to exit full view mode";
 document.body.appendChild(escHint);
 
 // Fullscreen on and off
-fullscreenBtn.addEventListener("click", function() {
+fullscreenBtn.addEventListener("click", function () {
   gameContainer.classList.toggle("fullscreen-mode");
-  document.body.style.overflow = gameContainer.classList.contains("fullscreen-mode") ? "hidden" : "auto";
-  
+  document.body.style.overflow = gameContainer.classList.contains(
+    "fullscreen-mode"
+  )
+    ? "hidden"
+    : "auto";
 });
 
 // Footer hide
 if (toggleFooterBtn && cardFooter && cardImage) {
-  toggleFooterBtn.addEventListener("click", function() {
+  toggleFooterBtn.addEventListener("click", function () {
     cardFooter.classList.toggle("hidden");
     cardImage.classList.toggle("expanded");
-    this.textContent = cardFooter.classList.contains("hidden") 
-      ? "Show Footer" 
+    this.textContent = cardFooter.classList.contains("hidden")
+      ? "Show Footer"
       : "Hide Footer";
-    
-    if (gameContainer.classList.contains('fullscreen-mode') && cardFooter.classList.contains('hidden')) {
+
+    if (
+      gameContainer.classList.contains("fullscreen-mode") &&
+      cardFooter.classList.contains("hidden")
+    ) {
       showEscHint();
     }
   });
 }
 
 //Escape key handling
-document.addEventListener('keydown', function(event) {
-  if (event.key === 'Escape' && gameContainer.classList.contains('fullscreen-mode')) {
+document.addEventListener("keydown", function (event) {
+  if (
+    event.key === "Escape" &&
+    gameContainer.classList.contains("fullscreen-mode")
+  ) {
     exitFullscreen();
   }
 });
 
-
 function showEscHint() {
-  escHint.classList.add('show');
-  setTimeout(() => escHint.classList.remove('show'), 2000);
+  escHint.classList.add("show");
+  setTimeout(() => escHint.classList.remove("show"), 2000);
 }
 
 function exitFullscreen() {
-  gameContainer.classList.remove('fullscreen-mode');
-  document.body.style.overflow = 'auto';
-  cardFooter.classList.remove('hidden');
-  cardImage.classList.remove('expanded');
-  if (toggleFooterBtn) toggleFooterBtn.textContent = 'Hide this panel';
-  escHint.classList.remove('show');
+  gameContainer.classList.remove("fullscreen-mode");
+  document.body.style.overflow = "auto";
+  cardFooter.classList.remove("hidden");
+  cardImage.classList.remove("expanded");
+  if (toggleFooterBtn) toggleFooterBtn.textContent = "Hide this panel";
+  escHint.classList.remove("show");
 }
 
-
 //hide play button
-document.querySelector('.play-button')?.addEventListener('click', (e) => {
+document.querySelector(".play-button")?.addEventListener("click", (e) => {
   e.preventDefault();
-  const cardImage = document.querySelector('.card-image iframe')
-  const cardInfo = document.querySelector('.card-info');
-  cardImage.style.opacity = '1'
-  cardImage.style.transition = '0.3s ease'
+  const cardImage = document.querySelector(".card-image iframe");
+  const cardInfo = document.querySelector(".card-info");
+  cardImage.style.opacity = "1";
+  cardImage.style.transition = "0.3s ease";
   if (cardInfo) {
-    cardInfo.style.opacity = '0';
+    cardInfo.style.opacity = "0";
     setTimeout(() => {
-      cardInfo.style.visibility = 'hidden';
-    }, 300); 
+      cardInfo.style.visibility = "hidden";
+    }, 300);
   }
 });
