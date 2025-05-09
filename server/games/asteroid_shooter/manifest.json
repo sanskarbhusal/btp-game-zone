@@ -1,0 +1,16 @@
+{
+    "id": 3,
+    "title": "Asteroid Shooter",
+    "slug": "asteroid-shooter",
+    "releaseDate": "2025-05-01",
+    "description": "This is a thirdperson shooter game where players control a rocket navigating through space The objective is to shoot incoming asteroids while avoiding collisions The game features multiple levels that progress as all asteroids in the current level are cleared Players are given three lives to complete as many levels as possible Upon losing all lives the game records the personal best score and high score",
+    "gameControl": "Use arrow up left and right for character movement, spacebar to shoot after game over press enter to restart",
+    "url": "http://btp-j-25-03.pages.bajratechnologies.com/dotnet/kashish/asteroids-shooter/",
+    "developer": "kashish",
+    "batchName": "Neptune",
+    "stackName": "DotNet",
+    "tags": ["Asteroid", "Shooter", "Arcade", "Arcadeshooter", "Asteroid", "shooter", "space", "RPG", "space-shooter"],
+    "categories": ["Shooter", "Arcade"],
+    "thumbnail":"asteroid_shooter/Asteroid_Shooter.png"
+  }
+  
