@@ -56,6 +56,8 @@ HTML_BUTTON_SIDEBAR_COLLAPSE_COLLECTION.forEach((element) => {
   element.addEventListener("click", sidebarCollapseHandler);
 });
 
+// Set page view
+
 HTML_SIDEBAR_DROPDOWN_LIST_COLLECTION.forEach((element) => {
   if (element.classList.contains("active")) {
     element.style.maxHeight = element.scrollHeight + "px";
@@ -66,10 +68,12 @@ HTML_BACKDROP.addEventListener("click", sidebarCollapseHandler);
 HTML_SIDEBAR.style.left = `-${HTML_SIDEBAR.scrollWidth + 10}px`;
 
 HTML_SIDEBAR_NAV_LINK_COLLECTION.forEach((element) => {
-  if (element.src === location.pathname) {
+  if (element.href === location.pathname) {
     this.parentElement.classList.add("active");
   }
 });
+
+// Check if the user is logged in
 
 const token = localStorage.getItem("auth-token");
 if (token) {
