@@ -21,4 +21,14 @@ const getGameById = async (req, res) => {
   }
 };
 
-export { getAllGames, getGameById };
+const getSuggestedGames = async (req, res) => {
+  const { id } = req.params;
+  try {
+    const results = await gameService.getSuggestedGames(id);
+    return res.status(200).json(results);
+  } catch (error) {
+    throw new ErrorHandler(error.statusCode, error.message);
+  }
+};
+
+export { getAllGames, getGameById, getSuggestedGames };
