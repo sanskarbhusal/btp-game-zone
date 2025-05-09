@@ -1,0 +1,15 @@
+{
+    "id": "8",
+    "title": "frogger",
+    "slug": "frogger",
+    "releaseDate": "2025-05-01",
+    "description": "Frogger is a fun and challenging arcadestyle game where you guide a frog across busy roads and dangerous rivers to reach safety The player must dodge moving vehicles and hop across floating logs while timing each move carefully",
+    "gameControl": "Arrow Keys",
+    "url": "http://frogger-601f0b.pages.bajratechnologies.com/",
+    "developer": "Nitesh Yadav",
+    "batchName": "Neptune",
+    "stackName": "Python",
+    "tags": ["Arcade", "Obstacle", "Avoidance", "Single Player", "Collision", "Endless"],
+    "categories": ["Arcade", "Endless"],
+    "thumbnail": "games/frogger/Frogger.png"
+  }
