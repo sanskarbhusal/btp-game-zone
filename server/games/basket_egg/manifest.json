@@ -1,0 +1,16 @@
+{
+    "id":12,
+    "title": "Basket Egg",
+    "slug": "basket-egg",
+    "releaseDate": "2025-05-01",
+    "description": "Basket Egg is a fast-paced reaction game where you catch falling eggs.\nWatch out for the bad devil-ish eggs.\nChallenge your reflex and eye tracking in this arcade experience.",
+    "gameControl": "Use Left/Right Arrow keys to move.\nEscape key for pause and Spacebar for restart",
+    "url": "http://basket-egg-assignment-cff16a.pages.bajratechnologies.com/",
+    "developer": "sambid",
+    "batchName": "BTP2",
+    "stackName": "Angular",
+    "tags": ["farm", "reaction", "eggs","2d"],
+    "categories": ["Indie", "Arcade"],
+    "thumbnail":"basket_egg/basket_egg.png"
+  }
+  
