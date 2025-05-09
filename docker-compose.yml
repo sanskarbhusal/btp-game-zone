@@ -9,14 +9,14 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./config/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./server/config/init.sql:/docker-entrypoint-initdb.d/init.sql
     ports:
-      - "5433:5432"
+      - "5434:5432"
 
   server:
     container_name: game-zone-server
     build:
-      context: .
+      context: ./server
       dockerfile: Dockerfile
     image: game-zone-server
     restart: always
@@ -25,9 +25,19 @@ services:
     ports:
       - "${PORT}:${PORT}"
     env_file:
-      - .env
+      - ./server/.env
     environment:
       POSTGRES_HOST: db
+
+  recommender:
+    container_name: game-zone-recommender
+    build:
+      context: ./recommender
+      dockerfile: Dockerfile
+    image: game-zone-recommender
+    restart: always
+    ports:
+      - "8000:8000"
 
 volumes:
   pgdata:
