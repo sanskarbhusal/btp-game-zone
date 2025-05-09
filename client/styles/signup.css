@@ -4,7 +4,7 @@ body {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
 }
 body {
   background-color: #f7f8fb;
@@ -45,10 +45,10 @@ section {
   width: 32rem;
   gap: 2rem;
   border-radius: 16px;
-  box-shadow: 5px 10px 20px rgba(105, 105, 172, 0.600);
+  box-shadow: 5px 10px 20px rgba(105, 105, 172, 0.6);
 }
 
-.signup__title{
+.signup__title {
   font-weight: 600;
 }
 
@@ -61,10 +61,10 @@ button {
   justify-content: center;
   gap: 12px;
   padding: 1rem;
-  transition: opacity 0.1s; 
+  transition: opacity 0.1s;
 }
 
-button:hover{
+button:hover {
   opacity: 0.8;
   cursor: pointer;
 }
@@ -136,7 +136,7 @@ button:hover{
   justify-content: center;
   color: #676767;
 }
-.signup__login-link a{
+.signup__login-link a {
   color: #be263b;
 }
 
@@ -145,5 +145,15 @@ button:hover{
   color: #676767;
   font-size: 14px;
   font-weight: 400;
-  padding:10px 0;
+  padding: 10px 0;
+}
+
+.signup-error-message {
+  color: #be263b;
+  font-size: 0.875rem;
+  margin-top: 4px;
+  display: none;
+}
+.signup__input.invalid {
+  border-color: #be263b;
 }
