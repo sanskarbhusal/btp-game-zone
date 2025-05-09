@@ -1,15 +1,15 @@
 {
-    "title": "Avoid Spikes",
-    "slug": "avoid-spikes",
-    "releaseDate": "2025-05-01",
-    "description": "Avoid Spikes is a fast-paced reaction game where you dodge falling obstacles.\nMaster the timing and movement to survive longer and climb the leaderboard.\nChallenge your reflexes in this endless arcade experience.",
-    "gameControl": "Use A and D keys or Left/Right Arrow keys to move.\nOn mobile, tap and swipe left or right to control the character.",
-    "url": "http://avoid-spikes-50985b.pages.bajratechnologies.com/",
-    "developer": "prachanda",
-    "batchName": "BTP2",
-    "stackName": "Python",
-    "tags": ["bubble", "reaction", "timing"],
-    "categories": ["Adventure", "Arcade"],
-    "thumbnail":"avoid_spikes/Avoid Spikes.png"
-  }
-  
+  "id": 1,
+  "title": "Avoid Spikes",
+  "slug": "avoid-spikes",
+  "releaseDate": "2025-05-01",
+  "description": "Avoid Spikes is a fast-paced reaction game where you dodge falling obstacles.\nMaster the timing and movement to survive longer and climb the leaderboard.\nChallenge your reflexes in this endless arcade experience.",
+  "gameControl": "Use A and D keys or Left/Right Arrow keys to move.On mobile, tap and swipe left or right to control the character.",
+  "url": "http://avoid-spikes-50985b.pages.bajratechnologies.com/",
+  "developer": "prachanda",
+  "batchName": "BTP2",
+  "stackName": "Python",
+  "tags": ["bubble", "reaction", "timing"],
+  "categories": ["Adventure", "Arcade"],
+  "thumbnail": "games/Avoid Spikes.png"
+}

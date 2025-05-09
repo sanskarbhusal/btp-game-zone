@@ -1,5 +1,6 @@
 import gameService from "../services/game.service.js";
 import { ErrorHandler } from "../helpers/error.js";
+import { Worker } from "worker_threads";
 
 const getAllGames = async (req, res) => {
   const { category, sort } = req.query;
@@ -31,4 +32,17 @@ const getSuggestedGames = async (req, res) => {
   }
 };
 
-export { getAllGames, getGameById, getSuggestedGames };
+const syncAllGames = async (req, res) => {
+  const worker = new Worker("./utils/syncGamesWorker.js");
+  worker.postMessage({ num: 42 });
+
+  worker.on("message", () => {
+    res.json({ detail: "Game updated successfully." });
+  });
+
+  worker.on("error", (err) => {
+    res.status(500).send("Worker error: " + err.message);
+  });
+};
+
+export { getAllGames, getGameById, getSuggestedGames, syncAllGames };

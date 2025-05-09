@@ -11,6 +11,6 @@
     "stackName": "dotnet",
     "tags": ["archade", "platform", "casual", "scrolling", "action"],
     "categories": ["Offline", "Action", "Arcade"],
-    "thumbnail":"dino_run/dino_run.png"
+    "thumbnail":"games/dino_run/dino_run.png"
   }
   
