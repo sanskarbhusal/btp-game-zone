@@ -511,9 +511,9 @@
 
 /* Consolidated Media Queries */
 @media (max-width: 1600px) {
-  .similar-games-container {
-    max-width: 1400px; /* Adjusted to reflect the new default width */
-  }
+  /* .similar-games-container {
+    max-width: 1400px; 
+  } */
 
   .similar-games-overlay {
     padding: 30px;
@@ -572,9 +572,9 @@
     height: 210px;
   }
 
-  .similar-games-container {
+  /* .similar-games-container {
     max-width: 1000px;
-  }
+  } */
 
   .similar-games-left {
     flex: 1.3;
@@ -598,7 +598,7 @@
 
   .similar-games-container {
     flex-direction: column;
-    max-width: 800px;
+    /* max-width: 800px; */
   }
 
   .similar-games-left,
@@ -738,9 +738,9 @@
     font-size: 13px;
   }
 
-  .similar-games-container {
+  /* .similar-games-container {
     max-width: 600px;
-  }
+  } */
 
   .similar-games-left {
     height: 300px;
@@ -787,10 +787,10 @@
 }
 
 @media (max-width: 600px) {
-  .similar-games-container {
+  /* .similar-games-container {
     max-width: 100%;
-    margin: 20px 10px; /* Adjusted to maintain increased top/bottom spacing */
-  }
+    margin: 20px 10px;
+  } */
 
   .similar-games-left h1 {
     font-size: 22px;
@@ -868,9 +868,9 @@
     font-size: 22px;
   }
 
-  .similar-games-container {
-    margin: 20px 5px; /* Adjusted to maintain increased top/bottom spacing */
-  }
+  /* .similar-games-container {
+    margin: 20px 5px;
+  } */
 
   .similar-games-left {
     height: 250px;
@@ -1087,16 +1087,6 @@
 }
 
 /* Sidbar-extra */
-a {
-  color: var(--grey-600);
-  text-decoration: none;
-}
-.btn {
-  background-color: transparent;
-  border: none;
-  cursor: pointer;
-  color: var(--grey-600);
-}
 
 #backdrop {
   background-color: black;
@@ -1125,6 +1115,10 @@ a {
   border-top-right-radius: 8px;
   border-bottom-right-radius: 8px;
   z-index: 90;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2em;
 }
 
 #sidebar::-webkit-scrollbar {
@@ -1160,12 +1154,8 @@ a {
 }
 
 #sidebar-footer {
-  position: absolute;
-  bottom: 3em;
-  left: 50%;
   width: 100%;
   text-align: center;
-  transform: translateX(-50%);
   font-size: 12px;
 }
 

@@ -5,23 +5,55 @@ if (localStorage.getItem("auth-token")) {
 document.querySelector(".login__form").addEventListener("submit", function (e) {
   e.preventDefault();
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value.trim();
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const emailError = document.getElementById("email-error");
+  const passwordError = document.getElementById("password-error");
 
-  if (!email || !password) {
-    alert("Please fill in both email and password.");
-    return;
-  }
+  const email = emailInput.value.trim();
+  const password = passwordInput.value.trim();
+
+  let isValid = true;
+
+  // Reset all messages and styles
+  emailError.textContent = "";
+  passwordError.textContent = "";
+  emailError.style.display = "none";
+  passwordError.style.display = "none";
+  emailInput.classList.remove("invalid", "valid");
+  passwordInput.classList.remove("invalid", "valid");
 
   const emailRegex = /^[a-zA-Z0-9._%+-]+@bajratechnologies\.com$/;
 
-  if (!emailRegex.test(email)) {
-    alert(
-      "Please enter a valid email address ending with @bajratechnologies.com."
-    );
-    return;
+  // Validate Email
+  if (!email) {
+    emailError.textContent = "Email is required.";
+    emailError.style.display = "block";
+    emailInput.classList.add("invalid");
+    isValid = false;
+  } else if (!emailRegex.test(email)) {
+    emailError.textContent =
+      "Please enter a valid email ending with @bajratechnologies.com.";
+    emailError.style.display = "block";
+    emailInput.classList.add("invalid");
+    isValid = false;
+  } else {
+    emailInput.classList.add("valid");
   }
 
+  // Validate Password
+  if (!password) {
+    passwordError.textContent = "Password is required.";
+    passwordError.style.display = "block";
+    passwordInput.classList.add("invalid");
+    isValid = false;
+  } else {
+    passwordInput.classList.add("valid");
+  }
+
+  if (!isValid) return;
+
+  // If valid, proceed to login
   fetch(`${window.btp_config.BTP_API_URL}/api/auth/login`, {
     method: "POST",
     headers: {
@@ -37,13 +69,17 @@ document.querySelector(".login__form").addEventListener("submit", function (e) {
         localStorage.setItem("email", email);
         localStorage.setItem("user-id", data.user.id);
         window.location.href = "/client/index.html";
-        console.log(data);
       } else {
-        alert(`Error: ${data.message}`);
+        // Inline error from backend
+        passwordError.textContent = data.message || "Login failed.";
+        passwordError.style.display = "block";
+        passwordInput.classList.add("invalid");
       }
     })
     .catch((error) => {
       console.error("Error during login:", error);
-      alert("An error occurred. Please try again.");
+      passwordError.textContent = "An error occurred. Please try again.";
+      passwordError.style.display = "block";
+      passwordInput.classList.add("invalid");
     });
 });
