@@ -126,6 +126,8 @@ const gameContainer = document.querySelector(".head__container");
 const toggleFooterBtn = document.getElementById("toggleFooterBtn");
 const cardFooter = document.querySelector(".card-footer");
 const cardImage = document.querySelector(".card-image");
+const playBtn = document.querySelector(".play-button");
+const gameCtrl = document.querySelector('.icon-button[data-tooltip="Game Controls"]');
 
 // Press esc key to exit
 const escHint = document.createElement("div");
@@ -169,6 +171,19 @@ document.addEventListener("keydown", function (event) {
   ) {
     exitFullscreen();
   }
+});
+
+//play button fullscreen
+playBtn.addEventListener('click',function(){
+  gameContainer.classList.add("fullscreen-mode");
+})
+
+//game control scroll down
+gameCtrl.addEventListener('click', () => {
+  window.scrollTo({
+    top: document.documentElement.scrollHeight,
+    behavior: 'smooth'
+  });
 });
 
 function showEscHint() {
