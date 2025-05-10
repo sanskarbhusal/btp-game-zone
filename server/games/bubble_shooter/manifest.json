@@ -1,0 +1,15 @@
+{
+  "id": 14,
+  "title": "Bubble Shooter",
+  "slug": "bubble-shooter",
+  "releaseDate": "2025-04-07",
+  "description": "Bubble Shooter is a fast-paced, color-matching arcade game where players control a cannon at the bottom of the screen and shoot colored bubbles upward toward a grid. The objective is to clear clusters of three or more same-colored bubbles before the bubble grid reaches the bottom. With increasing levels, the challenge escalates through faster grid advancement.",
+  "gameControl": "Use the mouse to control the direction of the shooter cannon. By clicking and holding the mouse, the player can aim the cannon, adjusting the trajectory of the bubbles. Releasing the mouse button fires the bubble, which then travels toward the targeted area. The goal is to match bubbles of the same color to clear them from the screen.",
+  "url": "http://bubble-shooter-0d04ba.pages.bajratechnologies.com/",
+  "developer": "Suman Khatiwada",
+  "batchName": "Neptune",
+  "stackName": "Python",
+  "tags": ["Puzzle", "Bubble"],
+  "categories": ["Puzzle", "Casual", "Arcade"],
+  "thumbnail": "games/bubble_shooter/Bubble shooter.png"
+}

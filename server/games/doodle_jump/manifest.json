@@ -1,0 +1,15 @@
+{
+  "id": 7,
+  "title": "Doodle Jump",
+  "slug": "doodle-jump",
+  "releaseDate": "2025-05-01",
+  "description": "Doodle Jump is a fun and addictive vertical-scrolling platformer game where you control a cute character that automatically jumps, and your goal is to guide it upward by landing on platforms while avoiding obstacles and enemies. The higher you go, the higher your score!",
+  "gameControl": "A/D or Right/Left Arrow Keys for Left and Right Movement in PC, & Left/Right Swipe in Mobile",
+  "url": "http://doodle-jump-saugat-be62cc.pages.bajratechnologies.com/",
+  "developer": "Saugat Rai",
+  "batchName": "Neptune",
+  "stackName": "Dot Net",
+  "tags": ["casual", "mobile", "platform"],
+  "categories": ["Arcade", "Mobile"],
+  "thumbnail": "doodle_jump/Doodle Jump.png"
+}

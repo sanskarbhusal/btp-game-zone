@@ -8,7 +8,7 @@ import pool from "../config/db.js";
 export const getAllGamesDb = async ({ category, sort }) => {
   const values = [];
   let query = `
-    SELECT games.id, games.title, games.image_url
+    SELECT DISTINCT games.id, games.title, games.image_url
     FROM games
     LEFT JOIN game_categories ON games.id = game_categories.game_id
     LEFT JOIN categories ON game_categories.category_id = categories.id
