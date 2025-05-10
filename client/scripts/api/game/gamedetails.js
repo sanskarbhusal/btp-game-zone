@@ -1,7 +1,8 @@
 document.addEventListener("DOMContentLoaded", async () => {
   // Game Route
-  const id = 1;
-  const url = `http://localhost:9000/api/game/`;
+  const urlParams = new URLSearchParams(window.location.search);
+  const id = urlParams.get("id");
+  const url = `${window.btp_config.BTP_API_URL}/api/game/`;
 
   // Fetch game data
   const gameDetails = await getData(url + id);
@@ -16,6 +17,17 @@ document.addEventListener("DOMContentLoaded", async () => {
   const gameCardDeveloper = document.querySelector(
     ".head__container .card-info p"
   );
+  const breadcrumb = document.querySelector(".breadcrumb");
+  const gameContainer = document.querySelector(".sidebar-similar");
+  const gameBox = document.querySelector(".similar-games");
+  const developerName = document.querySelector(".developer-name");
+  const playCount = document.querySelector(".play-count");
+  const releasedDate = document.querySelector(".released-date");
+  const stackName = document.querySelector(".stack-name");
+  const updatedDate = document.querySelector(".updated-date");
+  const batchName = document.querySelector(".batch-name");
+  const gameDescriptionContainer = document.querySelector(".game-description");
+  const gameControl = document.querySelector(".game-controls");
 
   if (gameDetails) {
     if (gameCardImage) {
@@ -28,8 +40,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   // Containers
-  const breadcrumb = document.querySelector(".breadcrumb");
-
   if (gameDetails && breadcrumb) {
     breadcrumb.innerHTML = `
       <a href="#" id="home">
@@ -43,6 +53,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const tagList = document.querySelector(".tags");
 
+  //similar games portion
   if (gameDetails) {
     if (gameDetails.tags) {
       const tags = gameDetails.tags;
@@ -69,23 +80,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     gameControl.textContent = gameDetails.game_control;
   }
 
-  const developerName = document.querySelector(".developer-name");
-  const playCount = document.querySelector(".play-count");
-  const releasedDate = document.querySelector(".released-date");
-  const stackName = document.querySelector(".stack-name");
-  const updatedDate = document.querySelector(".updated-date");
-  const batchName = document.querySelector(".batch-name");
+  const similar_games_url = `${window.btp_config.BTP_API_URL}/api/game/suggested/${id}`;
 
-  const gameDescriptionContainer = document.querySelector(".game-description");
-
-  const gameControl = document.querySelector(".game-controls");
-
-  //similar games portion
-
-  const gameContainer = document.querySelector(".sidebar-similar");
-
-  const gameBox = document.querySelector(".similar-games");
-  const allgames = await getData(url);
+  const allgames = await getData(similar_games_url);
 
   if (allgames) {
     allgames.forEach((game) => {
@@ -99,6 +96,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         
         </div>
       `;
+
+      // Add event listener to redirect when clicked
+      gameCard.addEventListener("click", () => {
+        window.location.href = `/client/pages/gameDetails.html?id=${game.id}`; // Redirect to game details page with game ID
+      });
 
       gameBox.appendChild(gameCard);
     });
@@ -127,7 +129,9 @@ const toggleFooterBtn = document.getElementById("toggleFooterBtn");
 const cardFooter = document.querySelector(".card-footer");
 const cardImage = document.querySelector(".card-image");
 const playBtn = document.querySelector(".play-button");
-const gameCtrl = document.querySelector('.icon-button[data-tooltip="Game Controls"]');
+const gameCtrl = document.querySelector(
+  '.icon-button[data-tooltip="Game Controls"]'
+);
 
 // Press esc key to exit
 const escHint = document.createElement("div");
@@ -174,15 +178,15 @@ document.addEventListener("keydown", function (event) {
 });
 
 //play button fullscreen
-playBtn.addEventListener('click',function(){
+playBtn.addEventListener("click", function () {
   gameContainer.classList.add("fullscreen-mode");
-})
+});
 
 //game control scroll down
-gameCtrl.addEventListener('click', () => {
+gameCtrl.addEventListener("click", () => {
   window.scrollTo({
     top: document.documentElement.scrollHeight,
-    behavior: 'smooth'
+    behavior: "smooth",
   });
 });
 
