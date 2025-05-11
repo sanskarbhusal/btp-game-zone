@@ -2,11 +2,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const config = {
     images: [
    
-      {
-        src: "/client/assets/images/feature_graphics/Feature Graphics _ Frogger.png",
-        gameName: "Frogger",
-        devName: "Apocalypse Co",
-      },
      
       {
         src: "/client/assets/images/feature_graphics/right-section.png",
@@ -16,24 +11,24 @@ document.addEventListener("DOMContentLoaded", function () {
       {
         src: "/client/assets/images/feature_graphics/Feature Graphics _ Space Invader.png",
         gameName: "Space Invader",
-        devName: "Speed Devils",
+        devName: "Ram Timalsina",
       },
       {
         src: "/client/assets/images/feature_graphics/Feature Graphics _ Frogger.png",
         gameName: "Frogger",
-        devName: "Apocalypse Co",
+        devName: "Nitesh Yadav",
       },
       {
         src: "/client/assets/images/feature_graphics/Feature Graphics _ Flappy Bird.png",
         gameName: "Flappy Bird",
-        devName: "Apocalypse Co",
+        devName: "Saffi",
       },
       
       {
         
         src: "/client/assets/images/feature_graphics/left-section.png",
         gameName: "Cyber Adventure",
-        devName: "Neon Studios",
+        devName: "Bajra Section",
       },
       {
         src: "/client/assets/images/feature_graphics/game.png",
