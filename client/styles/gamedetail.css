@@ -33,7 +33,7 @@ li {
   list-style: none;
 }
 
-.container {
+.containers {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-md);
@@ -200,7 +200,7 @@ li {
   background-color: rgb(172, 13, 13);
 }
 @media (max-width: 768px) {
-  .container {
+  .containers {
     flex-direction: column;
   }
 

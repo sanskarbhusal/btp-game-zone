@@ -2,31 +2,31 @@ document.addEventListener("DOMContentLoaded", function () {
   const config = {
     images: [
    
-     
+
       {
-        src: "/client/assets/images/feature_graphics/right-section.png",
+        src: "./assets/images/feature_graphics/right-section.png",
         gameName: "Dragon Quest",
         devName: "Fantasy Forge",
       },
       {
-        src: "/client/assets/images/feature_graphics/Feature Graphics _ Space Invader.png",
+        src: "./assets/images/feature_graphics/Feature Graphics _ Space Invader.png",
         gameName: "Space Invader",
         devName: "Ram Timalsina",
       },
       {
-        src: "/client/assets/images/feature_graphics/Feature Graphics _ Frogger.png",
+        src: "./assets/images/feature_graphics/Feature Graphics _ Frogger.png",
         gameName: "Frogger",
         devName: "Nitesh Yadav",
       },
       {
-        src: "/client/assets/images/feature_graphics/Feature Graphics _ Flappy Bird.png",
+        src: "./assets/images/feature_graphics/Feature Graphics _ Flappy Bird.png",
         gameName: "Flappy Bird",
         devName: "Saffi",
       },
       
       {
         
-        src: "/client/assets/images/feature_graphics/left-section.png",
+        src: "./assets/images/feature_graphics/left-section.png",
         gameName: "Cyber Adventure",
         devName: "Bajra Section",
       },
