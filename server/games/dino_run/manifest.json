@@ -1,16 +1,15 @@
 {
-    "id": 2,
-    "title": "Dino Run",
-    "slug": "dino-run",
-    "releaseDate": "2025-04-04",
-    "description": "Dino Run is a simple fastpaced sidescrolling arcade game in which the player controls a running dinosaurtypically a pixelated TRexthat must survive for as long as possible by avoiding obstacles The game is best known as the offline browser game in Google Chrome which appears when there is no internet connection",
-    "gameControl": "Run Jump space Duck down key",
-    "url": "http://btp-j-25-03.pages.bajratechnologies.com/dotnet/abhishek/dino-runner-game/",
-    "developer": "abhishek",
-    "batchName": "neptune",
-    "stackName": "dotnet",
-    "tags": ["archade", "platform", "casual", "scrolling", "action"],
-    "categories": ["Offline", "Action", "Arcade"],
-    "thumbnail":"games/dino_run/dino_run.png"
-  }
-  
+  "id": 2,
+  "title": "Dino Run",
+  "slug": "dino-run",
+  "releaseDate": "2025-04-04",
+  "description": "Dino Run is a simple fastpaced sidescrolling arcade game in which the player controls a running dinosaurtypically a pixelated TRexthat must survive for as long as possible by avoiding obstacles The game is best known as the offline browser game in Google Chrome which appears when there is no internet connection",
+  "gameControl": "Run Jump space Duck down key",
+  "url": "http://btp-j-25-03.pages.bajratechnologies.com/dotnet/abhishek/dino-runner-game/",
+  "developer": "abhishek",
+  "batchName": "Neptune",
+  "stackName": "dotnet",
+  "tags": ["archade", "platform", "casual", "scrolling", "action"],
+  "categories": ["Offline", "Action", "Arcade"],
+  "thumbnail": "games/dino_run/dino_run.png"
+}

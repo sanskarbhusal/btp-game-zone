@@ -1,16 +1,15 @@
 {
-    "id":9,
-    "title": "Flappy Bird",
-    "slug": "flappy-bird",
-    "releaseDate": "2013-05-13",
-    "description": "Flappy Bird  is an endless runner game with a one button gaming design to control a bird to fly through gaps between pipes without hitting them for as long as you can .\nIt is an arcade style game in which the player controls the bird  which moves persistently to the right untill game over. ",
-    "gameControl": "Use spacebar  or  Use Mouse click ",
-    "url": "http://flappybird-786e3b.pages.bajratechnologies.com/ ",
-    "developer": "Saffi",
-    "batchName": "BTP2",
-    "stackName": "Angular",
-    "tags": ["arcade","2d","retro","Single Player","Endless"],
-    "categories": ["Adventure", "Arcade"],
-    "thumbnail":"flappy_bird/Flappy Bird.png"
-  }
-  
+  "id": 9,
+  "title": "Flappy Bird",
+  "slug": "flappy-bird",
+  "releaseDate": "2013-05-13",
+  "description": "Flappy Bird  is an endless runner game with a one button gaming design to control a bird to fly through gaps between pipes without hitting them for as long as you can .\nIt is an arcade style game in which the player controls the bird  which moves persistently to the right untill game over. ",
+  "gameControl": "Use spacebar  or  Use Mouse click ",
+  "url": "http://flappybird-786e3b.pages.bajratechnologies.com/ ",
+  "developer": "Saffi",
+  "batchName": "Neptune",
+  "stackName": "Angular",
+  "tags": ["arcade", "2d", "retro", "Single Player", "Endless"],
+  "categories": ["Adventure", "Arcade"],
+  "thumbnail": "games/flappy_bird/Flappy Bird.png"
+}

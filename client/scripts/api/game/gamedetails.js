@@ -30,6 +30,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   const gameControl = document.querySelector(".game-controls");
 
   if (gameDetails) {
+    const gameIframe = document.querySelector(".head__container iframe");
+    if (gameIframe) {
+      gameIframe.src = gameDetails.game_url;
+    }
+
+    document.title = gameDetails.title;
+
+    const pageTitle = document.querySelector("h1");
+    if (pageTitle) pageTitle.textContent = gameDetails.title;
+
     if (gameCardImage) {
       gameCardImage.src = gameDetails.image_url;
       gameCardImage.alt = gameDetails.title;

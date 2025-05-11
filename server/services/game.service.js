@@ -50,7 +50,7 @@ class GameService {
         recommendedGames.map(async (gameId) => {
           const game = await getGameByIdDb(gameId);
           return game || null; // return null if not found
-        }),
+        })
       )
     ).filter(Boolean); // removes nulls
 
