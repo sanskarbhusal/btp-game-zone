@@ -216,6 +216,13 @@
   height: 100%;
 }
 
+.game-overlay::before {
+  content: "";
+  position: absolute;
+  box-shadow: inset 0px -50px 40px 5px rgba(22, 21, 21, 0.73);
+  z-index: 2;
+}
+
 .batch-tag {
   background: rgba(255, 255, 255, 0.901);
   color: black;
