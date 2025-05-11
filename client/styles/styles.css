@@ -979,12 +979,9 @@
   width: 100%;
   object-fit: cover;
   transition: all 0.9s ease-in-out;
-  margin: 0 -1rem;
 }
 
 .custom-hero-left-slide {
-  border-top: 0.3rem solid var(--grey-200);
-  border-bottom: 0.3rem solid var(--grey-200);
   height: 99.7%;
   left: 0;
   width: 10%;
@@ -1002,8 +999,6 @@
 }
 
 .custom-hero-right-slide {
-  border-top: 0.3rem solid var(--grey-200);
-  border-bottom: 0.3rem solid var(--grey-200);
   height: 99.7%;
   left: 80%;
   width: 22%;
@@ -1254,4 +1249,76 @@
     max-width: 100%;
     margin: 0 auto;
   }
+}
+
+/* hero sliders  slight bounce effect*/
+@keyframes BounceCenter {
+  0% {
+    transform: translateX(0) scaleX(1);
+  }
+  30% {
+    transform: translateX(-0.5%) scaleX(0.98);
+  }
+  50% {
+    transform: translateX(0.5%) scaleX(1.03);
+  }
+  70% {
+    transform: translateX(-0.2%) scaleX(1.005);
+  }
+  100% {
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+@keyframes BounceLeft {
+  0% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(-5.5%);
+  }
+  50% {
+    transform: translateX(-10.5%);
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(-8.2%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes BounceRight {
+  0% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(18.5%);
+  }
+  50% {
+    transform: translateX(15.5%);
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(8.2%);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.animate-bounce-center {
+  animation: BounceCenter 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-bounce-left {
+  animation: BounceLeft 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-bounce-right {
+  animation: BounceRight 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
