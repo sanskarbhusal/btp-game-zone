@@ -11,6 +11,6 @@
     "stackName": "Angular",
     "tags": ["arcade","2d","retro","Single Player","Endless"],
     "categories": ["Adventure", "Arcade"],
-    "thumbnail":"flappy_bird/Flappy Bird.png"
+    "thumbnail":"games/flappy_bird/Flappy Bird.png"
   }
   

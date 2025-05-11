@@ -11,5 +11,5 @@
     "stackName": "Quality Assurance",
     "tags": ["classic", "arcade", "brick-breaker"],
     "categories": ["Classic", "Arcade"],
-    "thumbnail": "breakout/breakout.png"
+    "thumbnail": "games/breakout/breakout.png"
 }

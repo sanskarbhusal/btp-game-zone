@@ -1,34 +1,45 @@
 document.addEventListener("DOMContentLoaded", function () {
   const config = {
     images: [
+   
+     
       {
-        src: "/client/assets/images/img1.jpg",
-        gameName: "Cyber Adventure",
-        devName: "Neon Studios",
-      },
-      {
-        src: "/client/assets/images/img2.jpg",
-        gameName: "Space Odyssey",
-        devName: "Galactic Games",
-      },
-      {
-        src: "/client/assets/images/img3.jpg",
+        src: "/client/assets/images/feature_graphics/right-section.png",
         gameName: "Dragon Quest",
         devName: "Fantasy Forge",
       },
       {
-        src: "/client/assets/images/img4.jpg",
-        gameName: "Racing Legends",
-        devName: "Speed Devils",
+        src: "/client/assets/images/feature_graphics/Feature Graphics _ Space Invader.png",
+        gameName: "Space Invader",
+        devName: "Ram Timalsina",
       },
       {
-        src: "/client/assets/images/img5.jpg",
-        gameName: "Zombie Survival",
-        devName: "Apocalypse Co",
+        src: "/client/assets/images/feature_graphics/Feature Graphics _ Frogger.png",
+        gameName: "Frogger",
+        devName: "Nitesh Yadav",
       },
+      {
+        src: "/client/assets/images/feature_graphics/Feature Graphics _ Flappy Bird.png",
+        gameName: "Flappy Bird",
+        devName: "Saffi",
+      },
+      
+      {
+        
+        src: "/client/assets/images/feature_graphics/left-section.png",
+        gameName: "Cyber Adventure",
+        devName: "Bajra Section",
+      },
+      {
+        src: "/client/assets/images/feature_graphics/game.png",
+        gameName: "Space Odyssey",
+        devName: "Galactic Games",
+      }
+    
+     
     ],
     autoAdvance: true,
-    autoAdvanceInterval: 2000,
+    autoAdvanceInterval: 4000,
   };
 
   const slider = document.querySelector(".custom-hero-slider");
