@@ -51,3 +51,28 @@ signOutButton.addEventListener("click", () => {
 });
 
 updateUI(); // Initialize UI based on login state
+
+const syncButton = document.getElementById("sync-manifest");
+
+syncButton.addEventListener("click", async () => {
+  try {
+    const response = await fetch(
+      `${window.btp_config.BTP_API_URL}/api/game/sync/games/`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    );
+    if (!response.ok) {
+      throw new Error(`Server responded with status ${response.status}`);
+    }
+
+    const result = await response.json();
+    alert(result.detail || "Sync completed successfully.");
+  } catch (error) {
+    console.error("Sync failed:", error);
+    alert("Failed to sync games. Please try again.");
+  }
+});
