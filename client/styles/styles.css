@@ -239,6 +239,9 @@
 }
 
 /* New Games Section */
+.new-games-section {
+  margin-top: 4rem;
+}
 .new-games-section .header .arrow {
   background: none;
   border: none;
