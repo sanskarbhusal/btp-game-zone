@@ -16,19 +16,22 @@ document.addEventListener("DOMContentLoaded", () => {
       const popularGames = data;
 
       popularGames.forEach((game) => {
+        const imageUrl = game.image_url
+          ? `${window.btp_config.BTP_API_URL}/${game.image_url}`
+          : "/client/assets/images/default_image.png";
         const card = document.createElement("div");
         card.className = "card"; // Matches the CSS class for Most Popular Games
         card.innerHTML = `
           <div class="game-overlay">
-            <button class="batch-tag">${game.batch || "Batch Unknown"}</button>
+            <button class="batch-tag">${
+              game.batch_name || "Batch Unknown"
+            }</button>
             <div class="card-img-wrapper">
-              <img src="${
-                game.img || "/client/assets/images/default_image.png" //need to ammend for the image...
-              }" alt="${game.title}" class="card-img">
+              <img src="${imageUrl}" alt="${game.title}" class="card-img">
             </div>
             <div class="card-info">
               <strong>${game.title}</strong><br>
-              <small>${game.author}</small>
+              <small>${game.developer_name}</small>
             </div>
           </div>
         `;
@@ -62,19 +65,22 @@ document.addEventListener("DOMContentLoaded", () => {
       const newGames = data;
 
       newGames.forEach((game) => {
+        const imageUrl = game.image_url
+          ? `${window.btp_config.BTP_API_URL}/${game.image_url}`
+          : "/client/assets/images/default_image.png";
         const gameCard = document.createElement("div");
         gameCard.className = "game-container"; // Matches the CSS class for New Games
         gameCard.innerHTML = `
        <div class="game-overlay">
-         <button class="batch-tag">${game.batch || "Batch Unknown"}</button>
+         <button class="batch-tag">${
+           game.batch_name || "Batch Unknown"
+         }</button>
          <div class="card-img-wrapper">
-           <img src="${
-             game.img || "/client/assets/images/default_image.png"
-           }" alt="${game.title}" class="card-img">
+           <img src="${imageUrl}" alt="${game.title}" class="card-img">
          </div>
          <div class="game-info">
            <strong>${game.title}</strong><br>
-           <small>${game.author}</small>
+           <small>${game.developer_name}</small>
          </div>
        </div>
      `;

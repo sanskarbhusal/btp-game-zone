@@ -8,10 +8,13 @@ import pool from "../config/db.js";
 export const getAllGamesDb = async ({ category, sort }) => {
   const values = [];
   let query = `
-    SELECT DISTINCT games.id, games.title, games.image_url
+    SELECT DISTINCT games.id, games.title, games.image_url,  b.batch_name, 
+      d.developer_name
     FROM games
     LEFT JOIN game_categories ON games.id = game_categories.game_id
     LEFT JOIN categories ON game_categories.category_id = categories.id
+    LEFT JOIN batches b ON games.batch_id = b.id
+    LEFT JOIN developers d ON games.developer_id = d.id
   `;
 
   const conditions = [];
@@ -45,6 +48,8 @@ export const getGameByIdDb = async (id) => {
     g.play_count,
     g.description,
     g.image_url,
+    g.game_slug,
+    g.game_url, 
     g.game_control,
     g.created_at,
     g.updated_at,

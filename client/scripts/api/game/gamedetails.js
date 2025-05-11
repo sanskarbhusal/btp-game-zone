@@ -30,6 +30,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   const gameControl = document.querySelector(".game-controls");
 
   if (gameDetails) {
+    const gameIframe = document.querySelector(".head__container iframe");
+    if (gameIframe) {
+      gameIframe.src = gameDetails.game_url;
+    }
+
+    document.title = gameDetails.title;
+
+    const pageTitle = document.querySelector("h1");
+    if (pageTitle) pageTitle.textContent = gameDetails.title;
+
     if (gameCardImage) {
       gameCardImage.src = gameDetails.image_url;
       gameCardImage.alt = gameDetails.title;
@@ -218,3 +228,99 @@ document.querySelector(".play-button")?.addEventListener("click", (e) => {
     }, 300);
   }
 });
+
+//CurrentScore
+window.addEventListener("message", (event) => {
+  if (event.data?.type === "GAME_OVER") {
+    const currentScore = event.data.currentscore;
+    const accessToken = localStorage.getItem("auth-token");
+    const username = localStorage.getItem("username");
+    const userId = localStorage.getItem("user-id");
+
+    const isLoggedIn = Boolean(accessToken && username && userId);
+
+    if (isLoggedIn) {
+      const accessToken = localStorage.getItem("auth-token");
+
+      // Get game ID from URL (you already did this on DOMContentLoaded)
+      const urlParams = new URLSearchParams(window.location.search);
+      const gameId = urlParams.get("id");
+
+      if (!gameId) {
+        console.error("Missing game ID. Cannot save score.");
+        return;
+      }
+
+      fetch(`${window.btp_config.BTP_API_URL}/api/game-score`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "auth-token": accessToken,
+        },
+        body: JSON.stringify({
+          game_id: parseInt(gameId),
+          score: parseInt(currentScore),
+        }),
+      })
+        .then((res) => {
+          if (!res.ok) throw new Error("Failed to save score");
+          return res.json();
+        })
+        .then((data) => {
+          console.log("Score saved successfully:", data);
+          // Optionally update UI or show notification
+        })
+        .catch((error) => {
+          console.error("Error saving score:", error);
+        });
+    }
+  }
+});
+
+const isLoggedIn = Boolean(
+  localStorage.getItem("auth-token") &&
+    localStorage.getItem("username") &&
+    localStorage.getItem("user-id")
+);
+
+if (isLoggedIn) {
+  const scoreContainer = document.createElement("div");
+  scoreContainer.className = "similar-games";
+  scoreContainer.style.marginBottom = "1rem"; // Add spacing
+  scoreContainer.innerHTML = `
+    <h2>Score</h2>
+    <p id="user-score">Highest Score : 0</p>
+  `;
+
+  const sidebar = document.querySelector(".sidebar-similar");
+  const similarGamesSection = document.querySelector(".similar-games");
+
+  sidebar.insertBefore(scoreContainer, similarGamesSection);
+
+  // Fetch highest score from the server if applicable
+  const accessToken = localStorage.getItem("auth-token");
+  const urlParams = new URLSearchParams(window.location.search);
+  const gameId = urlParams.get("id");
+
+  if (gameId) {
+    fetch(`${window.btp_config.BTP_API_URL}/api/game-score/highest/${gameId}`, {
+      headers: {
+        "auth-token": accessToken,
+      },
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to fetch highest score");
+        return res.json();
+      })
+      .then((data) => {
+        const highestScore = data?.highest_score || 0;
+        const scoreDisplay = document.getElementById("user-score");
+        if (scoreDisplay) {
+          scoreDisplay.textContent = `Highest Score : ${highestScore}`;
+        }
+      })
+      .catch((error) => {
+        console.error("Error fetching highest score:", error);
+      });
+  }
+}

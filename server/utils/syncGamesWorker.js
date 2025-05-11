@@ -184,7 +184,7 @@ const loadGame = async (path, gameDetail) => {
         gameDetail.title,
         gameDetail.releaseDate,
         gameDetail.description,
-        gameDetail.url,
+        gameDetail.thumbnail,
         gameDetail.gameControl,
         batchId,
         developerId,

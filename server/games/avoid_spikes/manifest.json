@@ -7,9 +7,9 @@
   "gameControl": "Use A and D keys or Left/Right Arrow keys to move.On mobile, tap and swipe left or right to control the character.",
   "url": "http://avoid-spikes-50985b.pages.bajratechnologies.com/",
   "developer": "prachanda",
-  "batchName": "BTP2",
+  "batchName": "Neptune",
   "stackName": "Python",
   "tags": ["bubble", "reaction", "timing"],
   "categories": ["Adventure", "Arcade"],
-  "thumbnail": "games/Avoid Spikes.png"
+  "thumbnail": "games/avoid_spikes/Avoid Spikes.png"
 }
