@@ -10,13 +10,22 @@ Frontend of BTP GAME ZONE Platform
 
 ---
 
-## Environment Variables
+## Environment Configuration
 
-To run this project, you need to set up the following environment variables. Create a `.env` file in the `client` root directory and add the following:
+The frontend connects to the backend API using a configuration object defined in /client/scripts/api/base/config.js :
 
-### Note: Add environment variables
+By default, the configuration looks like this:
 
----
+````javascript
+(function () {
+  const btp_config = {
+    BTP_API_URL: "http://localhost:9000",
+  };
+
+  window.btp_config = btp_config;
+})();
+
+🔧 To use a different backend API URL, edit the BTP_API_URL value in this file.
 
 ## Setup Guide
 
@@ -24,7 +33,7 @@ To run this project, you need to set up the following environment variables. Cre
 
 ```bash
 git clone git@git.bajratechnologies.com:sanish/btp-game-zone.git
-```
+````
 
 ### Step 2: Run the Development Server
 
@@ -37,7 +46,7 @@ npm run dev
 
 ### Step 3: Set Up environment variables
 
-Create a `.env` file in the `client` root and add the environment variables listed in the Environment Variables section above
+The frontend connects to the backend API using a configuration object defined in /client/scripts/api/base/config.js
 
 ### Step 4: Serve the Client Application
 
