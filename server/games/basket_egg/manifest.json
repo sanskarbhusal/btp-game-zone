@@ -7,10 +7,10 @@
     "gameControl": "Use Left/Right Arrow keys to move.\nEscape key for pause and Spacebar for restart",
     "url": "http://basket-egg-assignment-cff16a.pages.bajratechnologies.com/",
     "developer": "sambid",
-    "batchName": "BTP2",
+    "batchName": "Neptune",
     "stackName": "Angular",
     "tags": ["farm", "reaction", "eggs","2d"],
     "categories": ["Indie", "Arcade"],
-    "thumbnail":"basket_egg/basket_egg.png"
+    "thumbnail":"/games/basket_egg/basket_egg.png"
   }
   
