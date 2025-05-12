@@ -81,17 +81,17 @@ document.addEventListener("DOMContentLoaded", function () {
           console.log("Response data:", data);
 
           if (data && data.username) {
-            alert("Profile updated successfully.");
+            Console.log("Profile updated successfully.");
             localStorage.setItem("username", data.username);
             usernameInput.value = data.username;
             window.location.href = "/client/index.html";
           } else {
-            alert("Failed to update profile.");
+            Console.log("Failed to update profile.");
           }
         })
         .catch((error) => {
           console.error("Error updating profile:", error);
-          alert("An error occurred. Please try again.");
+          console.log("An error occurred. Please try again.");
         });
     });
 });
