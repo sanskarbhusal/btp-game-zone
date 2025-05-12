@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       gameCard.setAttribute("class", "similar-game");
       const imageUrl = game.image_url
         ? `${window.btp_config.BTP_API_URL}/${game.image_url}`
-        : "/client/assets/images/default_image.png";
+        : "../assets/images/default_image.png";
 
       gameCard.innerHTML = `
         <img src="${imageUrl}" alt="${game.title}" class="game-img" />
@@ -112,7 +112,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       // Add event listener to redirect when clicked
       gameCard.addEventListener("click", () => {
-        window.location.href = `/client/pages/gameDetails.html?id=${game.id}`; // Redirect to game details page with game ID
+        window.location.href = `../pages/gameDetails.html?id=${game.id}`; // Redirect to game details page with game ID
       });
 
       gameBox.appendChild(gameCard);

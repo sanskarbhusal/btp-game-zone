@@ -24,12 +24,10 @@ function sidebarDropdownClickHandler(event) {
 
   if (targetDropdown.classList.contains("active")) {
     targetDropdown.style.maxHeight = "0";
-    this.querySelector("img").src =
-      "/client/assets/icons/downarrowchevron-icon.svg";
+    this.querySelector("img").src = "../assets/icons/downarrowchevron-icon.svg";
   } else {
     targetDropdown.style.maxHeight = targetDropdown.scrollHeight + "px";
-    this.querySelector("img").src =
-      "/client/assets/icons/uparrowchevron-icon.svg";
+    this.querySelector("img").src = "../assets/icons/uparrowchevron-icon.svg";
   }
 
   targetDropdown.classList.toggle("active");

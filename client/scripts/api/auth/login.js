@@ -1,5 +1,5 @@
 if (localStorage.getItem("auth-token")) {
-  window.location.href = "/client/index.html";
+  window.location.href = "../index.html";
 }
 
 document.querySelector(".login__form").addEventListener("submit", function (e) {
@@ -68,7 +68,7 @@ document.querySelector(".login__form").addEventListener("submit", function (e) {
         localStorage.setItem("username", data.user.username);
         localStorage.setItem("email", email);
         localStorage.setItem("user-id", data.user.id);
-        window.location.href = "/client/index.html";
+        window.location.href = "../index.html";
       } else {
         // Inline error from backend
         passwordError.textContent = data.message || "Login failed.";

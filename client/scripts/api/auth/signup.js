@@ -1,5 +1,5 @@
 if (localStorage.getItem("auth-token")) {
-  window.location.href = "/client/index.html";
+  window.location.href = "../index.html";
 }
 
 document
@@ -81,7 +81,7 @@ document
           localStorage.setItem("username", userData.username);
           localStorage.setItem("email", email);
           localStorage.setItem("user-id", data.user.id);
-          window.location.href = "/client/pages/userdetails.html";
+          window.location.href = "../pages/userdetails.html";
         } else {
           emailError.textContent = data.message || "Signup failed.";
           emailError.style.display = "block";

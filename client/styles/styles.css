@@ -9,7 +9,7 @@
 .similar-games-left {
   flex: 1.5;
   background: linear-gradient(to right, #1c1c1c, rgba(0, 0, 0, 0)),
-    url("/client/assets/images/angry_bird.png");
+    url("../assets/images/angry_bird.png");
   background-size: cover;
   background-position: center;
   position: relative;
@@ -274,7 +274,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
-  justify-content: space-between;
+  justify-content: flex-start;
   width: 100%;
 }
 
@@ -395,7 +395,7 @@
 .top-games-highlight {
   flex: 1.16;
   background-image: linear-gradient(to top, #1c1c1c, rgba(0, 0, 0, 0)),
-    url("/client/assets/images/left-section.png");
+    url("../assets/images/left-section.png");
   background-size: cover;
   background-position: center;
   border-radius: 16px;
@@ -415,7 +415,7 @@
 
 .top-games-mini {
   background-image: linear-gradient(to top, #1c1c1c, rgba(0, 0, 0, 0)),
-    url("/client/assets/images/right-section.png");
+    url("../assets/images/right-section.png");
   background-size: cover;
   background-position: center;
   border-radius: 16px;
@@ -955,7 +955,6 @@
   display: flex;
   position: relative;
   align-items: center;
-
 }
 
 .custom-hero-slider {
@@ -1016,7 +1015,7 @@
   left: 10px;
   right: 0;
   padding: 1rem;
-  color:var(--primary-50);
+  color: var(--primary-50);
   transform: translateY(100%);
   transition: transform 0.3s ease;
 
@@ -1036,7 +1035,6 @@
   font-size: 1.5rem;
   margin-bottom: 0.3125rem;
   font-weight: 600;
-  
 }
 
 .custom-hero-info-overlay p {
@@ -1046,7 +1044,6 @@
   font-weight: 500;
   transition: opacity 0.2s;
   opacity: 1;
- 
 }
 
 .custom-hero-info-overlay .custom-hero-view-details-btn {

@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", function () {
             Console.log("Profile updated successfully.");
             localStorage.setItem("username", data.username);
             usernameInput.value = data.username;
-            window.location.href = "/client/index.html";
+            window.location.href = "../index.html";
           } else {
             Console.log("Failed to update profile.");
           }

@@ -29,7 +29,7 @@ function updateUI() {
 }
 
 loginButton.addEventListener("click", () => {
-  window.location.href = "/client/pages/login.html";
+  window.location.href = "./pages/login.html";
 });
 
 profileIcon.addEventListener("click", () => {
@@ -47,7 +47,7 @@ signOutButton.addEventListener("click", () => {
   localStorage.removeItem("email");
   localStorage.removeItem("username");
   localStorage.removeItem("user-id");
-  window.location.href = "/client/index.html";
+  window.location.href = "./index.html";
 });
 
 updateUI(); // Initialize UI based on login state
