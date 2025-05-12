@@ -1,8 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
   const config = {
     images: [
-   
-
       {
         src: "./assets/images/feature_graphics/right-section.png",
         gameName: "Dragon Quest",
@@ -23,20 +21,17 @@ document.addEventListener("DOMContentLoaded", function () {
         gameName: "Flappy Bird",
         devName: "Saffi",
       },
-      
+
       {
-        
         src: "./assets/images/feature_graphics/left-section.png",
         gameName: "Cyber Adventure",
         devName: "Bajra Section",
       },
       {
-        src: "/client/assets/images/feature_graphics/game.png",
+        src: "./assets/images/feature_graphics/game.png",
         gameName: "Space Odyssey",
         devName: "Galactic Games",
-      }
-    
-     
+      },
     ],
     autoAdvance: true,
     autoAdvanceInterval: 4000,

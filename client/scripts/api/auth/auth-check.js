@@ -4,6 +4,6 @@ window.addEventListener("DOMContentLoaded", (event) => {
   const userId = localStorage.getItem("user-id");
 
   if (!accessToken || !username || !userId) {
-    window.location.href = "/client/index.html";
+    window.location.href = "../index.html";
   }
 });

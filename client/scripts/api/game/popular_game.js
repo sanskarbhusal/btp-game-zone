@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
       popularGames.forEach((game) => {
         const imageUrl = game.image_url
           ? `${window.btp_config.BTP_API_URL}/${game.image_url}`
-          : "/client/assets/images/default_image.png";
+          : "../assets/images/default_image.png";
         const card = document.createElement("div");
         card.className = "card"; // Matches the CSS class for Most Popular Games
         card.innerHTML = `
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Add click event listener for redirection
         card.addEventListener("click", () => {
           // Redirect to the game details page, passing the game ID as a query parameter
-          window.location.href = `/client/pages/gamedetails.html?id=${game.id}`;
+          window.location.href = `./pages/gamedetails.html?id=${game.id}`;
         });
         gameContainer.appendChild(card);
       });
@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
       newGames.forEach((game) => {
         const imageUrl = game.image_url
           ? `${window.btp_config.BTP_API_URL}/${game.image_url}`
-          : "/client/assets/images/default_image.png";
+          : "../assets/images/default_image.png";
         const gameCard = document.createElement("div");
         gameCard.className = "game-container"; // Matches the CSS class for New Games
         gameCard.innerHTML = `
@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Add click event listener for redirection
         gameCard.addEventListener("click", () => {
           // Redirect to the game details page, passing the game ID as a query parameter
-          window.location.href = `/client/pages/gamedetails.html?id=${game.id}`;
+          window.location.href = `./pages/gamedetails.html?id=${game.id}`;
         });
 
         gamesGrid.appendChild(gameCard);
