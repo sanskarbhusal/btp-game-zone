@@ -98,9 +98,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     allgames.forEach((game) => {
       const gameCard = document.createElement("div");
       gameCard.setAttribute("class", "similar-game");
+      const imageUrl = game.image_url
+        ? `${window.btp_config.BTP_API_URL}/${game.image_url}`
+        : "/client/assets/images/default_image.png";
 
       gameCard.innerHTML = `
-        <img src="${game.image_url}" alt="${game.title}" class="game-img" />
+        <img src="${imageUrl}" alt="${game.title}" class="game-img" />
         <div class="game-info">
           <h3>${game.title}</h3>
         
@@ -285,7 +288,7 @@ const isLoggedIn = Boolean(
 
 if (isLoggedIn) {
   const scoreContainer = document.createElement("div");
-  scoreContainer.className = "similar-games";
+  scoreContainer.className = "score-container";
   scoreContainer.style.marginBottom = "1rem"; // Add spacing
   scoreContainer.innerHTML = `
     <h2>Score</h2>
