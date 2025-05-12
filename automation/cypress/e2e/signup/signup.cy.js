@@ -108,4 +108,83 @@ describe("Sign Up Page Tests", () => {
       .and("contain", "Invalid email or password format.");
   });
 
+  it("should show custom error if terms and conditions are not accepted", () => {
+    cy.get("#email").type(Cypress.env("validEmail"));
+    cy.get("#password").type(Cypress.env("validPassword"));
+    cy.get(".signup__submit-button").click();
+    cy.get("#signup-terms-error")
+      .should("be.visible")
+      .and("contain", signupErrors.errorMessages.termsNotChecked);
+  });
+
+  it("should accept input in form fields", () => {
+    cy.wait(750);
+    cy.get("#email")
+      .type(Cypress.env("validEmail"))
+      .should("have.value", Cypress.env("validEmail"));
+    cy.get("#password")
+      .type(Cypress.env("validPassword"))
+      .should("have.value", Cypress.env("validPassword"));
+    cy.get("#terms").check().should("be.checked");
+  });
+
+  it("should show a success message after successful signup", () => {
+    cy.intercept("POST", "/api/auth/signup", {
+      statusCode: 201,
+      body: { message: "User registered successfully" },
+    }).as("signupRequest");
+
+    cy.get("#email").type(signupCredentials.validUser.email);
+    cy.get("#password").type(signupCredentials.validUser.password);
+    cy.get("#terms").check();
+    cy.get(".signup__submit-button").click();
+
+    cy.wait("@signupRequest").then((interception) => {
+      expect(interception.response.statusCode).to.eq(201);
+      cy.get("#signup-email-error")
+        .should("be.visible")
+        .and("contain", "User registered successfully");
+    });
+  });
+
+  it("should display an error message if signup fails", () => {
+    cy.intercept("POST", "/api/auth/signup", {
+      statusCode: 400,
+      body: { error: "Email is already in use." },
+    }).as("signupRequest");
+
+    cy.get("#email").type(signupCredentials.validUser.email);
+    cy.get("#password").type(Cypress.env("validPassword"));
+    cy.get("#terms").check();
+    cy.get(".signup__submit-button").click();
+
+    cy.wait("@signupRequest").then((interception) => {
+      expect(interception.response.statusCode).to.eq(400);
+      cy.get("#signup-email-error")
+        .should("be.visible")
+        .invoke("text")
+        .then((text) => {
+          expect(text.trim()).to.equal(
+            signupErrors.errorMessages.emailAlreadyInUse.trim()
+          );
+        });
+    });
+  });
+
+  it("should redirect to the login page after successful signup", () => {
+    cy.intercept("POST", "/api/auth/signup", {
+      statusCode: 201,
+      body: { message: "User registered successfully" },
+    }).as("signupRequest");
+
+    cy.get("#email").type(signupCredentials.validUser.email);
+    cy.get("#password").type(signupCredentials.validUser.password);
+    cy.get("#terms").check();
+    cy.get(".signup__submit-button").click();
+
+    cy.wait("@signupRequest").then((interception) => {
+      expect(interception.response.statusCode).to.eq(201);
+      cy.url().should("include", "/client/pages/login.html");
+    });
+  });
 });
