@@ -28,7 +28,7 @@ class GameService {
   }
 
   async getSuggestedGames(id) {
-    const recommendApi = "http://recommender:8000/recommend?game_id=" + id;
+    const recommendApi = "http://127.0.0.1:8000/recommend?game_id=" + id;
     const recommendedGamesId = await fetch(recommendApi, {
       method: "GET",
       headers: {

@@ -94,3 +94,7 @@ Thumbs.db
 #cypressAutomation
 /automation/package-lock.json
 /automation/cypress/fixtures
+
+#recommender
+/recommender/_pycache_
+/recommender/venv
