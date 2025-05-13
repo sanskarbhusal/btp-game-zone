@@ -94,7 +94,7 @@ Thumbs.db
 #cypressAutomation
 /automation/package-lock.json
 /automation/cypress/fixtures
-/automation/cypress/cypress.env.json
+/automation/cypress.env.json
 /automation/cypress/screenshots
 /automation/cypress/videos
 
