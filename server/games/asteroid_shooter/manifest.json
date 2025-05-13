@@ -11,6 +11,6 @@
     "stackName": "DotNet",
     "tags": ["Asteroid", "Shooter", "Arcade", "Arcadeshooter", "Asteroid", "shooter", "space", "RPG", "space-shooter"],
     "categories": ["Shooter", "Arcade"],
-    "thumbnail":"asteroid_shooter/Asteroid_Shooter.png"
+    "thumbnail":"games/asteroid_shooter/Asteroid_Shooter.png"
   }
   
