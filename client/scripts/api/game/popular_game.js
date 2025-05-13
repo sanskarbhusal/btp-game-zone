@@ -1,3 +1,10 @@
+function capitalizeWords(str) {
+  return str
+    .split(" ")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
+}
+
 // Most Popular Games Section
 document.addEventListener("DOMContentLoaded", () => {
   const gameContainer = document.getElementById("gameContainer");
@@ -30,8 +37,8 @@ document.addEventListener("DOMContentLoaded", () => {
               <img src="${imageUrl}" alt="${game.title}" class="card-img">
             </div>
             <div class="card-info">
-              <strong>${game.title}</strong><br>
-              <small>${game.developer_name}</small>
+              <strong>${capitalizeWords(game.title)}</strong><br>
+              <small>${capitalizeWords(game.developer_name)}</small>
             </div>
           </div>
         `;
@@ -79,8 +86,8 @@ document.addEventListener("DOMContentLoaded", () => {
            <img src="${imageUrl}" alt="${game.title}" class="card-img">
          </div>
          <div class="game-info">
-           <strong>${game.title}</strong><br>
-           <small>${game.developer_name}</small>
+           <strong>${capitalizeWords(game.title)}</strong><br>
+           <small>${capitalizeWords(game.developer_name)}</small>
          </div>
        </div>
      `;
