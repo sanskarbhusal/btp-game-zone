@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", function () {
           console.log("Response data:", data);
 
           if (data && data.username) {
-            Console.log("Profile updated successfully.");
+            console.log("Profile updated successfully.");
             localStorage.setItem("username", data.username);
             usernameInput.value = data.username;
             window.location.href = "../index.html";
