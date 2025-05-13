@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
     viewDetailsBtn.classList.add("custom-hero-view-details-btn");
 
     viewDetailsBtn.addEventListener("click", function () {
-      alert(`Viewing details for ${imageData.gameName}`);
+      console.log(`Viewing details for ${imageData.gameName}`);
     });
 
     infoOverlay.appendChild(gameName);
