@@ -9,5 +9,7 @@ module.exports = defineConfig({
     setupNodeEvents(on, config) {
       return config;
     },
+    pageLoadTimeout:10000,
+    defaultCommandTimeout:8000,
   },
 });
