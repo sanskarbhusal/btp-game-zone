@@ -112,7 +112,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       // Add event listener to redirect when clicked
       gameCard.addEventListener("click", () => {
-        window.location.href = `../pages/gameDetails.html?id=${game.id}`; // Redirect to game details page with game ID
+        window.location.href = `../pages/gamedetails.html?id=${game.game_id}`; // Redirect to game details page with game ID
       });
 
       gameBox.appendChild(gameCard);
