@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", function () {
             usernameInput.value = data.username;
             window.location.href = "../index.html";
           } else {
-            Console.log("Failed to update profile.");
+            console.log("Failed to update profile.");
           }
         })
         .catch((error) => {
