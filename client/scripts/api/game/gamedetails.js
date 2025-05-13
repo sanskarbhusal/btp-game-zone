@@ -1,3 +1,9 @@
+function capitalizeWords(str) {
+  return str
+    .split(" ")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
+}
 document.addEventListener("DOMContentLoaded", async () => {
   // Game Route
   const urlParams = new URLSearchParams(window.location.search);
@@ -58,7 +64,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       <span>/</span>
       <a href="#">${gameDetails.tags[1]}</a>
       <span>/</span>
-      <span style="color: red">${gameDetails.title}</span>`;
+      <span style="color: red">${capitalizeWords(gameDetails.title)}</span>`;
   }
 
   const tagList = document.querySelector(".tags");
@@ -103,9 +109,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         : "../assets/images/default_image.png";
 
       gameCard.innerHTML = `
-        <img src="${imageUrl}" alt="${game.title}" class="game-img" />
+        <img src="${imageUrl}" alt="${capitalizeWords(
+        game.title
+      )}" class="game-img" />
         <div class="game-info">
-          <h3>${game.title}</h3>
+          <h3>${capitalizeWords(game.title)}</h3>
         
         </div>
       `;
