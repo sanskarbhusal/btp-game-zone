@@ -171,20 +171,31 @@ describe("Sign Up Page Tests", () => {
     });
   });
 
-  it("should redirect to the login page after successful signup", () => {
-    cy.intercept("POST", "/api/auth/signup", {
-      statusCode: 201,
-      body: { message: "User registered successfully" },
-    }).as("signupRequest");
+  function generateUniqueEmail() {
+    const timestamp = Date.now();
+    const randomString = Math.random().toString(36).substring(2, 10);
+    return `test.user.<span class="math-inline">\{timestamp\}\.</span>{randomString}@bajratechnologies.com`;
+  }
 
-    cy.get("#email").type(signupCredentials.validUser.email);
-    cy.get("#password").type(signupCredentials.validUser.password);
+  it("should redirect to the user detail page after successful signup", () => {
+    function generateUniqueEmail() {
+      const timestamp = Date.now();
+      const randomString = Math.random().toString(36).substring(2, 10);
+      return `test.user.${timestamp}.${randomString}@bajratechnologies.com`;
+    }
+
+    const testEmail = generateUniqueEmail();
+    
+
+    cy.get("#email").type(testEmail, { parseSpecialCharSequences: false }); // Add the option here
+    cy.get("#password").type(Cypress.env("validPassword"));
     cy.get("#terms").check();
     cy.get(".signup__submit-button").click();
 
     cy.wait("@signupRequest").then((interception) => {
       expect(interception.response.statusCode).to.eq(201);
-      cy.url().should("include", "/client/pages/login.html");
+      cy.url().should("include", "/client/pages/userdetails.html");
     });
   });
+
 });
