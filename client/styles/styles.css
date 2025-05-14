@@ -1019,7 +1019,7 @@
   transform: translateY(100%);
   transition: transform 0.3s ease;
 
-  background: rgba(0, 0, 0, 0.11);
+
   z-index: 3;
 }
 
@@ -1035,15 +1035,18 @@
   font-size: 1.5rem;
   margin-bottom: 0.3125rem;
   font-weight: 600;
+ text-shadow: 5px 5px 6px rgba(59, 57, 57, 0.5);
+
 }
 
 .custom-hero-info-overlay p {
   font-size: 1rem;
   margin-bottom: 0.625rem;
-  color: var(--grey-500);
+  color: var(--grey-50);
   font-weight: 500;
   transition: opacity 0.2s;
   opacity: 1;
+  text-shadow: 5px 5px 6px rgba(73, 68, 68, 0.5);
 }
 
 .custom-hero-info-overlay .custom-hero-view-details-btn {

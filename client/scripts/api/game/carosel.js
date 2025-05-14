@@ -1,37 +1,49 @@
 document.addEventListener("DOMContentLoaded", function () {
   const config = {
     images: [
-      {
-        src: "./assets/images/feature_graphics/right-section.png",
-        gameName: "Dragon Quest",
-        devName: "Fantasy Forge",
+        {
+        id: 8,
+        src: "./assets/images/feature_graphics/Feature Graphics _ Frogger.png",
+        gameName: "Frogger",
+        devName: "Nitesh Yadav",
       },
+     
       {
+         id: 4,
         src: "./assets/images/feature_graphics/Feature Graphics _ Space Invader.png",
         gameName: "Space Invader",
         devName: "Ram Timalsina",
       },
       {
+        id: 8,
         src: "./assets/images/feature_graphics/Feature Graphics _ Frogger.png",
         gameName: "Frogger",
         devName: "Nitesh Yadav",
       },
       {
+        id: 9,
         src: "./assets/images/feature_graphics/Feature Graphics _ Flappy Bird.png",
         gameName: "Flappy Bird",
-        devName: "Saffi",
+        devName: "Saffi Maharjan",
       },
+        {
+        id: 7,
+        src: "./assets/images/feature_graphics/images.jpeg",
+        gameName: "Doodle Jump",
+        devName: "Saugat Rai",
+      },
+      
+          {
+         "id": 2,
+        src: "./assets/images/feature_graphics/dino.jpg",
+        gameName: "Dino Run",
+        devName: "abhishek Timalsina",
+      },
+      
+      
 
-      {
-        src: "./assets/images/feature_graphics/left-section.png",
-        gameName: "Cyber Adventure",
-        devName: "Bajra Section",
-      },
-      {
-        src: "./assets/images/feature_graphics/game.png",
-        gameName: "Space Odyssey",
-        devName: "Galactic Games",
-      },
+      
+      
     ],
     autoAdvance: true,
     autoAdvanceInterval: 4000,
@@ -81,9 +93,13 @@ document.addEventListener("DOMContentLoaded", function () {
     viewDetailsBtn.textContent = "View Details";
     viewDetailsBtn.classList.add("custom-hero-view-details-btn");
 
-    viewDetailsBtn.addEventListener("click", function () {
-      console.log(`Viewing details for ${imageData.gameName}`);
-    });
+   viewDetailsBtn.addEventListener("click", function () {
+  if (imageData.id !== undefined) {
+    window.location.href = `./pages/gamedetails.html?id=${imageData.id}`;
+  } else {
+    console.warn("No ID provided for this game. Cannot redirect to details page.");
+  }
+});
 
     infoOverlay.appendChild(gameName);
     infoOverlay.appendChild(devName);
@@ -239,6 +255,8 @@ document.addEventListener("DOMContentLoaded", function () {
       resetAutoAdvance();
     }
   });
+  
 
   initializeSlider();
 });
+
