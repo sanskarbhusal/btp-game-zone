@@ -41,18 +41,21 @@ document.addEventListener("DOMContentLoaded", async () => {
       gameIframe.src = gameDetails.game_url;
     }
 
-    document.title = gameDetails.title;
+    document.title = capitalizeWords(gameDetails.title);
 
     const pageTitle = document.querySelector("h1");
-    if (pageTitle) pageTitle.textContent = gameDetails.title;
+    if (pageTitle) pageTitle.textContent = capitalizeWords(gameDetails.title);
 
     if (gameCardImage) {
       gameCardImage.src = gameDetails.image_url;
       gameCardImage.alt = gameDetails.title;
     }
-    if (gameCardTitle) gameCardTitle.textContent = gameDetails.title;
+    if (gameCardTitle)
+      gameCardTitle.textContent = capitalizeWords(gameDetails.title);
     if (gameCardDeveloper)
-      gameCardDeveloper.textContent = gameDetails.developer_name;
+      gameCardDeveloper.textContent = capitalizeWords(
+        gameDetails.developer_name
+      );
   }
 
   // Containers
@@ -76,15 +79,16 @@ document.addEventListener("DOMContentLoaded", async () => {
       tags.forEach((tag) => {
         const tagElement = document.createElement("li");
         tagElement.textContent = tag;
+        tagElement.style.backgroundColor = "white";
         tagElement.setAttribute("class", "tag");
         tagList.appendChild(tagElement);
       });
     }
 
-    developerName.textContent = gameDetails.developer_name;
+    developerName.textContent = capitalizeWords(gameDetails.developer_name);
     playCount.textContent = gameDetails.play_count;
-    stackName.textContent = gameDetails.stack_name;
-    batchName.textContent = gameDetails.batch_name;
+    stackName.textContent = capitalizeWords(gameDetails.stack_name);
+    batchName.textContent = capitalizeWords(gameDetails.batch_name);
     releasedDate.textContent = new Date(gameDetails.release_date)
       .toISOString()
       .slice(0, 10);
