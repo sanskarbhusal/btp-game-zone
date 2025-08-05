@@ -19,4 +19,26 @@ const updateUser = async (req, res) => {
   throw new ErrorHandler(401, "Unauthorized");
 };
 
-export { updateUser };
+const deleteUser = async (req, res) => {
+  try {
+    const userId = req.userId;
+
+    const userDeleted = await userService.deleteUser(userId);
+
+    if (userDeleted) {
+      return res.status(200).json({
+        message: "User deleted successfully.",
+      });
+    } else {
+      return res.status(404).json({
+        message: "User not found.",
+      });
+    }
+  } catch (error) {
+    console.error("Error deleting user:", error);
+    return res.status(500).json({
+      message: "An unexpected error occurred while deleting the user.",
+    });
+  }
+};
+export { updateUser, deleteUser };

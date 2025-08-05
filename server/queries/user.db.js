@@ -2,7 +2,7 @@ import pool from "../config/db.js";
 
 export const getAllUsersDb = async () => {
   const { rows: users } = await pool.query(
-    "SELECT id, username, email, gender, date_of_birth, created_at, updated_at FROM users",
+    "SELECT id, username, email, gender, date_of_birth, created_at, updated_at FROM users"
   );
   return users;
 };
@@ -12,32 +12,43 @@ export const createUserDb = async ({ username, email, password_hash }) => {
     `INSERT INTO users(username, email, password_hash)
        VALUES($1, $2, $3)
        RETURNING id, username, email, created_at`,
-    [username, email, password_hash],
+    [username, email, password_hash]
   );
   return user[0];
 };
 
-export const getUserByIdDb = async (id) => {
+export const getUserByIdDb = async id => {
   const { rows: user } = await pool.query("SELECT * FROM users WHERE id = $1", [
     id,
   ]);
   return user[0];
 };
 
-export const getUserByUsernameDb = async (username) => {
+export const getUserByUsernameDb = async username => {
   const { rows: user } = await pool.query(
     "SELECT * FROM users WHERE LOWER(username) = LOWER($1)",
-    [username],
+    [username]
   );
   return user[0];
 };
 
-export const getUserByEmailDb = async (email) => {
+export const getUserByEmailDb = async email => {
   const { rows: user } = await pool.query(
     "SELECT * FROM users WHERE LOWER(email) = LOWER($1)",
-    [email],
+    [email]
   );
   return user[0];
+};
+export const deleteUserById = async userId => {
+  try {
+    const result = await pool.query("DELETE FROM users WHERE id = $1", [
+      userId,
+    ]);
+    return result.rowCount > 0;
+  } catch (error) {
+    console.error("Error deleting user:", error);
+    return false;
+  }
 };
 
 export const updateUserDb = async ({ username, date_of_birth, gender, id }) => {
@@ -46,7 +57,7 @@ export const updateUserDb = async ({ username, date_of_birth, gender, id }) => {
      SET username = $1, date_of_birth = $2, gender = $3
      WHERE id = $4
      RETURNING id, username, date_of_birth, gender`,
-    [username, date_of_birth, gender, id],
+    [username, date_of_birth, gender, id]
   );
 
   return rows[0];

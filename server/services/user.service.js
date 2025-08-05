@@ -2,13 +2,27 @@ import {
   getUserByEmailDb,
   getUserByIdDb,
   updateUserDb,
+  deleteUserById,
   getUserByUsernameDb,
 } from "../queries/user.db.js";
 
 import { ErrorHandler } from "../helpers/error.js";
 
 class UserService {
-  updateUser = async (user) => {
+  deleteUser = async userId => {
+    try {
+      const result = await deleteUserById(userId);
+      if (result.affectedRows > 0) {
+        return { success: true, message: "User deleted" };
+      } else {
+        return { success: false, message: "User not found" };
+      }
+    } catch (error) {
+      console.error("Error deleting user:", error);
+      throw new Error("Database error while deleting user");
+    }
+  };
+  updateUser = async user => {
     const { username, date_of_birth, gender, id } = user;
     const errors = {};
     try {

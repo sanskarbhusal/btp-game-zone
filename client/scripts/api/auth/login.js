@@ -61,8 +61,8 @@ document.querySelector(".login__form").addEventListener("submit", function (e) {
     },
     body: JSON.stringify({ email, password }),
   })
-    .then((response) => response.json())
-    .then((data) => {
+    .then(response => response.json())
+    .then(data => {
       if (data.token) {
         localStorage.setItem("auth-token", data.token);
         localStorage.setItem("username", data.user.username);
@@ -76,7 +76,7 @@ document.querySelector(".login__form").addEventListener("submit", function (e) {
         passwordInput.classList.add("invalid");
       }
     })
-    .catch((error) => {
+    .catch(error => {
       console.error("Error during login:", error);
       passwordError.textContent = "An error occurred. Please try again.";
       passwordError.style.display = "block";
