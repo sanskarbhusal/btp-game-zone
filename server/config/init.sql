@@ -6,11 +6,17 @@ CREATE TABLE users (
     id SERIAL PRIMARY KEY,                           
     username VARCHAR(50) UNIQUE,                     
     email VARCHAR(100) NOT NULL UNIQUE,              
-    password_hash VARCHAR(255) NOT NULL,             
+    password_hash VARCHAR(255),            
     gender gender_type,                           
     date_of_birth DATE,                              
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,  
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP   
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    google_id VARCHAR(255) UNIQUE,
+    profile_picture TEXT,
+        CONSTRAINT auth_check CHECK (
+        (password_hash IS NOT NULL) OR 
+        (google_id IS NOT NULL)
+    )
 );
 
 -- Create refresh_tokens table

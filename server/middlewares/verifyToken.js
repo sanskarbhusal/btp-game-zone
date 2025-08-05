@@ -11,6 +11,8 @@ const verifyToken = (req, res, next) => {
   try {
     const verified = jwt.verify(token, process.env.SECRET);
     req.user = verified;
+    /**added userId making it easier for update , delete and other operations */
+    req.userId = verified.id;
     next();
   } catch (error) {
     throw new ErrorHandler(401, error.message || "Invalid Token");
