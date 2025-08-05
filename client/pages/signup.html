@@ -84,6 +84,16 @@
     <div class="signup__login-link">
       Already have an account? <a href="../pages/login.html">Log In</a>
     </div>
+    <script>
+      document
+        .querySelector(".signup__google-button")
+        .addEventListener("click", () => {
+          const clientId =
+            "190806604455-b65sr7l40pnqjm6v0v5ius5g494h7dv5.apps.googleusercontent.com";
+          const redirectUri = "http://localhost:9000/auth/google/callback";
+          window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${clientId}&redirect_uri=${redirectUri}&response_type=code&scope=profile email`;
+        });
+    </script>
 
     <script src="../scripts/api/base/config.js"></script>
     <script src="../scripts/api/auth/signup.js"></script>
