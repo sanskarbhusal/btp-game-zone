@@ -61,24 +61,21 @@ document
 
     if (!valid) return;
 
-    const userData = {
-      email,
-      password,
-      username: email.split("@")[0],
-    };
+    const formData = new FormData();
+    formData.append("email", email);
+    formData.append("password", password);
+    formData.append("username", email.split("@")[0]);
+    formData.append("image", image);
 
     fetch(`${window.btp_config.BTP_API_URL}/api/auth/signup`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(userData),
+      body: formData,
     })
-      .then((response) => response.json())
-      .then((data) => {
+      .then(response => response.json())
+      .then(data => {
         if (data.token) {
           localStorage.setItem("auth-token", data.token);
-          localStorage.setItem("username", userData.username);
+          localStorage.setItem("username", email.split("@")[0]);
           localStorage.setItem("email", email);
           localStorage.setItem("user-id", data.user.id);
           window.location.href = "../pages/userdetails.html";
@@ -87,7 +84,7 @@ document
           emailError.style.display = "block";
         }
       })
-      .catch((error) => {
+      .catch(error => {
         console.error("Error during sign up:", error);
         emailError.textContent = "An error occurred. Please try again.";
         emailError.style.display = "block";

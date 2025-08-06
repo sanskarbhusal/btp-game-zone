@@ -5,6 +5,27 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const authService = AuthService;
+
+async function convertImageUrlToBinary(imageUrl) {
+  try {
+    const response = await axios.get(imageUrl, {
+      responseType: "arraybuffer",
+      timeout: 10000,
+    });
+
+    const imageBuffer = Buffer.from(response.data);
+    const contentType = response.headers["content-type"] || "image/jpeg";
+
+    return {
+      buffer: imageBuffer,
+      contentType: contentType,
+    };
+  } catch (error) {
+    console.error("Error fetching image:", error.message);
+    return null;
+  }
+}
+
 /**
  * @param {import('express').Request} req
  * @param {import('express').Response} res
@@ -63,7 +84,7 @@ export const googleAuthCallback = async (req, res, next) => {
       "https://www.googleapis.com/oauth2/v2/userinfo",
       {
         headers: { Authorization: `Bearer ${tokenResponse.data.access_token}` },
-        params: { fields: "id,name,email,picture" },
+        params: { fields: "id,name,email,picture,gender" },
       }
     );
 
@@ -71,6 +92,25 @@ export const googleAuthCallback = async (req, res, next) => {
     const emailRegex = /^[a-zA-Z0-9._%+-]+@bajratechnologies\.com$/i;
     if (!userInfo.email || !emailRegex.test(userInfo.email)) {
       return res.redirect("/login?error=invalid_email");
+    }
+    let profilePictureBinary = null;
+    let profilePictureType = null;
+
+    if (userInfo.picture) {
+      const imageData = await convertImageUrlToBinary(userInfo.picture);
+      if (imageData) {
+        profilePictureBinary = imageData.buffer;
+        profilePictureType = imageData.contentType;
+      }
+    }
+    let gender = null;
+    if (userInfo.gender) {
+      const genderMap = {
+        male: "male",
+        female: "female",
+        other: "other",
+      };
+      gender = genderMap[userInfo.gender.toLowerCase()] || null;
     }
 
     let existingUser = await pool.query(
@@ -85,11 +125,13 @@ export const googleAuthCallback = async (req, res, next) => {
       const { rows } = await pool.query(
         `UPDATE users SET 
            google_id = $1, 
-           profile_picture = $2, 
+           profile_picture = $2,
+           profile_picture_type = $3,
+           gender = $4,
            updated_at = NOW()
-         WHERE id = $3
+         WHERE id = $5
          RETURNING id, username, email`,
-        [userInfo.id, userInfo.picture, user.id]
+        [userInfo.id, profilePictureBinary, profilePictureType, gender, user.id]
       );
       user = rows[0];
     } else {
@@ -112,14 +154,21 @@ export const googleAuthCallback = async (req, res, next) => {
       }
 
       const { rows } = await pool.query(
-        `INSERT INTO users (username, email, google_id, profile_picture, password_hash)
-         VALUES ($1, $2, $3, $4, NULL)
+        `INSERT INTO users (username, email, google_id, profile_picture, profile_picture_type, password_hash)
+         VALUES ($1, $2, $3, $4, $5, NULL)
          RETURNING id, username, email`,
-        [username, userInfo.email, userInfo.id, userInfo.picture]
+        [
+          username,
+          userInfo.email,
+          userInfo.id,
+          profilePictureBinary,
+          profilePictureType,
+        ]
       );
 
       user = rows[0];
     }
+
     const token = await authService.signToken({ id: user.id });
     const refreshToken = await authService.signRefreshToken({ id: user.id });
 
@@ -129,6 +178,7 @@ export const googleAuthCallback = async (req, res, next) => {
       sameSite: process.env.NODE_ENV === "development" ? true : "none",
       secure: process.env.NODE_ENV === "development" ? false : true,
     });
+
     const escapeHtml = str => {
       return str.replace(/[&<>"']/g, match => {
         const escape = {
@@ -141,12 +191,8 @@ export const googleAuthCallback = async (req, res, next) => {
         return escape[match];
       });
     };
-
-    // Get frontend URL from environment or use default
     const frontendUrl =
       process.env.FRONTEND_URL || "http://127.0.0.1:5500/client/index.html";
-
-    // Option 1: Pass data via URL parameters (recommended for cross-origin)
     const userData = {
       token: encodeURIComponent(token),
       username: encodeURIComponent(user.username),
@@ -168,7 +214,6 @@ export const googleAuthCallback = async (req, res, next) => {
           <p>Redirecting to your dashboard...</p>
         </div>
         <script>
-          // Try to store in localStorage (may not work due to cross-origin)
           try {
             localStorage.setItem("auth-token", "${escapeHtml(token)}");
             localStorage.setItem("username", "${escapeHtml(user.username)}");
@@ -178,8 +223,6 @@ export const googleAuthCallback = async (req, res, next) => {
           } catch (error) {
             console.log("localStorage not available, data will be passed via URL");
           }
-
-          // Redirect with data in URL as backup
           setTimeout(() => {
             window.location.href = '${redirectUrl}';
           }, 1000);
