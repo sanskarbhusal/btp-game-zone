@@ -1,6 +1,7 @@
 import gameService from "../services/game.service.js";
 import { ErrorHandler } from "../helpers/error.js";
 import { Worker } from "worker_threads";
+import pool from "../config/db.js";
 
 const getAllGames = async (req, res) => {
   const { category, sort } = req.query;
