@@ -1,0 +1,15 @@
+  {
+  "id":18 ,
+  "title": "Bajra_Bali_Space Invador",
+  "slug": "bajrabali-space-invador",
+  "releaseDate": "2025-08-06",
+  "description": "A spaceship fights with the invaders and increase the level gradually once all the invaders are destroyed in certain level. \n Like this way game level increase, speed of invaders increases and level increase",
+  "gameControl": "Use Left/Right Arrow keys to move spaceship.\n Space key for firing the bullet \n Movement of spaceships to protect from the bullets of invaders",
+  "url": "http://space-invador-c76b39.pages.bajratechnologies.com/",
+  "developer": "Binaya_Basnet",
+  "batchName": "Bajra-Bali",
+  "stackName": "QA",
+  "tags": ["space", "fight", "bullets", "2d" ,"shoot" , "alien"],
+  "categories": ["Space_Invador"],
+  "thumbnail": "games/bajrabali_space_invader/bajrabali_space_invader.png"
+} 

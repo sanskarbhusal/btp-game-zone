@@ -1,0 +1,15 @@
+{
+  "id": 19,
+  "title": "Bajrabali Bubble Shooter",
+  "slug": "bajrabali-bubble-shooter",
+  "releaseDate": "2025-08-06",
+  "description": "Shoot bubbles from the cannon to match and pop bubbles of the same color. Your goal is to clear all the bubbles from the screen. The game gets harder as you progress through levels. Matching 3 or more bubbles of the same color will pop them. If the bubbles reach the bottom, the game is over.",
+  "gameControl": "Use the mouse to aim and click to shoot the bubble in the desired direction. Aim for matching colors to pop them.",
+  "url": "https://bubble-shooter-7ebad4.pages.bajratechnologies.com/",
+  "developer": "Prakriti Shrestha",
+  "batchName": "Bajra-Bali",
+  "stackName": "React",
+  "tags": ["Shooter", "Bubble", "Arcade", "Shoot"],
+  "categories": ["Puzzle", "Casual", "Arcade"],
+  "thumbnail": "games/bajrabali_bubble_shooter/bajrabali_bubble_shooter.png "
+}
