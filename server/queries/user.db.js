@@ -7,13 +7,26 @@ export const getAllUsersDb = async () => {
   return users;
 };
 
-export const createUserDb = async ({ username, email, password_hash }) => {
+export const createUserDb = async ({
+  username,
+  email,
+  password_hash,
+  profile_picture,
+  profile_picture_type,
+}) => {
   const { rows: user } = await pool.query(
-    `INSERT INTO users(username, email, password_hash)
-       VALUES($1, $2, $3)
-       RETURNING id, username, email, created_at`,
-    [username, email, password_hash]
+    `INSERT INTO users (
+       username,
+       email,
+       password_hash,
+       profile_picture,
+       profile_picture_type
+     )
+     VALUES ($1, $2, $3, $4, $5)
+     RETURNING id, username, email, created_at`,
+    [username, email, password_hash, profile_picture, profile_picture_type]
   );
+
   return user[0];
 };
 

@@ -16,9 +16,14 @@ let currentDate = moment().format();
 class AuthService {
   async signUp(user) {
     try {
-      const { password, email, username } = user;
+      const {
+        password,
+        email,
+        username,
+        profile_picture,
+        profile_picture_type,
+      } = user;
 
-      // Field-level validations
       if (!email) throw new ErrorHandler(400, "Email is required.");
       if (!password) throw new ErrorHandler(400, "Password is required.");
       if (!username) throw new ErrorHandler(400, "Username is required.");
@@ -44,6 +49,8 @@ class AuthService {
         email,
         username,
         password_hash: hashedPassword,
+        profile_picture,
+        profile_picture_type,
       });
 
       const token = await this.signToken({ id: newUser.id });
