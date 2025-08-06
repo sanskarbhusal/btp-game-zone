@@ -1,7 +1,7 @@
 function capitalizeWords(str) {
   return str
     .split(" ")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
     .join(" ");
 }
 
@@ -17,12 +17,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Fetch games from API
   fetch(`${window.btp_config.BTP_API_URL}/api/game`)
-    .then((response) => response.json())
-    .then((data) => {
+    .then(response => response.json())
+    .then(data => {
       // Assuming the response contains a 'games' array
       const popularGames = data;
 
-      popularGames.forEach((game) => {
+      popularGames.forEach(game => {
         const imageUrl = game.image_url
           ? `${window.btp_config.BTP_API_URL}/${game.image_url}`
           : "../assets/images/default_image.png";
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
         gameContainer.appendChild(card);
       });
     })
-    .catch((error) => {
+    .catch(error => {
       console.error("Error fetching games data:", error);
     });
 });
@@ -67,11 +67,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Fetch games from API for New games section
   fetch(`${window.btp_config.BTP_API_URL}/api/game`)
-    .then((response) => response.json())
-    .then((data) => {
+    .then(response => response.json())
+    .then(data => {
       const newGames = data;
 
-      newGames.forEach((game) => {
+      newGames.forEach(game => {
         const imageUrl = game.image_url
           ? `${window.btp_config.BTP_API_URL}/${game.image_url}`
           : "../assets/images/default_image.png";
@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
         gamesGrid.appendChild(gameCard);
       });
     })
-    .catch((error) => {
+    .catch(error => {
       console.error("Error fetching games data:", error);
     });
 });
