@@ -6,7 +6,7 @@ import {
   syncAllGames,
   setFavoriteGame,
 } from "../controllers/game.controller.js";
-import { verifyToken } from "../middlewares/verifyToken.js";
+import verifyToken from "../middlewares/verifyToken.js";
 
 const router = Router();
 

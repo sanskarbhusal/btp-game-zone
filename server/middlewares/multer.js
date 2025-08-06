@@ -34,4 +34,6 @@ const processImage = (req, res, next) => {
   }
 };
 
-export const imageUploadMiddleware = [upload.single("image"), processImage];
+const imageUploadMiddleware = [upload.single("image"), processImage];
+
+export default imageUploadMiddleware;
