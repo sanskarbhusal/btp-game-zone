@@ -1,0 +1,24 @@
+{
+  "id": 22,
+  "title": "Tower Blocks",
+  "slug": "tower-blocks",
+  "releaseDate": "2025-08-06",
+  "description": "Tower Blocks is a thrilling puzzle game where players stack blocks of different shapes and sizes to build the tallest tower possible without toppling it. The game features dynamic physics and challenging environments that increase in difficulty as you progress. Compete for high scores, and unlock new block designs and power-ups to enhance your gameplay.",
+  "gameControl": "Use arrow keys or WASD to move blocks, spacebar to rotate blocks, and shift to speed up placement. Press enter to restart after game over.",
+  "url": "https://game-tower-blocks-f6dd4c.pages.bajratechnologies.com/",
+  "developer": "Bipash",
+  "batchName": "Bajra-Bali",
+  "stackName": "Python",
+  "tags": [
+    "Puzzle",
+    "Stacking",
+    "Physics",
+    "Casual",
+    "Strategy",
+    "Challenging",
+    "Tower",
+    "Highscore"
+  ],
+  "categories": ["Puzzle", "Strategy"],
+  "thumbnail": "games/tower_blocks/tower_blocks.png"
+}

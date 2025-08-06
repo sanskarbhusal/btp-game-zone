@@ -1,0 +1,23 @@
+{
+  "id": 23,
+  "title": "Sheepish",
+  "slug": "sheepish",
+  "releaseDate": "2025-08-06",
+  "description": "Sheepish Game is a charming arcade game where players control a mischievous sheep trying to evade farmers and herding dogs while collecting wool patches. Navigate through rolling hills and tricky obstacles to rack up points. The game features increasing difficulty across multiple levels, with power-ups like speed boosts and wool shields to help you survive longer.",
+  "gameControl": "Use arrow keys to move the sheep, spacebar to jump, and shift to activate power-ups. Press enter to restart after game over.",
+  "url": "https://sheepish-8a34d5.pages.bajratechnologies.com/",
+  "developer": "Manjil",
+  "batchName": "Bajra-Bali",
+  "stackName": "Python",
+  "tags": [
+    "Sheep",
+    "Arcade",
+    "Runner",
+    "Casual",
+    "Animal",
+    "Funny",
+    "Adventure"
+  ],
+  "categories": ["Arcade", "Runner"],
+  "thumbnail": "games/sheepish/sheepish.png"
+}

@@ -1,0 +1,15 @@
+{
+  "id": 16,
+  "title": "Ping Pong",
+  "slug": "ping-pong",
+  "releaseDate": "2025-08-06",
+  "description": "Ping Pong is a two-player game where each player uses a paddle to hit a lightweight ball back and forth across a table divided by a net. \nThe goal is to score points by making the ball land on the opponent's side without them returning it. \n The game requires quick reflexes, accuracy, and strategic shot placement. ",
+  "gameControl": "Use S and W for up and down movement for player 1. \nUse I and K for up and down movement for player 1",
+  "url": "https://pingpong-game-071d76.pages.bajratechnologies.com/",
+  "developer": "Abhishek Panthi",
+  "batchName": "Bajra-Bali",
+  "stackName": "QA",
+  "tags": ["classic", "arcade", "ping-pong"],
+  "categories": ["Classic", "Arcade"],
+  "thumbnail": "games/ping_pong/ping_pong.jpg"
+}

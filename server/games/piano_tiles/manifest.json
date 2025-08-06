@@ -1,0 +1,15 @@
+{
+  "id": 26,
+  "title": "Piano Tiles",
+  "slug": "piano-tiles",
+  "releaseDate": "2025-08-06",
+  "description": "Piano Tiles is a fast-paced game where you must click only on the black tiles. Tapping outside ends the game! The speed increases as your score goes up, testing your reflexes and focus.",
+  "gameControl": "Use A-S-D-F keys  or  Use Mouse click ",
+  "url": "https://piano-tiles-a6ebcc.pages.bajratechnologies.com/",
+  "developer": "Sohan Shrestha",
+  "batchName": "Bajra-Bali",
+  "stackName": "Angular",
+  "tags": ["casual", "2d", "arcade", "Single Player", "Endless","Speed Challenge", "Music game"],
+  "categories": ["Music", "Reaction","Arcade"],
+  "thumbnail": "games/piano_tiles/piano_tiles.png"
+}

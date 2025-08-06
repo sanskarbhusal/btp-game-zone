@@ -1,0 +1,15 @@
+{
+    "id": "1",
+    "title": "Bajrabali Catch The Fruits",
+    "slug": "bajrabali-catch-the-fruits",
+    "releaseDate": "2025-08-06",
+    "description": "This is a 2d browser game where player catch the fruit entity into the basket by controlling a basket either from mouse event or keyboard The objective is to catch only falling fruits while avoiding touching bomb entity with basket and collisions  The game features is timer based on which player has to get that progress until timer ends. Players are given 100% live to collect fruits  as many as possible.",
+    "gameControl": "Use arrow left and right or player can drag mouse for basket movement, Alternatively you can also use A and D to move the basket",
+    "url": "https://catch-the-fruits-1edb16.pages.bajratechnologies.com/",
+    "developer": "Saphal Pantha",
+    "batchName": "Bajra-Bali",
+    "stackName": "React",
+    "tags": ["catch", "fruit", "basket", "falling", "fruits", "browser", "entity", "web-game", "cath-the-fruits", "casual"],
+    "categories": [ "Arcade"],
+    "thumbnail":"games/bajrabali_catch_the_fruits/bajrabali_catch_the_fruits.png"
+  }

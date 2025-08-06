@@ -1,0 +1,15 @@
+{
+"id": 24,
+"title": "Bajrabali Bug on a Wire",
+"slug": "bajrabali-bug-on-a-wire",
+"releaseDate": "2025-08-06",
+"description": "This is a thirdperson shooter game where players control a rocket navigating through space The objective is to shoot incoming asteroids while avoiding collisions The game features multiple levels that progress as all asteroids in the current level are cleared Players are given three lives to complete as many levels as possible Upon losing all lives the game records the personal best score and high score",
+"gameControl": "Use arrow up left and right for character movement, spacebar to shoot after game over press enter to restart",
+"url": "http://btp-j-25-03.pages.bajratechnologies.com/dotnet/kashish/asteroids-shooter/",
+"developer": "Javed",
+"batchName": "Bajra-Bali",
+"stackName": "Python",
+"tags": ["Shooter", "Arcade", "Arcadeshooter"],
+"categories": [ "Arcade"],
+"thumbnail":"games/bajrabali_bug_on_a_wire/bajrabali_bug_on_a_wire.jpg"
+}
