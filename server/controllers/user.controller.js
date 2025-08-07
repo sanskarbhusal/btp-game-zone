@@ -1,22 +1,31 @@
 import userService from "../services/user.service.js";
 import { ErrorHandler } from "../helpers/error.js";
 
-const updateUser = async (req, res) => {
+const updateUser = async (req, res, next) => {
   const { username, date_of_birth, gender } = req.body;
-  if (+req.params.id === req.user.id) {
-    try {
-      const results = await userService.updateUser({
-        username,
-        date_of_birth,
-        gender,
-        id: req.params.id,
-      });
-      return res.status(200).json(results);
-    } catch (error) {
-      throw new ErrorHandler(error.statusCode, error.message);
+  const userId = req.userId;
+
+  try {
+    const updatePayload = {
+      username,
+      date_of_birth,
+      gender,
+      id: userId,
+    };
+    if (req.imageData) {
+      updatePayload.profile_picture = req.imageData.buffer;
+      updatePayload.profile_picture_type = req.imageData.mimetype;
     }
+
+    const results = await userService.updateUser(updatePayload);
+    return res.status(200).json({
+      success: true,
+      message: "User updated successfully",
+      data: results,
+    });
+  } catch (error) {
+    next(new ErrorHandler(error.statusCode || 500, error.message));
   }
-  throw new ErrorHandler(401, "Unauthorized");
 };
 
 const fetchUser = async (req, res) => {
