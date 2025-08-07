@@ -75,9 +75,9 @@
 }
 
 .profile img {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  border-radius: 4px;
   cursor: pointer;
 }
 
@@ -107,7 +107,7 @@
 .overlay .profile-info img {
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: 4px;
   margin-right: 10px;
 }
 
@@ -162,11 +162,6 @@
     height: 24px;
   } */
 
-  .profile img {
-    width: 30px;
-    height: 30px;
-  }
-
   .login-button {
     padding: 6px 10px;
     font-size: 16px;
@@ -174,11 +169,6 @@
 
   .overlay .profile-info {
     padding: 10px;
-  }
-
-  .overlay .profile-info img {
-    width: 48px;
-    height: 48px;
   }
 }
 
@@ -211,8 +201,8 @@
   }
 
   .profile img {
-    width: 24px;
-    height: 24px;
+    width: 45px;
+    height: 45px;
   }
 
   .login-button {
@@ -220,14 +210,13 @@
     font-size: 16px;
   }
 
-
   .overlay .profile-info {
     padding: 8px;
   }
 
   .overlay .profile-info img {
-    width: 28px;
-    height: 28px;
+    width: 45px;
+    height: 45px;
   }
 
   .overlay .menu li {
