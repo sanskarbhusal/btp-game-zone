@@ -67,6 +67,32 @@
             ></span>
           </div>
 
+          <div class="signup__input-group">
+            <label for="profileImage" class="signup__label"
+              >Profile Image</label
+            >
+            <input
+              type="file"
+              id="profileImage"
+              name="profileImage"
+              accept="image/*"
+            />
+
+            <div class="signup-image-preview" id="imagePreview">
+              <img
+                src=""
+                alt="Image Preview"
+                class="signup-image-preview__image"
+                style="display: none"
+              />
+              <span class="signup-image-preview__default-text"
+                >Image Preview</span
+              >
+            </div>
+            <!-- Span for Error -->
+            <span class="signup-error-message" id="signup-image-error"></span>
+          </div>
+
           <div class="signup__checkbox-group">
             <input type="checkbox" id="terms" class="signup__checkbox" />
             <label for="terms" class="signup__terms">
