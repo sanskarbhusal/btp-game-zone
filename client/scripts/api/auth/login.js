@@ -71,9 +71,21 @@ document.querySelector(".login__form").addEventListener("submit", function (e) {
         window.location.href = "../index.html";
       } else {
         // Inline error from backend
-        passwordError.textContent = data.message || "Login failed.";
-        passwordError.style.display = "block";
-        passwordInput.classList.add("invalid");
+        const errorMessage = data.message?.toLowerCase() || "";
+
+        if (errorMessage.includes("email")) {
+          emailError.textContent = data.message;
+          emailError.style.display = "block";
+          emailInput.classList.add("invalid");
+        } else if (errorMessage.includes("password")) {
+          passwordError.textContent = data.message;
+          passwordError.style.display = "block";
+          passwordInput.classList.add("invalid");
+        } else {
+          // General error
+          passwordError.textContent = data.message || "Login failed.";
+          passwordError.style.display = "block";
+        }
       }
     })
     .catch((error) => {
