@@ -372,7 +372,7 @@ function setupEventListeners() {
             exactMatch: title === input_value,
           };
         })
-        .filter(({ metric, includes }) => metric < 3 || includes)
+        .filter(({ metric, includes }) => metric < 1 || includes)
         .sort((a, b) => {
           // Exact matches first
           if (a.exactMatch && !b.exactMatch) return -1;
