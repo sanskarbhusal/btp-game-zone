@@ -6,13 +6,14 @@ body {
   margin: 0;
   box-sizing: border-box;
   font-family: "Inter", "sans-serif";
+
 }
 
-body {
-  background-color: #f7f8fb;
-}
 
 .account__page {
+  background: radial-gradient(ellipse at left, #f9f6f9 0%, #f7f8fb 40%, #f3f3f3 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   padding: 5rem 6.75rem;
   display: flex;
   flex-direction: column;
