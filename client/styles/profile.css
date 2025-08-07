@@ -1,0 +1,202 @@
+body {
+  background: linear-gradient(to right, #eeedf0, #eaebec);
+}
+.main-wrapper {
+  position: relative;
+}
+
+.full-width-img {
+  width: 100vw;
+  height: auto;
+  display: block;
+  z-index: 0;
+  position: relative;
+}
+
+.profile-container {
+  z-index: 0;
+  position: absolute;
+  bottom: -29%;
+  left: 10%;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  max-width: 80%;
+  width: 80%;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.profile-info {
+  display: flex;
+  align-items: end;
+}
+
+.profile-pic {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  margin-right: 20px;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.user-email {
+  margin: 4px 0 0;
+  color: #666;
+}
+
+.edit-profile button {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  font-size: 1rem;
+  color: #be263b;
+  border: none;
+  cursor: pointer;
+}
+
+button .icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.edit-profile button:hover {
+  background-color: #be263b;
+  color: #ffffff;
+}
+
+.hero-section {
+  display: flex;
+  gap: 40px; /* gap between the two divs */
+  padding: 20px;
+  margin-top: 8rem;
+  padding-left: 11%;
+  padding-right: 11%;
+}
+
+/* Game Collection takes 80% width */
+.game-collection {
+  flex: 0 0 80%; /* Don't grow/shrink, fixed 80% width */
+  height: auto;
+  background-color: #ffffffb2;
+  border-radius: 1%;
+}
+
+/* Your Stats takes remaining 20% */
+.your-stats {
+  flex: 1; /* Takes remaining space */
+  height: 300px;
+  background-color: #ffffffb2;
+  border-radius: 1%;
+}
+
+.game-collection {
+  padding: 20px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+.game-collection h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 2.5%;
+  margin-top: 2%;
+  margin-left: 2%;
+}
+
+.options-fav-upload {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  margin-left: 2%;
+}
+
+.options-fav-upload button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  color: rgb(0, 0, 0);
+  border: none;
+  cursor: pointer;
+}
+
+.options-fav-upload button.active {
+  color: #be263b;
+  border-bottom: 2px solid #be263b;
+}
+
+.options-fav-upload button img {
+  width: 18px;
+  height: 18px;
+}
+
+.gameCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 cards per row */
+  gap: 50px;
+  margin-left: 2%;
+  margin-right: 2%;
+}
+
+.gameCards > div {
+  position: relative; /* Required for positioning the overlay */
+  background-image: url("../assets/images/2_angry_bird.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  height: 450px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: start;
+  font-weight: bold;
+  color: white;
+  padding: 16px;
+  overflow: hidden; /* Clip overlay inside border-radius */
+}
+
+.gameCards > div::before {
+  content: "";
+  position: absolute;
+  inset: 0; /* top: 0; right: 0; bottom: 0; left: 0; */
+  background-color: rgba(0, 0, 0, 0.4); /* black with 40% opacity */
+  border-radius: 8px;
+  z-index: 0;
+}
+
+/* Ensure text appears above the overlay */
+.gameCards > div * {
+  position: relative;
+  z-index: 1;
+}
+.game1:hover {
+  transform: scale(1.03);
+}
+
+.game1 h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  margin-left: 5%;
+}
+
+.game1 p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  margin-left: 5%;
+  margin-bottom: 5%;
+}
