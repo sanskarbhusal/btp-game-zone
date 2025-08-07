@@ -31,10 +31,26 @@ export const createUserDb = async ({
 };
 
 export const getUserByIdDb = async id => {
-  const { rows: user } = await pool.query("SELECT * FROM users WHERE id = $1", [
-    id,
-  ]);
-  return user[0];
+  const { rows } = await pool.query("SELECT * FROM users WHERE id = $1", [id]);
+  const user = rows[0];
+
+  if (!user) return null;
+  let base64Image = null;
+  if (user.profile_picture && user.profile_picture_type) {
+    base64Image = `data:${user.profile_picture_type};base64,${user.profile_picture.toString("base64")}`;
+  }
+
+  return {
+    id: user.id,
+    username: user.username,
+    email: user.email,
+    gender: user.gender,
+    date_of_birth: user.date_of_birth,
+    created_at: user.created_at,
+    updated_at: user.updated_at,
+    profile_picture: base64Image,
+    is_authenticated_from_google: !!user.google_id,
+  };
 };
 
 export const getUserByUsernameDb = async username => {

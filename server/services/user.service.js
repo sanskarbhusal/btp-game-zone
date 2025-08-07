@@ -9,6 +9,14 @@ import {
 import { ErrorHandler } from "../helpers/error.js";
 
 class UserService {
+  getUser = async userId => {
+    try {
+      const result = await getUserByIdDb(userId);
+      return result;
+    } catch (error) {
+      throw new Error("Database error while getting user");
+    }
+  };
   deleteUser = async userId => {
     try {
       const result = await deleteUserById(userId);

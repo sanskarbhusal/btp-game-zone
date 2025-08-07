@@ -19,6 +19,27 @@ const updateUser = async (req, res) => {
   throw new ErrorHandler(401, "Unauthorized");
 };
 
+const fetchUser = async (req, res) => {
+  try {
+    const userId = req.userId;
+
+    if (!userId) {
+      return res.status(400).json({ message: "User ID is required." });
+    }
+
+    const getData = await userService.getUser(userId);
+
+    if (getData) {
+      return res.status(200).json({ data: getData });
+    } else {
+      return res.status(404).json({ message: "User not found." });
+    }
+  } catch (error) {
+    console.error("Error fetching user:", error);
+    return res.status(500).json({ message: "Internal server error." });
+  }
+};
+
 const deleteUser = async (req, res) => {
   try {
     const userId = req.userId;
@@ -41,4 +62,4 @@ const deleteUser = async (req, res) => {
     });
   }
 };
-export { updateUser, deleteUser };
+export { updateUser, deleteUser, fetchUser };
