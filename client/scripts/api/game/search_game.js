@@ -220,17 +220,15 @@ function createDropdownItem(game) {
 
   return `
     <div class="search-dropdown-item" data-game-id="${game.id}">
-      <img src="${imageUrl}" alt="${
-    game.title
-  }" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjZjBmMGYwIiByeD0iNiIvPgo8dGV4dCB4PSIyMCIgeT0iMjYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Pz88L3RleHQ+Cjwvc3ZnPg=='">
+      <img src="${imageUrl}" alt="${game.title
+    }" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjZjBmMGYwIiByeD0iNiIvPgo8dGV4dCB4PSIyMCIgeT0iMjYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Pz88L3RleHQ+Cjwvc3ZnPg=='">
       <div class="search-dropdown-content">
         <div class="search-dropdown-title">${game.title}</div>
         <div class="search-dropdown-meta">
-          ${
-            game.batch_name
-              ? `<span class="search-dropdown-category">${game.batch_name}</span>`
-              : ""
-          }
+          ${game.batch_name
+      ? `<span class="search-dropdown-category">${game.batch_name}</span>`
+      : ""
+    }
           ${game.developer_name ? `<span>by ${game.developer_name}</span>` : ""}
         </div>
       </div>
@@ -358,36 +356,114 @@ function setupEventListeners() {
         return;
       }
 
+      // This is dynamic sort. this is handelling based on longest common subsequence theory. this could also be done thorugh 
+      // const candidate_games = allGames
+      //   .map(game => {
+      //     const title = game.title.toLowerCase();
+      //     const developer_name = game.developer_name.toLowerCase();
+      //     const lcs1 = longestCommonSubsequence(input_value, title);
+      //     const lcs2 = longestCommonSubsequence(input_value, developer_name);
+      //     const metric1 = Math.abs(lcs1.length - input_value.length);
+      //     const metric2 = Math.abs(lcs2.length - input_value.length);
+      //     const metric = Math.min(metric1, metric2);
+
+      //     return {
+      //       game,
+      //       metric,
+      //       titleStartsWith: title.startsWith(input_value),
+      //       developerStartsWith: developer_name.startsWith(input_value),
+      //       titleIncludes: title.includes(input_value),
+      //       developerIncludes: developer_name.includes(input_value),
+      //       titleExactMatch: title === input_value,
+      //       developerExactMatch: developer_name === input_value,
+      //       isTitleMatch: metric1 <= metric2, // Flag indicating which field matched better
+      //     };
+      //   })
+      //   .filter(({ metric, titleIncludes, developerIncludes }) =>
+      //     metric < 1 || titleIncludes || developerIncludes
+      //   )
+      //   .sort((a, b) => {
+      //     // Exact matches first (either title or developer)
+      //     const aExact = a.titleExactMatch || a.developerExactMatch;
+      //     const bExact = b.titleExactMatch || b.developerExactMatch;
+      //     if (aExact && !bExact) return -1;
+      //     if (!aExact && bExact) return 1;
+
+      //     // Then starts with matches (either title or developer)
+      //     const aStartsWith = a.titleStartsWith || a.developerStartsWith;
+      //     const bStartsWith = b.titleStartsWith || b.developerStartsWith;
+      //     if (aStartsWith && !bStartsWith) return -1;
+      //     if (!aStartsWith && bStartsWith) return 1;
+
+      //     // Then includes matches (either title or developer)
+      //     const aIncludes = a.titleIncludes || a.developerIncludes;
+      //     const bIncludes = b.titleIncludes || b.developerIncludes;
+      //     if (aIncludes && !bIncludes) return -1;
+      //     if (!aIncludes && bIncludes) return 1;
+
+      //     // If both matched in same field type, prefer title matches over developer matches
+      //     if (a.isTitleMatch && !b.isTitleMatch) return -1;
+      //     if (!a.isTitleMatch && b.isTitleMatch) return 1;
+
+      //     // Finally by the better metric
+      //     return a.metric - b.metric;
+      //   })
+      //   .map(({ game }) => game);
+
+      // matched based on common substring. Less dynamic, but gives more accurate result if user input is abit accurate. 
+      // cant handle much spelling mistakes unlike LCS method
       const candidate_games = allGames
         .map(game => {
           const title = game.title.toLowerCase();
-          const lcs = longestCommonSubsequence(input_value, title);
-          const metric = Math.abs(lcs.length - input_value.length);
+          const developer_name = game.developer_name.toLowerCase();
+
+          // Check for matches
+          const titleExactMatch = title === input_value;
+          const developerExactMatch = developer_name === input_value;
+          const titleStartsWith = title.startsWith(input_value);
+          const developerStartsWith = developer_name.startsWith(input_value);
+          const titleContains = title.includes(input_value);
+          const developerContains = developer_name.includes(input_value);
 
           return {
             game,
-            metric,
-            startsWith: title.startsWith(input_value),
-            includes: title.includes(input_value),
-            exactMatch: title === input_value,
+            titleExactMatch,
+            developerExactMatch,
+            titleStartsWith,
+            developerStartsWith,
+            titleContains,
+            developerContains,
+            // Track which field matched (for tie-breaking)
+            matchedField: titleContains ? 'title' : developerContains ? 'developer' : null
           };
         })
-        .filter(({ metric, includes }) => metric < 1 || includes)
+        .filter(({ titleContains, developerContains }) =>
+          titleContains || developerContains
+        )
         .sort((a, b) => {
-          // Exact matches first
-          if (a.exactMatch && !b.exactMatch) return -1;
-          if (!a.exactMatch && b.exactMatch) return 1;
+          // 1. Exact matches first (either field)
+          if ((a.titleExactMatch || a.developerExactMatch) &&
+            !(b.titleExactMatch || b.developerExactMatch)) return -1;
+          if (!(a.titleExactMatch || a.developerExactMatch) &&
+            (b.titleExactMatch || b.developerExactMatch)) return 1;
 
-          // Then starts with matches
-          if (a.startsWith && !b.startsWith) return -1;
-          if (!a.startsWith && b.startsWith) return 1;
+          // 2. Starts-with matches (either field)
+          if ((a.titleStartsWith || a.developerStartsWith) &&
+            !(b.titleStartsWith || b.developerStartsWith)) return -1;
+          if (!(a.titleStartsWith || a.developerStartsWith) &&
+            (b.titleStartsWith || b.developerStartsWith)) return 1;
 
-          // Then includes matches
-          if (a.includes && !b.includes) return -1;
-          if (!a.includes && b.includes) return 1;
+          // 3. Exact substring matches (either field)
+          // (Already filtered to only include these)
 
-          // Finally by metric
-          return a.metric - b.metric;
+          // 4. Prefer matches in title over developer
+          if (a.matchedField === 'title' && b.matchedField !== 'title') return -1;
+          if (a.matchedField !== 'title' && b.matchedField === 'title') return 1;
+
+          // 5. Sort by matched field length (shorter is better)
+          const aLength = a.titleContains ? a.game.title.length : a.game.developer_name.length;
+          const bLength = b.titleContains ? b.game.title.length : b.game.developer_name.length;
+          return aLength - bLength;
         })
         .map(({ game }) => game);
 
