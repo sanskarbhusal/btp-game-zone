@@ -1,0 +1,90 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+*,
+body {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "sans-serif";
+
+}
+
+
+.account__page {
+  background: radial-gradient(ellipse at left, #f9f6f9 0%, #f7f8fb 40%, #f3f3f3 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  padding: 5rem 6.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.account__title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #2d2d2d;
+}
+
+.account__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #c2001a;
+  font-weight: 500;
+}
+
+.account__breadcrumb img {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.account__grid {
+  margin-top: 2.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+  gap: 2.75rem;
+}
+
+.account__card {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid #ffffff;
+  box-shadow: 0 0.125rem 0.75rem rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  height: 9.87rem;
+  flex-direction: column;
+  gap: 1rem;
+  text-decoration: none;
+}
+
+.account__card svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: #242424;
+}
+
+.account__card h3 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #2d2d2d;
+}
+
+.account__card p {
+  color: #676767;
+}
+
+.account__card--danger h3,
+.account__card--danger svg {
+  color: #951e2e;
+}
+
+.account__card:hover {
+  transform: translateY(-0.18rem);
+  box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
