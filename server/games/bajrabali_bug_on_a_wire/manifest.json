@@ -5,7 +5,7 @@
 "releaseDate": "2025-08-06",
 "description": "This is a thirdperson shooter game where players control a rocket navigating through space The objective is to shoot incoming asteroids while avoiding collisions The game features multiple levels that progress as all asteroids in the current level are cleared Players are given three lives to complete as many levels as possible Upon losing all lives the game records the personal best score and high score",
 "gameControl": "Use arrow up left and right for character movement, spacebar to shoot after game over press enter to restart",
-"url": "http://btp-j-25-03.pages.bajratechnologies.com/dotnet/kashish/asteroids-shooter/",
+"url": "http://game-assignment-a4058c.pages.bajratechnologies.com/",
 "developer": "Javed",
 "batchName": "Bajra-Bali",
 "stackName": "Python",

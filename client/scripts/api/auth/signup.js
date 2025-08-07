@@ -2,6 +2,60 @@ if (localStorage.getItem("auth-token")) {
   window.location.href = "../index.html";
 }
 
+let image = null;
+
+const profileImageInput = document.getElementById("profileImage");
+const imagePreviewBox = document.getElementById("imagePreview");
+const imagePreviewImage = imagePreviewBox.querySelector(
+  ".signup-image-preview__image"
+);
+const imagePreviewDefaultText = imagePreviewBox.querySelector(
+  ".signup-image-preview__default-text"
+);
+
+profileImageInput.style.display = "none";
+imagePreviewBox.style.cursor = "pointer";
+
+imagePreviewBox.addEventListener("click", () => {
+  profileImageInput.click();
+});
+
+profileImageInput.addEventListener("change", function () {
+  const file = this.files[0];
+
+  if (
+    file &&
+    (!file.type.startsWith("image/") || file.size > 10 * 1024 * 1024)
+  ) {
+    alert("Please select a valid image under 10MB.");
+    this.value = "";
+    image = null;
+    imagePreviewImage.setAttribute("src", "");
+    imagePreviewImage.style.display = "none";
+    imagePreviewDefaultText.style.display = "block";
+    return;
+  }
+
+  if (file) {
+    image = file;
+
+    const reader = new FileReader();
+
+    reader.addEventListener("load", function () {
+      imagePreviewImage.setAttribute("src", this.result);
+      imagePreviewImage.style.display = "block";
+      imagePreviewDefaultText.style.display = "none";
+    });
+
+    reader.readAsDataURL(file);
+  } else {
+    image = null;
+    imagePreviewImage.setAttribute("src", "");
+    imagePreviewImage.style.display = "none";
+    imagePreviewDefaultText.style.display = "block";
+  }
+});
+
 document
   .querySelector(".signup__form")
   .addEventListener("submit", function (e) {
@@ -14,6 +68,7 @@ document
     const emailError = document.getElementById("signup-email-error");
     const passwordError = document.getElementById("signup-password-error");
     const termsError = document.getElementById("signup-terms-error");
+    const imageError = document.getElementById("signup-image-error");
 
     const email = emailInput.value.trim();
     const password = passwordInput.value.trim();
@@ -22,9 +77,12 @@ document
     emailError.textContent = "";
     passwordError.textContent = "";
     termsError.textContent = "";
+    imageError.textContent = "";
+
     emailError.style.display = "none";
     passwordError.style.display = "none";
     termsError.style.display = "none";
+    imageError.style.display = "none";
     emailInput.classList.remove("invalid");
     passwordInput.classList.remove("invalid");
 
@@ -58,6 +116,11 @@ document
       termsError.style.display = "block";
       valid = false;
     }
+    if (!image) {
+      imageError.textContent = "Profile image is required.";
+      imageError.style.display = "block";
+      valid = false;
+    }
 
     if (!valid) return;
 
@@ -71,8 +134,8 @@ document
       method: "POST",
       body: formData,
     })
-      .then(response => response.json())
-      .then(data => {
+      .then((response) => response.json())
+      .then((data) => {
         if (data.token) {
           localStorage.setItem("auth-token", data.token);
           localStorage.setItem("username", email.split("@")[0]);
@@ -84,7 +147,7 @@ document
           emailError.style.display = "block";
         }
       })
-      .catch(error => {
+      .catch((error) => {
         console.error("Error during sign up:", error);
         emailError.textContent = "An error occurred. Please try again.";
         emailError.style.display = "block";
