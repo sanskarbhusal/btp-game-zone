@@ -336,26 +336,32 @@
         <strong>Account Settings</strong>
       </div>
 
-      <div class="account__grid">
-        <a href="#" class="account__card">
+    <div class="account__grid">
+        <a href="#" class="account__card" data-url="personalinfo.html" data-section=".personalInfo__page">
           <img src="../assets/icons/person.svg" width="28" height="28" />
           <h3>Personal Info</h3>
           <p>Provide personal details and how we can reach you</p>
         </a>
 
-        <a href="#" class="account__card">
+        <a href="#" class="account__card" data-url="login.html" data-section=".login__page">
           <img src="../assets/icons/shield.svg" width="28" height="28" />
           <h3>Login & Security</h3>
           <p>Update your password and secure your account</p>
         </a>
 
-        <a href="#" class="account__card account__card--danger">
+        <a href="#" class="account__card account__card--danger" data-url="delete_account.html" data-section=".delete_account__page">
           <img src="../assets/icons/person_delete.svg" width="28" height="28" />
           <h3>Delete your Account</h3>
           <p>Delete your Bajra Mini Games Account</p>
         </a>
       </div>
     </section>
+        
+        <div id="modal" class="modal">
+        <div class="modal__content">
+            <span class="modal__close">&times;</span>
+        </div>
+    </div>
 
        <!-- ================== FOOTER ================== -->
     <footer>
@@ -406,5 +412,7 @@
     <script src="../scripts/api/game/search_game.js"></script>
     <script src="../scripts/api/game/carosel.js"></script>
     <script src="../scripts/api/base/config.js"></script>
+    <script src="../scripts/api/layout/account.js"></script>
+
   </body>
 </html>

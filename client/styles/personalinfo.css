@@ -13,8 +13,9 @@ body {
 }
 
 section {
-  justify-content: center;
-  align-items: center;
+  min-width: 500px;
+  /* justify-content: center; */
+  /* align-items: center; */
   display: flex;
   flex-direction: column;
   /* gap: 2rem; */
