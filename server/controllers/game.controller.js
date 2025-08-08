@@ -59,6 +59,57 @@ const setFavoriteGame = async (req, res) => {
     return res.status(500).json({ message: "Internal server error" });
   }
 };
+
+const getFavoriteGames = async (req, res) => {
+  const { id: userId } = req.params;
+
+  try {
+    const favoriteGames = await pool.query(
+      `SELECT 
+         games.id,
+         games.title,
+         games.image_url,
+         developers.developer_name
+       FROM favorites
+       JOIN games ON favorites.game_id = games.id
+       JOIN developers ON games.developer_id = developers.id
+       WHERE favorites.user_id = $1 AND favorites.is_fav = true`,
+      [userId]
+    );
+
+    res.status(200).json(favoriteGames.rows);
+  } catch (error) {
+    console.error("Error fetching favorite games:", error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+};
+
+const getFavoriteStatus = async (req, res) => {
+  const { user_id, game_id } = req.query;
+
+  if (!user_id || !game_id) {
+    return res.status(400).json({ error: "user_id and game_id are required" });
+  }
+
+  try {
+    const result = await pool.query(
+      `SELECT is_fav 
+       FROM favorites 
+       WHERE user_id = $1 AND game_id = $2`,
+      [user_id, game_id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: "Favorite record not found" });
+    }
+
+    res.status(200).json({ is_fav: result.rows[0].is_fav });
+  } catch (error) {
+    console.error("Error fetching favorite status:", error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+};
+
 const getGameById = async (req, res) => {
   const { id } = req.params;
   try {
@@ -87,7 +138,7 @@ const syncAllGames = async (req, res) => {
     res.json({ detail: "Game updated successfully." });
   });
 
-  worker.on("error", err => {
+  worker.on("error", (err) => {
     res.status(500).send("Worker error: " + err.message);
   });
 };
@@ -98,4 +149,6 @@ export {
   getSuggestedGames,
   syncAllGames,
   setFavoriteGame,
+  getFavoriteGames,
+  getFavoriteStatus,
 };
