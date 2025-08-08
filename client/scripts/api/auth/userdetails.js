@@ -64,20 +64,20 @@ document.addEventListener("DOMContentLoaded", function () {
       };
 
       fetch(`${window.btp_config.BTP_API_URL}/api/user/${userId}`, {
-        method: "PUT",
+        method: "POST",
         headers: {
           "Content-Type": "application/json",
           "auth-token": localStorage.getItem("auth-token"),
         },
         body: JSON.stringify(updatedUserData),
       })
-        .then((response) => {
+        .then(response => {
           if (!response.ok) {
             throw new Error(`HTTP error! Status: ${response.statusText}`);
           }
           return response.json();
         })
-        .then((data) => {
+        .then(data => {
           console.log("Response data:", data);
 
           if (data && data.username) {
@@ -89,7 +89,7 @@ document.addEventListener("DOMContentLoaded", function () {
             console.log("Failed to update profile.");
           }
         })
-        .catch((error) => {
+        .catch(error => {
           console.error("Error updating profile:", error);
           console.log("An error occurred. Please try again.");
         });
