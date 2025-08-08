@@ -1,14 +1,58 @@
 import {
-  getUserByEmailDb,
   getUserByIdDb,
   updateUserDb,
   deleteUserById,
   getUserByUsernameDb,
 } from "../queries/user.db.js";
+import pool from "../config/db.js";
 
+import bcrypt from "bcrypt";
 import { ErrorHandler } from "../helpers/error.js";
 
 class UserService {
+  validate = async user => {
+    const { userid, oldpwd } = user;
+
+    if (!userid || !oldpwd) {
+      throw new Error("User ID and password are required");
+    }
+
+    try {
+      const result = await pool.query(
+        "SELECT password_hash FROM users WHERE id = $1",
+        [userid]
+      );
+
+      if (result.rows.length === 0) {
+        return false;
+      }
+
+      const hashedPassword = result.rows[0].password_hash;
+      return await bcrypt.compare(oldpwd, hashedPassword);
+    } catch (err) {
+      console.error("Password validation error:", err);
+      throw new Error("Password validation failed");
+    }
+  };
+
+  updatePassword = async (userId, newHashedPassword) => {
+    try {
+      const result = await pool.query(
+        "UPDATE users SET password_hash = $1, updated_at = NOW() WHERE id = $2 RETURNING id",
+        [newHashedPassword, userId]
+      );
+
+      if (result.rows.length === 0) {
+        throw new Error("User not found");
+      }
+
+      return true;
+    } catch (err) {
+      console.error("Password update error:", err);
+      throw new Error("Failed to update password");
+    }
+  };
+
   updateFirst = async user => {
     const { username, date_of_birth, gender, id } = user;
     const errors = {};

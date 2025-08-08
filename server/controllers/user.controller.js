@@ -1,5 +1,6 @@
 import userService from "../services/user.service.js";
 import { ErrorHandler } from "../helpers/error.js";
+import bcrypt from "bcrypt";
 
 const updateUserInitial = async (req, res) => {
   const { username, date_of_birth, gender } = req.body;
@@ -49,6 +50,40 @@ const updateUser = async (req, res, next) => {
   }
 };
 
+const updatePassword = async (req, res, next) => {
+  try {
+    const userId = req.userId;
+    const { oldpwd, newpwd } = req.body;
+
+    // Validate input
+    if (!oldpwd || !newpwd) {
+      return next(
+        new ErrorHandler(400, "Both old and new passwords are required")
+      );
+    }
+
+    // Basic password strength check
+    if (newpwd.length < 8) {
+      return next(
+        new ErrorHandler(400, "New password must be at least 8 characters long")
+      );
+    }
+
+    const isValid = await userService.validate({ userid: userId, oldpwd });
+    if (!isValid) {
+      return next(new ErrorHandler(401, "Old password is incorrect"));
+    }
+
+    const hashedPassword = await bcrypt.hash(newpwd, 10);
+    await userService.updatePassword(userId, hashedPassword);
+
+    return res.status(200).json({ message: "Password updated successfully" });
+  } catch (err) {
+    console.error("Update password error:", err);
+    return next(new ErrorHandler(500, "Failed to update password"));
+  }
+};
+
 const fetchUser = async (req, res) => {
   try {
     const userId = req.userId;
@@ -92,4 +127,4 @@ const deleteUser = async (req, res) => {
     });
   }
 };
-export { updateUser, deleteUser, fetchUser, updateUserInitial };
+export { updateUser, deleteUser, fetchUser, updateUserInitial, updatePassword };
