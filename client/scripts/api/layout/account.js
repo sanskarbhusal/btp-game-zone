@@ -2,11 +2,17 @@ const modal = document.getElementById("modal");
 const modalContent = modal.querySelector(".modal__content");
 const loadedFiles = new Set();
 
+const fileMap = {
+  "personalinfo.html": { css: "personalinfo.css", js: "personalinfo.js" },
+  "changepasswordmodal.html": { css: "changepasswordmodal.css", js: "" },
+  "delete-account-modal.html": { css: "delete-account-modal.css", js: "" },
+};
+
 // Load content from HTML file
 async function loadContent(url, selector) {
   try {
     showModal();    
-    const sectionClassname = ["personalInfo__page", "login", "delete_account"];
+    const sectionClassname = ["personalInfo__page", "user__form", "modal-overlay"];
     let html;
     
     for (let i = 0; i < sectionClassname.length; i++) {
@@ -28,8 +34,7 @@ async function loadContent(url, selector) {
     
     if (section) {
       await loadFiles(url);
-      
-      modalContent.innerHTML = '<span class="modal__close">&times;</span>' + section.outerHTML;
+      modalContent.innerHTML = section.outerHTML;
       attachCloseEvent();
     } else {
       throw new Error("Section not found");
@@ -42,12 +47,6 @@ async function loadContent(url, selector) {
 
 // Load associated CSS/JS files
 async function loadFiles(url) {
-  const fileMap = {
-    "personalinfo.html": { css: "personalinfo.css", js: "personalinfo.js" },
-    "login.html": { css: "login.css", js: "login.js" },
-    "delete_account.html": { css: "delete_account.css", js: "delete_account.js" },
-  };
-  
   const files = fileMap[url];
   if (!files) return;
   
@@ -56,6 +55,7 @@ async function loadFiles(url) {
     const link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = "../styles/" + files.css;
+    link.setAttribute("data-modal-style", files.css);
     document.head.appendChild(link);
     loadedFiles.add(files.css);
   }
@@ -63,22 +63,32 @@ async function loadFiles(url) {
   // Load JS
   if (files.js && !loadedFiles.has(files.js)) {
     const script = document.createElement("script");
-    
     script.src = "../scripts/api/layout/" + files.js;
+    script.setAttribute("data-modal-script", files.js);
     document.head.appendChild(script);
     loadedFiles.add(files.js);
   }
 }
 
 function showModal() {
-    
-modal.classList.add("active");
+  modal.classList.add("active");
   modalContent.innerHTML = '';
 }
 
 function closeModal() {
   modal.classList.remove("active");
   modalContent.innerHTML = '';
+
+  // Remove dynamically added styles/scripts and clear cache
+  document.querySelectorAll('link[data-modal-style]').forEach(link => {
+    link.remove();
+    loadedFiles.delete(link.getAttribute('data-modal-style'));
+  });
+
+  document.querySelectorAll('script[data-modal-script]').forEach(script => {
+    script.remove();
+    loadedFiles.delete(script.getAttribute('data-modal-script'));
+  });
 }
 
 function attachCloseEvent() {
@@ -86,7 +96,6 @@ function attachCloseEvent() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  // Card click events
   document.querySelectorAll(".account__card").forEach((card) => {
     card.onclick = function (e) {
       e.preventDefault();
