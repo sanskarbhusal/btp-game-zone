@@ -4,8 +4,9 @@ import {
   deleteUser,
   updateUserInitial,
   fetchUser,
+  updatePassword,
 } from "../controllers/user.controller.js";
-
+import express from "express";
 import imageUploadMiddleware from "../middlewares/multer.js";
 import verifyToken from "../middlewares/verifyToken.js";
 
@@ -17,6 +18,7 @@ router.use(verifyToken);
 /**
  * Routes takes in deleteUser which is done after verifToken this middlewareProvides UserId
  */
+router.route("/updatepwd").put(updatePassword);
 router.route("/delete").delete(deleteUser);
 router.route("/update").put(imageUploadMiddleware, updateUser);
 router.route("/getuser").get(fetchUser);
