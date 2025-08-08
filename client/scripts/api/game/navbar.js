@@ -7,11 +7,16 @@ const signOutButton = document.getElementById("signout-button");
 const profileName = document.getElementById("profile-name");
 const profileEmail = document.getElementById("profile-email");
 
-function updateUI() {
+const profileImage = document.getElementById("profile-icon");
+const profileInfoImage = document.getElementById("profile-info-icon");
+
+async function updateUI() {
   const token = localStorage.getItem("auth-token");
   const username = localStorage.getItem("username");
   const email = localStorage.getItem("email");
   if (token) {
+    console.log(token);
+    await addProfileImage();
     loginButton.style.display = "none";
     profileSection.style.display = "flex";
 
@@ -28,8 +33,10 @@ function updateUI() {
   }
 }
 
+const basePath = window.location.pathname.includes("/pages/") ? "" : "pages/";
 loginButton.addEventListener("click", () => {
-  window.location.href = "./pages/login.html";
+  window.location.href = `${basePath}login.html`;
+
 });
 
 profileIcon.addEventListener("click", () => {
@@ -76,3 +83,25 @@ syncButton.addEventListener("click", async () => {
     alert("Failed to sync games. Please try again.");
   }
 });
+
+async function addProfileImage() {
+  userID = localStorage.getItem("user-id");
+  fetch(`${window.btp_config.BTP_API_URL}/api/auth/user/${userID}`, {
+    method: "GET",
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      if (data) {
+        const base64String = data.user.profile_picture;
+        const mimeType = data.user.profile_picture_type;
+        const imageSrc = `data:${mimeType};base64,${base64String}`;
+        profileImage.src = imageSrc;
+        profileInfoImage.src = imageSrc;
+      } else {
+        console.error("No data found:", error);
+      }
+    })
+    .catch((error) => {
+      console.error("Error during sign up:", error);
+    });
+}

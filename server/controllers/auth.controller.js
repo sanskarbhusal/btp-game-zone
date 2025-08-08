@@ -1,4 +1,5 @@
 import authService from "../services/auth.service.js";
+import pool from "../config/db.js";
 
 export const createAccount = async (req, res, next) => {
   try {

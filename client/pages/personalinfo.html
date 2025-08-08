@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Info</title>
+    <link rel="stylesheet" href="../styles/personalinfo.css" />
+  </head>
+  <body>
+    <section class="personalInfo__page">
+      <div class="user">
+        <h2 class="user__title">Personal Info</h2>
+
+        <form class="user__form" id="userForm">
+          <div class="user__input-group">
+            <label for="username" class="user__label">Username</label>
+            <input
+              required
+              type="text"
+              id="username"
+              class="user__input"
+              placeholder=""
+            />
+            <p id="userdetails_username_error" class="userdetails__error"></p>
+          </div>
+
+          <!-- birthday -->
+          <div class="user__input-group">
+            <label class="user__label">Birthday</label>
+            <div class="user__date-group">
+              <input
+                type="number"
+                id="birthyear"
+                name="birthyear"
+                placeholder="Year"
+                min="1900"
+                max="2100"
+                class="user__input"
+                required
+              />
+              <input
+                type="number"
+                id="birthmonth"
+                name="birthmonth"
+                placeholder="Month"
+                min="1"
+                max="12"
+                class="user__input"
+                required
+              />
+              <input
+                type="number"
+                id="birthday"
+                name="birthday"
+                placeholder="Day"
+                min="1"
+                max="31"
+                class="user__input"
+                required
+              />
+            </div>
+            <p id="userdetails_birthdate_error" class="userdetails__error"></p>
+          </div>
+
+          <!-- gender -->
+          <div class="user__input-group user__dropdown-group">
+            <label for="gender" class="user__label">Gender</label>
+
+            <select name="gender" id="gender">
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+            </select>
+          </div>
+
+          <!-- upload photo -->
+          <div class="user__input-group">
+            <label for="photo" class="user__label">Profile Photo</label>
+            <div class="photo-upload-box" id="photoUploadBox">
+              <span id="photoUploadText">+ Upload Photo</span>
+              <img
+                id="photoPreview"
+                class="photo-preview"
+                src=""
+                alt="Preview"
+              />
+            </div>
+            <input
+              type="file"
+              id="photo"
+              accept="image/*"
+              class="user__input"
+              hidden
+            />
+
+            <p id="photo_error" class="userdetails__error"></p>
+          </div>
+          <button
+            type="submit"
+            id="saveBtn"
+            class="user__submit-button disabled"
+          >
+            Save
+          </button>
+        </form>
+      </div>
+    </section>
+  </body>
+  <script src="../scripts/api/layout/personalinfo.js"></script>
+</html>
