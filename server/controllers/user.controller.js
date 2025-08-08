@@ -1,6 +1,27 @@
 import userService from "../services/user.service.js";
 import { ErrorHandler } from "../helpers/error.js";
 
+const updateUserInitial = async (req, res) => {
+  const { username, date_of_birth, gender } = req.body;
+  const userId = req.params.id;
+
+  if (!userId) {
+    throw new ErrorHandler(400, "User ID is required");
+  }
+
+  try {
+    const results = await userService.updateFirst({
+      username,
+      date_of_birth,
+      gender,
+      id: userId,
+    });
+    return res.status(200).json(results);
+  } catch (error) {
+    throw new ErrorHandler(error.statusCode, error.message);
+  }
+};
+
 const updateUser = async (req, res, next) => {
   const { username, date_of_birth, gender } = req.body;
   const userId = req.userId;
@@ -71,4 +92,4 @@ const deleteUser = async (req, res) => {
     });
   }
 };
-export { updateUser, deleteUser, fetchUser };
+export { updateUser, deleteUser, fetchUser, updateUserInitial };

@@ -2,6 +2,7 @@ import { Router } from "express";
 import {
   updateUser,
   deleteUser,
+  updateUserInitial,
   fetchUser,
 } from "../controllers/user.controller.js";
 
@@ -9,7 +10,9 @@ import imageUploadMiddleware from "../middlewares/multer.js";
 import verifyToken from "../middlewares/verifyToken.js";
 
 const router = Router();
-
+/**This route doesnot requires validation at first */
+/**Initial signup request is on post not put */
+router.route("/:id").post(updateUserInitial);
 router.use(verifyToken);
 /**
  * Routes takes in deleteUser which is done after verifToken this middlewareProvides UserId
