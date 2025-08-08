@@ -43,7 +43,7 @@ deleteBtn.addEventListener("click", async () => {
 
     setTimeout(() => {
       localStorage.removeItem("auth-token");
-      window.location.href = "/login.html";
+      window.location.href = "login.html";
     }, 2000);
   } catch (err) {
     messageBox.textContent = err.message;
