@@ -69,7 +69,8 @@ document.addEventListener("DOMContentLoaded", () => {
   fetch(`${window.btp_config.BTP_API_URL}/api/game`)
     .then(response => response.json())
     .then(data => {
-      const newGames = data;
+      const newGames = data.filter(game => game.batch_name === "Bajra-Bali");
+
 
       newGames.forEach(game => {
         const imageUrl = game.image_url
@@ -92,10 +93,13 @@ document.addEventListener("DOMContentLoaded", () => {
        </div>
      `;
 
+     const basePath = window.location.pathname.includes("/pages/") ? "" : "pages/";
+
         // Add click event listener for redirection
         gameCard.addEventListener("click", () => {
           // Redirect to the game details page, passing the game ID as a query parameter
-          window.location.href = `./pages/gamedetails.html?id=${game.id}`;
+          window.location.href = `${basePath}gamedetails.html?id=${game.id}`;
+
         });
 
         gamesGrid.appendChild(gameCard);

@@ -33,8 +33,10 @@ async function updateUI() {
   }
 }
 
+const basePath = window.location.pathname.includes("/pages/") ? "" : "pages/";
 loginButton.addEventListener("click", () => {
-  window.location.href = "./pages/login.html";
+  window.location.href = `${basePath}login.html`;
+
 });
 
 profileIcon.addEventListener("click", () => {
