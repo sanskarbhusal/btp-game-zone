@@ -80,13 +80,13 @@ export const deleteUserById = async userId => {
   }
 };
 
-export const updateUserDb = async ({ username, date_of_birth, gender, id }) => {
+export const updateUserDb = async ({ username, date_of_birth, gender, id , profile_picture}) => {
   const { rows } = await pool.query(
     `UPDATE users
-     SET username = $1, date_of_birth = $2, gender = $3
+     SET username = $1, date_of_birth = $2, gender = $3, profile_picture = $5
      WHERE id = $4
-     RETURNING id, username, date_of_birth, gender`,
-    [username, date_of_birth, gender, id]
+     RETURNING id, username, date_of_birth, gender, profile_picture`,
+    [username, date_of_birth, gender, id, profile_picture]
   );
 
   return rows[0];
