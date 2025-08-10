@@ -88,16 +88,16 @@ const updatePassword = async (req, res, next) => {
 const getPasswordStatus = async(req, res, next) => {
   try{
     const userId = req.userId;
-    const user = await userService.getUser(userId);
-    console.log(user);
+    const result = await userService.checkPasswordExists(userId);
+    console.log("Password check result:", result);
 
-    if(!user){
+    if(!result){
       return res.status(404).json({ message: "User not found." });
     }
 
-    const hasPassword = Boolean(user.password_hash && user.password_hash.trim());
+    console.log("Has password:", result.hasPassword);
 
-    return res.status(200).json({hasPassword});
+    return res.status(200).json({ hasPassword: result.hasPassword });
 
   }catch(error){
     console.log("Get password status error: ", error);

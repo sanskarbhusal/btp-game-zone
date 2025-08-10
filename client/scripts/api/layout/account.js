@@ -11,36 +11,57 @@ const fileMap = {
 // Load content from HTML file
 async function loadContent(url, selector) {
   try {
-    showModal();    
+    showModal();
+        
     const sectionClassname = ["personalInfo__page", "user__form", "modal-overlay"];
     let html;
-    
+         
     for (let i = 0; i < sectionClassname.length; i++) {
       if (url.includes(sectionClassname[i])) {
         html = document.getElementById(`${sectionClassname[i]}`).innerHTML;
         break;
       }
     }
-    
+         
     if (!html) {
       const response = await fetch(url);
       html = await response.text();
     }
-    
+         
     // Extract section
     const parser = new DOMParser();
     const doc = parser.parseFromString(html, "text/html");
     const section = doc.querySelector(selector);
-    
+         
     if (section) {
-      await loadFiles(url);
       modalContent.innerHTML = section.outerHTML;
+       
+      await loadFiles(url);
+       
+      // Wait for DOM to be fully ready before initializing
+      if(url.includes("changepasswordmodal.html")) {
+        console.log("🔄 Loading password modal...");
+        
+        // Use requestAnimationFrame to ensure DOM is painted
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            console.log("🎯 Initializing password form...");
+            if (typeof window.initPasswordForm === "function") {
+              window.initPasswordForm();
+            } else {
+              console.error("❌ initPasswordForm function not found");
+            }
+          }, 200);
+        });
+      }
+      
       attachCloseEvent();
     } else {
       throw new Error("Section not found");
     }
-    
+       
   } catch (error) {
+    console.error("Error loading content:", error);
     attachCloseEvent();
   }
 }
@@ -61,13 +82,24 @@ async function loadFiles(url) {
   }
   
   // Load JS
-  if (files.js && !loadedFiles.has(files.js)) {
-    const script = document.createElement("script");
-    script.src = "../scripts/api/layout/" + files.js;
-    script.setAttribute("data-modal-script", files.js);
-    document.head.appendChild(script);
-    loadedFiles.add(files.js);
-  }
+  // if (files.js && !loadedFiles.has(files.js)) {
+  //   const script = document.createElement("script");
+  //   script.src = "../scripts/api/layout/" + files.js;
+  //   script.setAttribute("data-modal-script", files.js);
+  //   document.head.appendChild(script);
+  //   loadedFiles.add(files.js);
+  // }
+
+  if (files.js) {
+    await new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "../scripts/api/layout/" + files.js + "?v=" + Date.now();
+      script.setAttribute("data-modal-script", files.js);
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+}
 }
 
 function showModal() {
@@ -76,6 +108,10 @@ function showModal() {
 }
 
 function closeModal() {
+  if (typeof window.cleanupPasswordForm === "function") {
+        window.cleanupPasswordForm();
+  }
+
   modal.classList.remove("active");
   modalContent.innerHTML = '';
 
@@ -111,3 +147,5 @@ document.addEventListener("DOMContentLoaded", function () {
   
   attachCloseEvent();
 });
+
+window.closeModal = closeModal;

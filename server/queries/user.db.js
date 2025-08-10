@@ -53,6 +53,21 @@ export const getUserByIdDb = async id => {
   };
 };
 
+export const checkUserPasswordExists = async id => {
+  const { rows } = await pool.query(
+    "SELECT password_hash FROM users WHERE id = $1", 
+    [id]
+  );
+  const user = rows[0];
+
+  if (!user) return null;
+
+  // Check if password_hash exists and is not empty
+  const hasPassword = Boolean(user.password_hash && user.password_hash.trim() !== '');
+  
+  return { hasPassword };
+};
+
 export const getUserByUsernameDb = async username => {
   const { rows: user } = await pool.query(
     "SELECT * FROM users WHERE LOWER(username) = LOWER($1)",
