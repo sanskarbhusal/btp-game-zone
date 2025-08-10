@@ -5,7 +5,7 @@ const loadedFiles = new Set();
 const fileMap = {
   "personalinfo.html": { css: "personalinfo.css", js: "personalinfo.js" },
   "changepasswordmodal.html": { css: "changepasswordmodal.css", js: "changepassword.js" },
-  "delete-account-modal.html": { css: "delete-account-modal.css", js: "" },
+  "delete-account-modal.html": { css: "delete-account-modal.css", js: "deleteaccount.js" },
 };
 
 // Load content from HTML file
