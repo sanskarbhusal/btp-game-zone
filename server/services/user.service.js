@@ -3,6 +3,7 @@ import {
   updateUserDb,
   deleteUserById,
   getUserByUsernameDb,
+  checkUserPasswordExists
 } from "../queries/user.db.js";
 import pool from "../config/db.js";
 
@@ -87,6 +88,15 @@ class UserService {
       return result;
     } catch (error) {
       throw new Error("Database error while getting user");
+    }
+  };
+
+  checkPasswordExists = async userId => {
+    try {
+      const result = await checkUserPasswordExists(userId);
+      return result;
+    } catch (error) { 
+      throw new Error("Database error while checking password existence");
     }
   };
   deleteUser = async userId => {

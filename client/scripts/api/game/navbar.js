@@ -3,6 +3,7 @@ const profileSection = document.getElementById("profile-section");
 const profileIcon = document.getElementById("profile-icon");
 const overlay = document.getElementById("overlay");
 const signOutButton = document.getElementById("signout-button");
+const accountSettings = document.getElementById("account-settings-page");
 
 const profileName = document.getElementById("profile-name");
 const profileEmail = document.getElementById("profile-email");
@@ -35,9 +36,7 @@ async function updateUI() {
 
 const basePath = window.location.pathname.includes("/pages/") ? "" : "pages/";
 loginButton.addEventListener("click", () => {
-  window.location.href = `${basePath}login.html`;
-
-});
+  window.location.href = `${basePath}login.html`;});
 
 profileIcon.addEventListener("click", () => {
   overlay.classList.toggle("active");
@@ -49,12 +48,19 @@ window.addEventListener("click", (e) => {
   }
 });
 
+accountSettings.addEventListener("click", ()=>{
+      window.location.href = `${basePath}account.html`;
+
+})
+
 signOutButton.addEventListener("click", () => {
   localStorage.removeItem("auth-token");
   localStorage.removeItem("email");
   localStorage.removeItem("username");
   localStorage.removeItem("user-id");
-  window.location.href = "./index.html";
+
+  const isInPages = window.location.pathname.includes("/pages/");
+  window.location.href = isInPages ? "../index.html" : "./index.html";
 });
 
 updateUI(); // Initialize UI based on login state
