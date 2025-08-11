@@ -2,6 +2,7 @@ from fastapi import FastAPI
 import requests
 from dotenv import load_dotenv
 import os
+import pickle
 
 
 load_dotenv()
@@ -15,6 +16,19 @@ app = FastAPI(
     description="An API that provides personalized game recommendations and finds similar games based on your preferences.",
     version="1.0.0"
 )
+
+
+#loading similar games
+SIMILAR_MODEL_PATH = "./models/game_recommender.pkl"
+with open(SIMILAR_MODEL_PATH, "rb") as f:
+    data = pickle.load(f)
+
+vectorizer = data["vectorizer"]
+cosine_sim = data["cosine_sim"]
+df = data["df"]
+
+
+
 
 @app.get("/")
 def read_root():
@@ -31,27 +45,37 @@ def read_root():
 
 
 
-#function to fetch all games from the database using API
-def fetch_all_games():
-    response = requests.get(f"{BACKEND_URL}/api/game")
-    if response.status_code == 200:
-        return response.json()
-    return {"error": "Failed to fetch games"}
+#HELPER FUNCTION TO GET SIMILAR GAMES
+
+def similar_game(title, k=5):
+    if title not in df["title"].values:
+        return "Game not found in the DATABASE"
+
+    index = df[df["title"] == title].index[0]
+    similarity_scores = list(enumerate(cosine_sim[index]))
+    similarity_scores[index] = (index,-1.0)
+    similarity_scores = sorted(similarity_scores, key=lambda x: x[1], reverse=True)[ : k + 1]
+    game_indices = [i[0] for i in similarity_scores]
+
+    return df.iloc[game_indices][['id','title']]
 
 
 
-@app.get("/similar/{game_id}")
-def get_similar_games(game_id: str):
-    all_games = fetch_all_games()
-    if "error" in all_games:
-        return {"error": "Failed to fetch games"}
+@app.get("/similar/{game_title}")
+def get_similar_games(game_title: str):
+    similar_games = similar_game(game_title)
+    
+    if isinstance(similar_games, str):
+        return {"error": similar_games}
+    
+    ids_list = similar_games["id"].tolist()
 
-    # Placeholder for actual recommendation logic
-    similar_games = [
-        game for game in all_games if game["id"] != game_id
-    ][:3]  # Get top 3 similar games
-
-    return {"game_id": game_id, "similar_games": similar_games}
+    return {
+        "success": True,
+        "message": f"Similar games to '{game_title}'",
+        "similar_games": ids_list
+        }
+    
 
 
 
