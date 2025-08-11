@@ -201,3 +201,18 @@ button .icon {
   margin-left: 5%;
   margin-bottom: 5%;
 }
+
+.account__card {
+  all: unset !important;
+  display: flex !important;
+  flex-direction: row !important;
+  width: 176px !important;
+  height: 56px !important;
+  color: #be263b !important;
+  align-items: center !important;
+  cursor: pointer !important;
+}
+h2 {
+  font-size: 34px;
+  font-weight: 500;
+}
