@@ -8,37 +8,56 @@ import pool from "../config/db.js";
 export const getAllGamesDb = async ({ category, sort }) => {
   const values = [];
   let query = `
-    SELECT DISTINCT games.id, games.title, games.image_url,  b.batch_name, 
-      d.developer_name
-    FROM games
-    LEFT JOIN game_categories ON games.id = game_categories.game_id
-    LEFT JOIN categories ON game_categories.category_id = categories.id
-    LEFT JOIN batches b ON games.batch_id = b.id
-    LEFT JOIN developers d ON games.developer_id = d.id
+    SELECT 
+      g.id,
+      g.title,
+      g.image_url,
+      g.description,
+      b.batch_name,
+      d.developer_name,
+      STRING_AGG(DISTINCT c.category_name, ', ') AS categories,
+      STRING_AGG(DISTINCT t.tag_name, ', ') AS tags
+    FROM games g
+    LEFT JOIN game_categories gc 
+      ON g.id = gc.game_id
+    LEFT JOIN categories c 
+      ON gc.category_id = c.id
+    LEFT JOIN batches b 
+      ON g.batch_id = b.id
+    LEFT JOIN developers d 
+      ON g.developer_id = d.id
+    LEFT JOIN game_tags gt 
+      ON g.id = gt.game_id
+    LEFT JOIN tags t 
+      ON gt.tag_id = t.id
   `;
 
   const conditions = [];
 
   if (category) {
-    values.push(category);
-    // Create parameterized query for category i.e: categories.category_name ILIKE $1
-    conditions.push(`categories.category_name ILIKE $${values.length}`);
+    values.push(`%${category}%`); // partial match
+    conditions.push(`c.category_name ILIKE $${values.length}`);
   }
 
   if (conditions.length > 0) {
     query += " WHERE " + conditions.join(" AND ");
   }
 
+  query += `
+    GROUP BY g.id, g.title, g.image_url, g.description, b.batch_name, d.developer_name
+  `;
+
   if (sort === "popular") {
-    query += " ORDER BY games.play_count DESC";
+    query += " ORDER BY g.play_count DESC";
   }
   if (sort === "new") {
-    query += " ORDER BY games.release_date DESC";
+    query += " ORDER BY g.release_date DESC";
   }
 
   const result = await pool.query(query, values);
   return result.rows;
 };
+
 
 export const getGameByIdDb = async (id) => {
   let query = `SELECT
