@@ -110,6 +110,71 @@ const getFavoriteStatus = async (req, res) => {
   }
 };
 
+const setLastPlayedGame = async (req, res) => {
+  const { id: gameId } = req.params;
+  const userId = req.userId;
+
+  try{
+    const gameCheck = await pool.query("SELECT 1 FROM games WHERE id = $1", [gameId]);
+    if(gameCheck.rowCount === 0) {
+      return res.status(404).json({ message: "Game not found" });
+    }
+
+     // Check if game entry exists in favorites table
+    const favCheck = await pool.query(
+      "SELECT 1 FROM favorites WHERE game_id = $1 AND user_id = $2",
+      [gameId, userId]);
+
+    if (favCheck.rowCount === 0) {
+      await pool.query(
+        `INSERT INTO favorites (game_id, user_id, last_played)
+         VALUES ($1, $2, CURRENT_TIMESTAMP)`,
+        [gameId, userId]
+      );
+    }else{
+      await pool.query(
+        `UPDATE favorites
+         SET last_played = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP
+         WHERE game_id = $1 AND user_id = $2`,
+        [gameId, userId]
+      );
+    }
+
+    res.status(200).json({ message: "Last played time updated." });
+  }catch (error) {
+    console.error("Error checking game existence:", error);
+    return res.status(500).json({ message: "Internal server error" });
+  }
+}
+
+const getRecentlyPlayedGames = async (req, res) => {
+  const userId = req.userId;
+  //const { id: userId } = req.params;
+
+  try {
+    const recentGames = await pool.query(
+      `SELECT 
+         games.id,
+         games.title,
+         games.image_url,
+         developers.developer_name,
+         favorites.last_played
+       FROM favorites
+       JOIN games ON favorites.game_id = games.id
+       JOIN developers ON games.developer_id = developers.id
+       WHERE favorites.user_id = $1 AND favorites.last_played IS NOT NULL
+       ORDER BY favorites.last_played DESC
+       LIMIT 10`,
+      [userId]
+    );
+
+    res.status(200).json(recentGames.rows);
+  } catch (error) {
+    console.log("Error fetching recently played games:", error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+};
+
 const getGameById = async (req, res) => {
   const { id } = req.params;
   try {
@@ -151,4 +216,6 @@ export {
   setFavoriteGame,
   getFavoriteGames,
   getFavoriteStatus,
+  setLastPlayedGame,
+  getRecentlyPlayedGames,
 };
