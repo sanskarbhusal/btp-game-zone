@@ -23,6 +23,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const gameCardDeveloper = document.querySelector(
     ".head__container .card-info p"
   );
+
   const breadcrumb = document.querySelector(".breadcrumb");
   const gameContainer = document.querySelector(".sidebar-similar");
   const gameBox = document.querySelector(".similar-games");

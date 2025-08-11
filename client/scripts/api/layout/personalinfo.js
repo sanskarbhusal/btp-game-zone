@@ -18,6 +18,9 @@
     photoInput.click();
   });
 
+  let existingProfilePicture = "";
+  let existingProfilePictureName = "";
+
   photoInput.addEventListener("change", (e) => {
     const file = e.target.files[0];
     if (file) {
@@ -70,8 +73,6 @@
       }
 
       const userData = await res.json();
-
-      console.log(userData);
       const usernameInput = document.getElementById("username");
       if (userData.data.username) {
         usernameInput.value = userData.data.username;
@@ -89,7 +90,9 @@
       }
 
       if (userData.data.profile_picture) {
-        photoPreview.src = userData.data.profile_picture;
+        existingProfilePicture = userData.data.profile_picture;
+        existingProfilePictureName = existingProfilePicture.split("/").pop();
+        photoPreview.src = existingProfilePicture;
         photoPreview.style.display = "block";
         photoUploadText.style.display = "none";
       }
@@ -118,23 +121,32 @@
       let birthMonth = "";
       let birthYear = "";
 
-      inputs.forEach((input) => {
-        const fieldName = input.name || input.id;
+    for (const input of inputs) {
+      const fieldName = input.name || input.id;
 
-        if (fieldName === "birthday") birthDay = input.value;
-        if (fieldName === "birthmonth") birthMonth = input.value;
-        if (fieldName === "birthyear") birthYear = input.value;
+      if (fieldName === "birthday") birthDay = input.value;
+      if (fieldName === "birthmonth") birthMonth = input.value;
+      if (fieldName === "birthyear") birthYear = input.value;
 
-        if (input.type === "file") {
-          if (input.files[0]) {
-            formData.append("image", input.files[0]);
+      if (input.type === "file") {
+        if (input.files && input.files.length > 0) {
+          formData.append("image", input.files[0]);
+        } else if (existingProfilePicture) {
+          // convert base64 string to Blob
+          const byteString = atob(existingProfilePicture.split(",")[1]);
+          const mimeString = existingProfilePicture.split(",")[0].split(":")[1].split(";")[0];
+          const ab = new ArrayBuffer(byteString.length);
+          const ia = new Uint8Array(ab);
+          for (let i = 0; i < byteString.length; i++) {
+            ia[i] = byteString.charCodeAt(i);
           }
-        } else if (
-          !["birth-day", "birth-month", "birth-year"].includes(fieldName)
-        ) {
-          formData.append(fieldName, input.value);
+          const blob = new Blob([ab], { type: mimeString });
+          formData.append("image", blob, existingProfilePictureName || "profile.png");
         }
-      });
+      } else if (!["birth-day", "birth-month", "birth-year"].includes(fieldName)) {
+        formData.append(fieldName, input.value);
+      }
+    }
 
       if (birthYear && birthMonth && birthDay) {
         const formattedDOB = `${birthYear}-${birthMonth.padStart(

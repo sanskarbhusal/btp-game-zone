@@ -19,7 +19,7 @@ router.get("/:id", getGameById);
 router.get("/suggested/:id", getSuggestedGames);
 router.get("/favorite/status", verifyToken, getFavoriteStatus);
 router.post("/favorite/:id", verifyToken, setFavoriteGame);
-router.get("/favorite/:id", verifyToken, getFavoriteGames);
+router.get("/favorite/:id", getFavoriteGames);
 router.post("/last-played/:id", verifyToken, setLastPlayedGame);
 router.get("/recently-played", verifyToken, getRecentlyPlayedGames);
 
