@@ -108,7 +108,7 @@ export const googleAuthCallback = async (req, res, next) => {
       const genderMap = {
         male: "male",
         female: "female",
-        other: "other",
+        other: "others",
       };
       gender = genderMap[userInfo.gender.toLowerCase()] || null;
     }
@@ -131,7 +131,7 @@ export const googleAuthCallback = async (req, res, next) => {
            updated_at = NOW()
          WHERE id = $5
          RETURNING id, username, email`,
-        [userInfo.id, profilePictureBinary, profilePictureType, gender, user.id]
+        [userInfo.id, gender, user.id]
       );
       user = rows[0];
     } else {
