@@ -10,6 +10,7 @@ const profileEmail = document.getElementById("profile-email");
 
 const profileImage = document.getElementById("profile-icon");
 const profileInfoImage = document.getElementById("profile-info-icon");
+const details = document.getElementsByClassName("details")[0];
 
 async function updateUI() {
   const token = localStorage.getItem("auth-token");
@@ -36,7 +37,8 @@ async function updateUI() {
 
 const basePath = window.location.pathname.includes("/pages/") ? "" : "pages/";
 loginButton.addEventListener("click", () => {
-  window.location.href = `${basePath}login.html`;});
+  window.location.href = `${basePath}login.html`;
+});
 
 profileIcon.addEventListener("click", () => {
   overlay.classList.toggle("active");
@@ -48,10 +50,9 @@ window.addEventListener("click", (e) => {
   }
 });
 
-accountSettings.addEventListener("click", ()=>{
-      window.location.href = `${basePath}account.html`;
-
-})
+accountSettings.addEventListener("click", () => {
+  window.location.href = `${basePath}account.html`;
+});
 
 signOutButton.addEventListener("click", () => {
   localStorage.removeItem("auth-token");
@@ -111,3 +112,8 @@ async function addProfileImage() {
       console.error("Error during sign up:", error);
     });
 }
+
+details.addEventListener("click", () => {
+  const basePath = window.location.pathname.includes("/pages/") ? "" : "pages/";
+  window.location.href = `${basePath}profile.html`;
+});
