@@ -10,16 +10,8 @@
   const photoUploadBox = document.getElementById("photoUploadBox");
   const photoUploadText = document.getElementById("photoUploadText");
 
-  // Create or find message box for showing status
-  let messageBox = document.getElementById("profile-message");
-  if (!messageBox) {
-    messageBox = document.createElement("div");
-    messageBox.id = "profile-message";
-    messageBox.className = "message";
-    document
-      .querySelector("#userForm")
-      .insertBefore(messageBox, document.querySelector("#userForm").firstChild);
-  }
+  //error message
+  const messageBox = document.getElementById("error-message");
 
   // Photo upload handling
   photoUploadBox.addEventListener("click", () => {
@@ -52,12 +44,11 @@
   async function fetchUserDetails() {
     const token = localStorage.getItem("auth-token");
 
-    messageBox.textContent = "";
-    messageBox.className = "message";
+    // Clear previous messages
+    messageBox.style.display = "none";
 
     if (!token) {
-      messageBox.textContent = "You are not logged in.";
-      messageBox.classList.add("error");
+      showMessage("You are not logged in.", "error");
       return;
     }
 
@@ -97,16 +88,13 @@
         document.getElementById("birthyear").value = dob.getFullYear();
       }
 
-      // Handle profile photo if exists
-      const photoPreview = document.getElementById("photoPreview");
       if (userData.data.profile_picture) {
         photoPreview.src = userData.data.profile_picture;
         photoPreview.style.display = "block";
-        document.getElementById("photoUploadText").style.display = "none";
+        photoUploadText.style.display = "none";
       }
     } catch (err) {
-      messageBox.textContent = err.message;
-      messageBox.classList.add("error");
+      showMessage(err.message, "error");
     }
   }
 
@@ -115,24 +103,21 @@
     e.preventDefault();
     const token = localStorage.getItem("auth-token");
 
-    messageBox.textContent = "";
-    messageBox.className = "message";
+    // Clear previous messages
+    messageBox.style.display = "none";
 
     if (!token) {
-      messageBox.textContent = "You are not logged in.";
-      messageBox.classList.add("error");
+      showMessage("You are not logged in.", "error");
       return;
     }
 
     try {
-      // Create FormData for multipart/form-data (to handle file upload)
       const formData = new FormData();
 
       let birthDay = "";
       let birthMonth = "";
       let birthYear = "";
 
-      // Add all input values to formData
       inputs.forEach((input) => {
         const fieldName = input.name || input.id;
 
@@ -174,19 +159,16 @@
         const errorData = await res.json();
         throw new Error(errorData.message || "Failed to update profile");
       }
-      
 
-      messageBox.textContent = "Profile updated successfully!";
-      messageBox.classList.add("success");
+      showMessage("Profile updated successfully!", "success");
+
       const modal = document.getElementById("modal");
-      const modalContent = modal.querySelector(".modal__content");
-      modal.classList.remove("active");
-      modalContent.innerHTML = '';
+      if (modal) {
+        const modalContent = modal.querySelector(".modal__content");
+        modal.classList.remove("active");
+        if (modalContent) modalContent.innerHTML = "";
+      }
 
-      
-
-
-      // Disable inputs and switch buttons back
       inputs.forEach((input) => {
         input.disabled = true;
       });
@@ -194,17 +176,27 @@
       photoUploadBox.style.opacity = "0.6";
 
       saveBtn.style.display = "none";
-      editBtn.style.display = "inline-block";
-
-      // Clear the message after 3 seconds
-      setTimeout(() => {
-        messageBox.textContent = "";
-        messageBox.className = "message";
-      }, 3000);
+      if (editBtn) editBtn.style.display = "inline-block";
     } catch (err) {
-      messageBox.textContent = err.message;
-      messageBox.classList.add("error");
+      showMessage(err.message, "error");
     }
   });
+
   fetchUserDetails();
+
+  // Helper function to show messages
+  function showMessage(text, type) {
+    messageBox.textContent = text;
+    messageBox.className = "message-container"; // reset classes
+    if (type === "success") {
+      messageBox.classList.add("success");
+    } else if (type === "error") {
+      messageBox.classList.add("error");
+    }
+    messageBox.style.display = "block";
+
+    setTimeout(() => {
+      messageBox.style.display = "none";
+    }, 3000);
+  }
 })();
