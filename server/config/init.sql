@@ -2,6 +2,9 @@
 CREATE TYPE gender_type AS ENUM ('male', 'female', 'others');
 
 -- Create users table
+-- Users streak is maintained from favorite table need to calculate 
+-- if the users latest play (last_played column) time is under 
+-- day apart if yes increase by 1 if not reset to 1
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     username VARCHAR(50) UNIQUE,
@@ -14,6 +17,7 @@ CREATE TABLE users (
     google_id VARCHAR(255) UNIQUE,
     profile_picture BYTEA, 
     profile_picture_type VARCHAR(50),
+    streak INT DEFAULT 1,
     CONSTRAINT auth_check CHECK (
         (password_hash IS NOT NULL) OR
         (google_id IS NOT NULL)
