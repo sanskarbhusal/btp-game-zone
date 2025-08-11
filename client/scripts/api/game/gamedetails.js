@@ -10,6 +10,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   const id = urlParams.get("id");
   const url = `${window.btp_config.BTP_API_URL}/api/game/`;
 
+  const nameElement = document.getElementsByClassName("user-name");
+  const emailElement = document.getElementsByClassName("user-email");
+
+  const name = localStorage.getItem("username");
+  const email = localStorage.getItem("email");
+
   // Fetch game data
   const gameDetails = await getData(url + id);
 
@@ -23,6 +29,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   const gameCardDeveloper = document.querySelector(
     ".head__container .card-info p"
   );
+  if (nameElement && name) {
+    nameElement[0].textContent = capitalizeWords(name);
+  }
+
+  if (emailElement && email) {
+    emailElement[0].textContent = email;
+  }
+  loadProfileImageForProfilePage();
+
   const breadcrumb = document.querySelector(".breadcrumb");
   const gameContainer = document.querySelector(".sidebar-similar");
   const gameBox = document.querySelector(".similar-games");
@@ -337,5 +352,45 @@ if (isLoggedIn) {
       .catch((error) => {
         console.error("Error fetching highest score:", error);
       });
+  }
+}
+
+async function loadProfileImageForProfilePage() {
+  const userID = localStorage.getItem("user-id");
+  if (!userID) {
+    console.error("No user ID found in localStorage");
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `${window.btp_config.BTP_API_URL}/api/auth/user/${userID}`,
+      {
+        method: "GET",
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch user data");
+    }
+
+    const data = await response.json();
+
+    if (data && data.user) {
+      const base64String = data.user.profile_picture;
+      const mimeType = data.user.profile_picture_type;
+      const imageSrc = `data:${mimeType};base64,${base64String}`;
+
+      const profileImgElement = document.querySelector(".profile-pic");
+      if (profileImgElement) {
+        profileImgElement.src = imageSrc;
+      } else {
+        console.error("Profile image element not found");
+      }
+    } else {
+      console.error("User data not found in response");
+    }
+  } catch (error) {
+    console.error("Error loading profile image:", error);
   }
 }
