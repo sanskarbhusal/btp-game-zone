@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="../styles/base.css" />
     <link rel="stylesheet" href="../styles/profile.css" />
     <link rel="stylesheet" href="../styles/footer.css" />
+    <link rel="stylesheet" href="../styles/account.css" />
     <script src="../scripts/api/base/config.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
@@ -353,7 +354,11 @@
           </div>
         </div>
         <div class="edit-profile">
-          <button>
+          <button
+            class="account__card"
+            data-url="personalinfo.html"
+            data-section=".personalInfo__page"
+          >
             <img
               src="../assets/images/favorites/Edit.png"
               alt="Edit"
@@ -362,6 +367,18 @@
             Edit My Profile
           </button>
         </div>
+        <!-- Modal -->
+      </div>
+    </div>
+    <!-- <div id="personalInfoModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <div id="personalInfoContainer"></div>
+      </div>
+    </div> -->
+    <div id="modal" class="modal">
+      <div class="modal__content">
+        <span class="modal__close">&times;</span>
       </div>
     </div>
 
@@ -462,5 +479,35 @@
     <script src="../scripts/api/game/sidebar.js"></script>
     <script src="../scripts/api/game/navbar1.js"></script>
     <script src="../scripts/api/game/search_game.js"></script>
+    <script src="../scripts/api/layout/account.js"></script>
+    <!-- <script>
+      document
+        .querySelector(".edit-profile-button")
+        .addEventListener("click", function () {
+          fetch("personalinfo.html")
+            .then((response) => response.text())
+            .then((html) => {
+              document.getElementById("personalInfoContainer").innerHTML = html;
+              document.getElementById("personalInfoModal").style.display =
+                "block";
+            })
+            .catch((err) => console.error("Error loading personal info:", err));
+        });
+
+      // Close modal
+      document
+        .querySelector("#personalInfoModal .close")
+        .addEventListener("click", function () {
+          document.getElementById("personalInfoModal").style.display = "none";
+        });
+
+      // Close when clicking outside content
+      window.addEventListener("click", function (e) {
+        const modal = document.getElementById("personalInfoModal");
+        if (e.target === modal) {
+          modal.style.display = "none";
+        }
+      });
+    </script> -->
   </body>
 </html>
