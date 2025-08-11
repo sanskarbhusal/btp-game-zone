@@ -127,7 +127,7 @@ select {
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 1.5rem;
   border-radius: 16px;
   width: clamp(200px, 80%, 400px);
 }
@@ -230,7 +230,7 @@ input[type="file"]::file-selector-button {
   z-index: 2;
 }
 .message-container {
-  padding: 12px 16px;
+  padding: 20px 16px;
   margin-bottom: 15px;
   border-radius: 4px;
   font-weight: 600;
