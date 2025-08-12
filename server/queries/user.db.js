@@ -55,7 +55,7 @@ export const getUserByIdDb = async id => {
 
 export const checkUserPasswordExists = async id => {
   const { rows } = await pool.query(
-    "SELECT password_hash FROM users WHERE id = $1", 
+    "SELECT password_hash FROM users WHERE id = $1",
     [id]
   );
   const user = rows[0];
@@ -63,8 +63,10 @@ export const checkUserPasswordExists = async id => {
   if (!user) return null;
 
   // Check if password_hash exists and is not empty
-  const hasPassword = Boolean(user.password_hash && user.password_hash.trim() !== '');
-  
+  const hasPassword = Boolean(
+    user.password_hash && user.password_hash.trim() !== ""
+  );
+
   return { hasPassword };
 };
 
@@ -95,7 +97,13 @@ export const deleteUserById = async userId => {
   }
 };
 
-export const updateUserDb = async ({ username, date_of_birth, gender, id , profile_picture}) => {
+export const updateUserDb = async ({
+  username,
+  date_of_birth,
+  gender,
+  id,
+  profile_picture,
+}) => {
   const { rows } = await pool.query(
     `UPDATE users
      SET username = $1, date_of_birth = $2, gender = $3, profile_picture = $5
@@ -105,4 +113,41 @@ export const updateUserDb = async ({ username, date_of_birth, gender, id , profi
   );
 
   return rows[0];
+};
+
+export const getprofileRoute = async id => {
+  try {
+    const query = `
+      SELECT 
+        u.streak,
+        COUNT(DISTINCT CASE WHEN f.is_fav = TRUE THEN f.game_id END) AS favorite_games_count,
+        COUNT(DISTINCT CASE WHEN f.last_played IS NOT NULL THEN f.game_id END) AS played_games_count
+      FROM 
+        users u
+      LEFT JOIN 
+        favorites f ON u.id = f.user_id
+      WHERE 
+        u.id = $1
+      GROUP BY 
+        u.id, u.streak;
+    `;
+
+    const result = await pool.query(query, [id]);
+
+    if (result.rows.length === 0) {
+      return { error: "User not found" };
+    }
+
+    return {
+      success: true,
+      data: {
+        streak: result.rows[0].streak,
+        favoriteGamesCount: parseInt(result.rows[0].favorite_games_count) || 0,
+        playedGamesCount: parseInt(result.rows[0].played_games_count) || 0,
+      },
+    };
+  } catch (error) {
+    console.error("Error fetching profile:", error);
+    return { error: "Failed to fetch profile data" };
+  }
 };
