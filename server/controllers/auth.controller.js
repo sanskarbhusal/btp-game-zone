@@ -34,7 +34,7 @@ export const getUserDetails = async (req, res, next) => {
     }
 
     const { rows } = await pool.query(
-      `SELECT id, username, gender, created_at, updated_at, profile_picture, profile_picture_type
+      `SELECT id, email, username, gender, created_at, updated_at, profile_picture, profile_picture_type
        FROM users
        WHERE id = $1`,
       [userId]
