@@ -6,7 +6,8 @@ import {
   fetchUser,
   updatePassword,
   getPasswordStatus,
-  setPassword
+  setPassword,
+  getProfileController,
 } from "../controllers/user.controller.js";
 import express from "express";
 import imageUploadMiddleware from "../middlewares/multer.js";
@@ -27,4 +28,5 @@ router.route("/setpwd").put(setPassword);
 router.route("/delete").delete(deleteUser);
 router.route("/update").put(imageUploadMiddleware, updateUser);
 router.route("/getuser").get(fetchUser);
+router.route("/getstats").get(getProfileController);
 export default router;
