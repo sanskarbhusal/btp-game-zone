@@ -105,3 +105,48 @@ export const getGameByIdDb = async (id) => {
   const { rows: games } = await pool.query(query, [id]);
   return games[0];
 };
+
+const getPreviousPlayTime = async id => {
+  let query = `
+    SELECT last_played 
+    FROM favorites 
+    WHERE user_id = $1 
+    ORDER BY last_played DESC 
+    LIMIT 1;
+  `;
+  const { rows } = await pool.query(query, [id]);
+  return rows.length > 0 ? rows[0].last_played : null;
+};
+
+export const saveStreak = async userId => {
+  const previousPlayTime = await getPreviousPlayTime(userId);
+
+  if (previousPlayTime == null) {
+    return;
+  }
+  const now = new Date();
+  const prevDate = new Date(previousPlayTime);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const lastPlayDate = new Date(
+    prevDate.getFullYear(),
+    prevDate.getMonth(),
+    prevDate.getDate()
+  );
+  const timeDiff = today - lastPlayDate;
+  const daysDiff = timeDiff / (1000 * 60 * 60 * 24);
+  const { rows: userRows } = await pool.query(
+    "SELECT streak FROM users WHERE id = $1",
+    [userId]
+  );
+
+  let newStreak = 1;
+  if (daysDiff === 1) {
+    newStreak = (userRows[0]?.streak || 0) + 1;
+  } else if (daysDiff === 0) {
+    newStreak = userRows[0]?.streak || 1;
+  }
+  await pool.query(
+    "UPDATE users SET streak = $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2",
+    [newStreak, userId]
+  );
+};

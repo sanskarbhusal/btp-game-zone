@@ -2,6 +2,7 @@ import gameService from "../services/game.service.js";
 import { ErrorHandler } from "../helpers/error.js";
 import { Worker } from "worker_threads";
 import pool from "../config/db.js";
+import { saveStreak } from "../queries/game.db.js";
 
 const getAllGames = async (req, res) => {
   const { category, sort } = req.query;
@@ -208,6 +209,25 @@ const syncAllGames = async (req, res) => {
   });
 };
 
+const setStreak = async (req, res) => {
+  try {
+    const userId = req.userId;
+
+    if (!userId) {
+      return res.status(400).json({ error: "User ID is required" });
+    }
+
+    await saveStreak(userId);
+
+    res
+      .status(200)
+      .json({ success: true, message: "Streak updated successfully" });
+  } catch (error) {
+    console.error("Error updating streak:", error);
+    res.status(500).json({ error: "Failed to update streak" });
+  }
+};
+
 export {
   getAllGames,
   getGameById,
@@ -218,4 +238,5 @@ export {
   getFavoriteStatus,
   setLastPlayedGame,
   getRecentlyPlayedGames,
+  setStreak,
 };

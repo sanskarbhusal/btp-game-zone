@@ -8,7 +8,8 @@ import {
   getFavoriteGames,
   getFavoriteStatus,
   getRecentlyPlayedGames,
-  setLastPlayedGame
+  setLastPlayedGame,
+  setStreak
 } from "../controllers/game.controller.js";
 import verifyToken from "../middlewares/verifyToken.js";
 
@@ -24,5 +25,6 @@ router.post("/last-played/:id", verifyToken, setLastPlayedGame);
 router.get("/recently-played", verifyToken, getRecentlyPlayedGames);
 
 router.get("/sync/games", syncAllGames);
+router.put("/setstreak", verifyToken, setStreak);
 
 export default router;
