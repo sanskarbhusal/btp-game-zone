@@ -401,34 +401,59 @@
         </div>
 
         <div class="mainFavorites-games" id="gamesContainer">
-        <!-- <div class="game1">
-          <h3>Angry Bird</h3>
-          <p>Rosala</p>
+          <!-- <div class="game1">
+            <h3>Angry Bird</h3>
+            <p>Rosala</p>
+          </div>
+          <div class="game1">
+            <h3>Angry Bird</h3>
+            <p>Rosala</p>
+          </div>
+          <div class="game1">
+            <h3>Angry Bird</h3>
+            <p>Rosala</p>
+          </div>
+          <div class="game1">
+            <h3>Angry Bird</h3>
+            <p>Rosala</p>
+          </div>
+          <div class="game1">
+            <h3>Angry Bird</h3>
+            <p>Rosala</p>
+          </div>
+          <div class="game1">
+            <h3>Angry Bird</h3>
+            <p>Rosala</p>
+          </div> -->
         </div>
-        <div class="game1">
-          <h3>Angry Bird</h3>
-          <p>Rosala</p>
-        </div>
-        <div class="game1">
-          <h3>Angry Bird</h3>
-          <p>Rosala</p>
-        </div>
-        <div class="game1">
-          <h3>Angry Bird</h3>
-          <p>Rosala</p>
-        </div>
-        <div class="game1">
-          <h3>Angry Bird</h3>
-          <p>Rosala</p>
-        </div>
-        <div class="game1">
-          <h3>Angry Bird</h3>
-          <p>Rosala</p>
-        </div>-->
-      </div>
       </div>
 
-      <div class="your-stats"></div>
+      <div class="your-stats">
+        <h1>Your Stats</h1>
+        <div class="stats-list">
+          <div class="stats-info">
+            <img src="../assets/icons/Games Played.png" alt="" />
+            <div class="stats-info-details">
+              <p>Games Played</p>
+              <h6 id="games-played-stat">0</h6>
+            </div>
+          </div>
+          <div class="stats-info">
+            <img src="../assets/icons/Play Streak.png" alt="" />
+            <div class="stats-info-details">
+              <p>Play Streak</p>
+              <h6 id="play-streak-stat">0 days</h6>
+            </div>
+          </div>
+          <div class="stats-info">
+            <img src="../assets/icons/Favourite Games.png" alt="" />
+            <div class="stats-info-details">
+              <p>Favourite Games</p>
+              <h6 id="favourite-games-stat">0</h6>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- ================== FOOTER ================== -->
@@ -482,34 +507,5 @@
     <script src="../scripts/api/game/search_game.js"></script>
     <script src="../scripts/api/layout/account.js"></script>
     <script src="../scripts/api/game/favoriteGamesLoder.js"></script>
-    <!-- <script>
-      document
-        .querySelector(".edit-profile-button")
-        .addEventListener("click", function () {
-          fetch("personalinfo.html")
-            .then((response) => response.text())
-            .then((html) => {
-              document.getElementById("personalInfoContainer").innerHTML = html;
-              document.getElementById("personalInfoModal").style.display =
-                "block";
-            })
-            .catch((err) => console.error("Error loading personal info:", err));
-        });
-
-      // Close modal
-      document
-        .querySelector("#personalInfoModal .close")
-        .addEventListener("click", function () {
-          document.getElementById("personalInfoModal").style.display = "none";
-        });
-
-      // Close when clicking outside content
-      window.addEventListener("click", function (e) {
-        const modal = document.getElementById("personalInfoModal");
-        if (e.target === modal) {
-          modal.style.display = "none";
-        }
-      });
-    </script> -->
   </body>
 </html>
