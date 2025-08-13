@@ -4,9 +4,12 @@ const cancelBtn = document.getElementById("cancel-btn");
 // Create or find message box for showing status
 let messageBox = document.getElementById("delete-message");
 
-console.log("delteee acc");
 cancelBtn.addEventListener("click", () => {
   document.querySelector(".delete-modal").style.display = "none";
+  const modal = document.getElementById("modal");
+  const modalContent = modal.querySelector(".modal__content");
+  modal.classList.remove("active");
+  modalContent.innerHTML = "";
 });
 
 deleteBtn.addEventListener("click", async () => {

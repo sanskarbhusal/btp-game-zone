@@ -55,6 +55,11 @@ button {
   font-family: "Inter", "sans-serif";
 }
 
+
+.delete-modal .delete-title{  
+  font-size: 28px;
+}
+
 .delete-button {
   background-color: #be263b;
   color: white;
