@@ -1,5 +1,4 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
-
 *,
 body {
   padding: 0;
@@ -12,47 +11,16 @@ body {
   background-color: #f7f8fb;
 }
 
+
+
 section {
-  min-width: 500px;
-  /* justify-content: center; */
-  /* align-items: center; */
+  min-width: 550px;
+
   display: flex;
   flex-direction: column;
-  /* gap: 2rem; */
-  /* background-color: antiquewhite; */
   margin-top: 1rem;
   margin-bottom: 2rem;
 }
-
-/* .logo__detail {
-  display: inline-flex;
-  align-items: center;
-  gap: 1rem;
-  width: fit-content;
-  height: 78px;
-}
-
-.logo > img {
-  width: auto;
-  object-fit: contain;
-}
-.logo__divider {
-  width: 2px;
-  height: 48px;
-  background-color: #d4d4d4;
-} */
-/* 
-.user {
-  
-  background-color: white;
-  padding: clamp(4px, 2rem, 4rem);
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  border-radius: 16px;
-
-  box-shadow: 5px 10px 20px rgba(150, 150, 220, 0.362);
-} */
 
 button {
   cursor: pointer;
@@ -93,6 +61,10 @@ button {
   gap: 0.8rem;
 }
 
+.user .user__title{
+  font-size: 28px;
+}
+
 .user__input-group {
   display: flex;
   flex-direction: column;
@@ -129,7 +101,9 @@ select {
   flex-direction: column;
   gap: 1.5rem;
   border-radius: 16px;
-  width: clamp(200px, 80%, 400px);
+  width: 100%; 
+  max-width: 500px; 
+  margin: 0 auto;
 }
 a {
   color: black;
@@ -151,23 +125,9 @@ a {
 .user__date-group label {
   min-width: 70px;
 }
-.user__date-group input {
-  flex: 1;
-  min-width: 60px;
-}
-
 .user__submit-button:hover {
   background-color: #de122d;
 }
-/* 
-body {
-  background: linear-gradient(
-    to right,
-    rgba(150, 150, 220, 0.362) rgba(187, 187, 245, 0.362),
-    rgba(241, 241, 255, 0.812),
-    rgba(255, 255, 255, 0.845)
-  );
-} */
 
 .userdetails__error {
   color: #be263b;
@@ -176,15 +136,12 @@ body {
   margin-left: 2px;
   display: none;
 }
-
 .user__input.invalid {
   border-color: #be263b;
 }
-
 .user__submit-button + .user__submit-button {
   margin-top: 0.5rem;
 }
-
 input[type="file"]::file-selector-button {
   background-color: #be263b;
   color: white;
@@ -194,8 +151,6 @@ input[type="file"]::file-selector-button {
   cursor: pointer;
   font-weight: 500;
 }
-/* dash preview section */
-
 .photo-upload-box {
   width: 100%;
   height: 120px;
@@ -211,14 +166,12 @@ input[type="file"]::file-selector-button {
 .photo-upload-box:hover {
   background-color: #f3f3f3;
 }
-
 #photoUploadText {
   color: #666;
   font-size: 14px;
   text-align: center;
   z-index: 1;
 }
-
 .photo-preview {
   position: absolute;
   width: 100%;
@@ -236,17 +189,254 @@ input[type="file"]::file-selector-button {
   font-weight: 600;
   display: none; /* hide initially */
 }
-
 .message-container.success {
   color: #155724;
   background-color: #d4edda;
   border: 1px solid #c3e6cb;
   display: block;
 }
-
 .message-container.error {
   color: #721c24;
   background-color: #f8d7da;
   border: 1px solid #f5c6cb;
   display: block;
+}
+
+
+@media (min-width: 1200px) {
+  .user {
+    max-width: 500px;
+    padding: 2rem;
+    gap: 2rem;
+  }
+  
+  .user__form {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  
+  .user {
+    max-width: 450px;
+    padding: 1.5rem;
+  }
+  
+  .user__date-group {
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  section {
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .user {
+    max-width: 400px;
+    padding: 1.25rem;
+    gap: 1.25rem;
+    border-radius: 12px;
+  }
+  
+  .user__title {
+    font-size: 1.375rem;
+  }
+  
+  .user__form {
+    gap: 0.75rem;
+  }
+  
+  .user__input-group {
+    gap: 0.4rem;
+  }
+  
+  .user__input,
+  select {
+    padding: 0.7rem;
+    font-size: 14px;
+  }
+  
+  .photo-upload-box {
+    height: 100px;
+  }
+  
+  .message-container {
+    padding: 15px 12px;
+    margin-bottom: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .user {
+    max-width: 350px;
+    padding: 1rem;
+    gap: 1rem;
+  }
+  
+  .user__date-group {
+    gap: 0.5rem;
+  }
+  
+  .user__date-group input {
+    min-width: 50px;
+    padding: 0.6rem;
+  }
+  
+  .photo-upload-box {
+    height: 90px;
+  }
+  
+  #photoUploadText {
+    font-size: 13px;
+  }
+  
+  input[type="file"]::file-selector-button {
+    padding: 0.4rem 0.8rem;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  section {
+    min-width: 100vw;
+    margin: 0.25rem 0 0.5rem 0;
+  }
+  
+  .user {
+    /* max-width: 320px; */
+    padding: 0.875rem;
+    gap: 0.875rem;
+    border-radius: 8px;
+  }
+  
+  .user__title {
+    font-size: 1.25rem;
+    margin-bottom: 0;
+  }
+  
+  .user__form {
+    gap: 0.6rem;
+  }
+  
+  .user__input-group {
+    gap: 0.3rem;
+  }
+  
+  .user__label {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  
+  .user__input,
+  select {
+    padding: 0.6rem;
+    font-size: 13px;
+    border-radius: 6px;
+  }
+  
+  .user__date-group {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  
+  .user__date-group input {
+    min-width: unset;
+    flex: unset;
+  }
+  
+  .photo-upload-box {
+    height: 80px;
+  }
+  
+  #photoUploadText {
+    font-size: 12px;
+  }
+  
+  button {
+    padding: 0.6rem;
+    border-radius: 6px;
+  }
+  
+  .user__submit-button {
+    font-size: 14px;
+  }
+  
+  .userdetails__error {
+    font-size: 0.8rem;
+    margin-top: 3px;
+  }
+  
+  .message-container {
+    padding: 12px 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  
+  input[type="file"]::file-selector-button {
+    padding: 0.35rem 0.6rem;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  section {
+  
+  }
+  
+  .user {
+    /* max-width: 280px; */
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+  
+  .user__title {
+    font-size: 1.125rem;
+  }
+  
+  .user__input,
+  select {
+    padding: 0.5rem;
+    font-size: 12px;
+  }
+  
+  .user__date-group {
+    gap: 0.3rem;
+  }
+  
+  .photo-upload-box {
+    height: 70px;
+  }
+  
+  #photoUploadText {
+    font-size: 11px;
+  }
+  
+  .user__submit-button {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 320px) {
+  .user {
+    max-width: 250px;
+    padding: 0.625rem;
+  }
+  
+  .user__input,
+  select {
+    padding: 0.45rem;
+  }
+}
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .user__input,
+  select {
+    border-width: 0.5px;
+  }
+  
+  .photo-upload-box {
+    border-width: 1px;
+  }
 }

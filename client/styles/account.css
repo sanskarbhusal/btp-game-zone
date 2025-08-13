@@ -157,6 +157,157 @@ body {
 .modal__content .personalInfo__page,
 .modal__content .login__page,
 .modal__content .delete_account__page {
-  /* padding: 20px; */
-  /* min-height: 400px; */
+  padding: 20px;
+}
+
+
+@media (max-width: 1024px) {
+  .account__page {
+    padding: 4rem 4rem;
+  }
+  
+  .account__grid {
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 2rem;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .account__page {
+    padding: 3rem 2rem;
+  }
+  
+  .account__title {
+    font-size: 1.8rem;
+  }
+  
+  .account__grid {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  
+  .account__card {
+    padding: 1.25rem;
+    height: auto;
+    min-height: 8rem;
+  }
+  
+  .account__card h3 {
+    font-size: 1.1rem;
+  }
+  
+  .account__card p {
+    font-size: 0.8rem;
+  }
+  
+  .modal__close {
+    right: 25px;
+    top: 10px;
+    width: 30px;
+    height: 30px;
+    font-size: 24px;
+  }
+}
+
+
+@media (max-width: 640px) {
+  .account__page {
+    padding: 2rem 1.5rem;
+  }
+  
+  .account__title {
+    font-size: 1.75rem;
+  }
+  
+  .account__grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  
+  .account__card {
+    padding: 1.5rem;
+  }
+  
+  .account__breadcrumb {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .account__page {
+    padding: 1.5rem 1rem;
+  }
+  
+  .account__title {
+    font-size: 1.5rem;
+  }
+  
+  .account__breadcrumb {
+    font-size: 0.87rem;
+  }
+  
+  .account__breadcrumb img {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .account__grid {
+    margin-top: 1.5rem;
+    gap: 1rem;
+  }
+  
+  .account__card {
+    padding: 1.25rem;
+    gap: 0.75rem;
+  }
+  
+  .account__card svg,
+  .account__card img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  
+  .account__card h3 {
+    font-size: 1rem;
+  }
+  
+  .account__card p {
+    font-size: 0.81rem;
+    line-height: 1.4;
+  }
+  
+  .modal__close {
+    right: 15px;
+    top: 10px;
+    width: 28px;
+    height: 28px;
+    font-size: 20px;
+  }
+}
+
+/* Extra small screens (360px and down) */
+@media (max-width: 360px) {
+  .account__page {
+    padding: 1rem 0.75rem;
+  }
+  
+  .account__title {
+    font-size: 1.375rem;
+  }
+  
+  .account__grid {
+    gap: 0.875rem;
+  }
+  
+  .account__card {
+    padding: 1rem;
+  }
+}
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .account__card {
+    border-width: 0.5px;
+  }
 }
