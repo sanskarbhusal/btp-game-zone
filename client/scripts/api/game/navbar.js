@@ -104,6 +104,12 @@ async function addProfileImage() {
         const imageSrc = `data:${mimeType};base64,${base64String}`;
         profileImage.src = imageSrc;
         profileInfoImage.src = imageSrc;
+
+        profileName.textContent = data.user.username;
+        profileEmail.textContent = data.user.email;
+
+        localStorage.setItem("username", data.user.username);
+        localStorage.setItem("email", data.user.email);
       } else {
         console.error("No data found:", error);
       }

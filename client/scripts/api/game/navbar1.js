@@ -7,24 +7,44 @@ const signOutButton = document.getElementById("signout-button");
 const profileName = document.getElementById("profile-name");
 const profileEmail = document.getElementById("profile-email");
 
-function updateUI() {
+async function updateUI() {
   const token = localStorage.getItem("auth-token");
-  const username = localStorage.getItem("username");
-  const email = localStorage.getItem("email");
-  if (token) {
-    loginButton.style.display = "none";
-    profileSection.style.display = "flex";
-
-    if (username) {
-      profileName.textContent = username;
-    }
-
-    if (email) {
-      profileEmail.textContent = email;
-    }
-  } else {
+  if (!token) {
     loginButton.style.display = "block";
     profileSection.style.display = "none";
+    return;
+  }
+
+  loginButton.style.display = "none";
+  profileSection.style.display = "flex";
+
+  try {
+    const userId = localStorage.getItem("user-id");
+    const response = await fetch(
+      `${window.btp_config.BTP_API_URL}/api/auth/user/${userId}`,
+      {
+        headers: {
+          "auth-token": token,
+        },
+      }
+    );
+    if (!response.ok) throw new Error("Failed to fetch user info");
+
+    const data = await response.json();
+
+    profileName.textContent =
+      data.user.username || localStorage.getItem("username") || "";
+    profileEmail.textContent =
+      data.user.email || localStorage.getItem("email") || "";
+
+    // Optionally update localStorage to keep in sync
+    localStorage.setItem("username", data.user.username);
+    localStorage.setItem("email", data.user.email);
+  } catch (err) {
+    console.error(err);
+    // fallback to localStorage if fetch fails
+    profileName.textContent = localStorage.getItem("username") || "";
+    profileEmail.textContent = localStorage.getItem("email") || "";
   }
 }
 
