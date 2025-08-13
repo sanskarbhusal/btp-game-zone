@@ -9,13 +9,15 @@ import {
   getFavoriteStatus,
   getRecentlyPlayedGames,
   setLastPlayedGame,
-  setStreak
+  setStreak,
+  getGamesByIds,
 } from "../controllers/game.controller.js";
 import verifyToken from "../middlewares/verifyToken.js";
 
 const router = Router();
 
 router.get("/", getAllGames);
+router.get("/batch", verifyToken, getGamesByIds);
 router.get("/:id", getGameById);
 router.get("/suggested/:id", getSuggestedGames);
 router.get("/favorite/status", verifyToken, getFavoriteStatus);

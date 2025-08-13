@@ -239,10 +239,12 @@
 }
 
 /* New Games Section */
-.new-games-section {
+.new-games-section,
+.recommended-games-section {
   margin-top: 4rem;
 }
-.new-games-section .header .arrow {
+.new-games-section .header .arrow,
+.recommended-games-section .header .arrow {
   background: none;
   border: none;
   font-size: 54px;
@@ -270,7 +272,8 @@
   border: none;
 }
 
-.new-games-section .games-grid {
+.new-games-section .games-grid,
+.recommended-games-section .games-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
@@ -278,7 +281,8 @@
   width: 100%;
 }
 
-.new-games-section .game-container {
+.new-games-section .game-container,
+.recommended-games-section .game-container {
   background: #fff;
   border-radius: 12px;
   overflow: hidden;
@@ -290,25 +294,29 @@
   transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
-.new-games-section .game-container:hover {
+.new-games-section .game-container:hover,
+.recommended-games-section .game-container:hover {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
   transform: translateY(-5px);
 }
 
-.new-games-section .game-container:hover .batch-tag {
+.new-games-section .game-container:hover .batch-tag,
+.recommended-games-section .game-container:hover .batch-tag {
   display: block;
   background: #400d14;
   color: #f6f3f4;
 }
 
-.new-games-section .game-container .card-img-wrapper {
+.new-games-section .game-container .card-img-wrapper,
+.recommended-games-section .game-container .card-img-wrapper {
   position: relative;
   overflow: hidden;
   width: 100%;
   height: 100%;
 }
 
-.new-games-section .game-container img {
+.new-games-section .game-container img,
+.recommended-games-section .game-container img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -316,11 +324,13 @@
   display: block;
 }
 
-.new-games-section .game-container:hover img {
+.new-games-section .game-container:hover img,
+.recommended-games-section .game-container:hover img {
   transform: scale(1.1);
 }
 
-.new-games-section .game-container .card-img-wrapper::after {
+.new-games-section .game-container .card-img-wrapper::after,
+.recommended-games-section .game-container .card-img-wrapper::after {
   content: "";
   position: absolute;
   top: 0;
@@ -333,11 +343,13 @@
   z-index: 1;
 }
 
-.new-games-section .game-container:hover .card-img-wrapper::after {
+.new-games-section .game-container:hover .card-img-wrapper::after,
+.recommended-games-section .game-container:hover .card-img-wrapper::after {
   opacity: 1;
 }
 
-.new-games-section .game-container .game-info {
+.new-games-section .game-container .game-info,
+.recommended-games-section .game-container .game-info {
   position: absolute;
   bottom: 10px;
   left: 10px;
@@ -346,13 +358,15 @@
   text-shadow: 0 0 5px black;
 }
 
-.new-games-section .game-container .game-overlay {
+.new-games-section .game-container .game-overlay,
+.recommended-games-section .game-container .game-overlay {
   position: relative;
   width: 100%;
   height: 100%;
 }
 
-.new-games-section .game-container .batch-tag {
+.new-games-section .game-container .batch-tag,
+.recommended-games-section .game-container .batch-tag {
   background: rgba(255, 255, 255, 0.901);
   color: black;
   padding: 10px 15px;
@@ -365,6 +379,14 @@
   right: 26px;
   z-index: 3;
   display: none;
+}
+
+/* recommended games section */
+.recommended-games-section {
+  display: none;
+}
+.recommended-games-section h2 {
+  margin-bottom: 30px;
 }
 
 /* Top Games Section */
@@ -1019,7 +1041,6 @@
   transform: translateY(100%);
   transition: transform 0.3s ease;
 
-
   z-index: 3;
 }
 
@@ -1035,8 +1056,7 @@
   font-size: 1.5rem;
   margin-bottom: 0.3125rem;
   font-weight: 600;
- text-shadow: 5px 5px 6px rgba(59, 57, 57, 0.5);
-
+  text-shadow: 5px 5px 6px rgba(59, 57, 57, 0.5);
 }
 
 .custom-hero-info-overlay p {
