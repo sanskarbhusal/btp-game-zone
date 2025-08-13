@@ -70,8 +70,8 @@ def get_user_id_from_jwt(request: Request) -> str:
     Extracts and decodes the JWT token from the 'auth-token' header to get the user_id.
     """
     token = request.headers.get("auth-token")
-    print(f"Received token: {token}")
-    print(f"headers: {request.headers}")
+    # print(f"Received token: {token}")
+    # print(f"headers: {request.headers}")
     if not token:
         raise HTTPException(status_code=401, detail="'auth-token' header missing")
 
@@ -142,12 +142,13 @@ def get_similar_games(game_id: int):
 
 
 
-async def user_details(user_id):
-    print(user_id)
+async def user_details(user_id, token):
+    # print(user_id)
+    headers = {"auth-token": token}
     async with httpx.AsyncClient() as client:
         response1 = await client.get(f"{BACKEND_URL}/api/game/favorite/{user_id}")
-        response2 = await client.get(f"{BACKEND_URL}/api/game/recently-played/{user_id}")
-        print(response1, response2)
+        response2 = await client.get(f"{BACKEND_URL}/api/game/recently-played", headers=headers)
+        # print("Response: ", response1, response2)
     if response1.status_code == 200 and response2.status_code == 200:
         return {
             "favorite_games": response1.json(),
@@ -196,8 +197,8 @@ async def get_recommended_games(request:Request):
     userId = get_user_id_from_jwt(request)  # Extract user_id from JWT token
     if userId is None:
         raise HTTPException(status_code=403, detail="Unauthorized access to user data")
-
-    user_data = await user_details(userId)  # user data will have two arrays 1. favorite games 2. recently played games
+    token = request.headers.get("auth-token")
+    user_data = await user_details(userId, token)  # user data will have two arrays 1. favorite games 2. recently played games
 
     if user_data is None:
         return {"success":False,"error": "User not found or unable to fetch user data."}
