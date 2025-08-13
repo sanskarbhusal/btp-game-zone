@@ -1,4 +1,3 @@
-````markdown
 # 🎮 Game Recommender API
 
 A simple **FastAPI**-based API for personalized game recommendations and finding similar games by ID.
@@ -29,7 +28,6 @@ A simple **FastAPI**-based API for personalized game recommendations and finding
 git clone https://github.com/yourusername/game-recommender-api.git
 cd game-recommender-api
 ```
-````
 
 ### 2 Set Up a Virtual Environment
 
