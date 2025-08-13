@@ -6,10 +6,13 @@ import httpx
 import pandas as pd
 from fastapi import Request, HTTPException
 import jwt
+from fastapi.middleware.cors import CORSMiddleware
 
 
 
 load_dotenv()
+
+
 
 
 BACKEND_URL = os.getenv("BACKEND_URL")
@@ -19,6 +22,14 @@ app = FastAPI(
     title="Game Recommender API",
     description="An API that provides personalized game recommendations and finds similar games based on your preferences.",
     version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],       
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
