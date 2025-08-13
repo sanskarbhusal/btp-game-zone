@@ -17,14 +17,14 @@ import verifyToken from "../middlewares/verifyToken.js";
 const router = Router();
 
 router.get("/", getAllGames);
-router.get("/batch", verifyToken, getGamesByIds);
+router.post("/batch", verifyToken, getGamesByIds);
+router.get("/recently-played", verifyToken, getRecentlyPlayedGames);
 router.get("/:id", getGameById);
 router.get("/suggested/:id", getSuggestedGames);
 router.get("/favorite/status", verifyToken, getFavoriteStatus);
 router.post("/favorite/:id", verifyToken, setFavoriteGame);
 router.get("/favorite/:id", getFavoriteGames);
 router.post("/last-played/:id", verifyToken, setLastPlayedGame);
-router.get("/recently-played", verifyToken, getRecentlyPlayedGames);
 
 router.get("/sync/games", syncAllGames);
 router.put("/setstreak", verifyToken, setStreak);

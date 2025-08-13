@@ -124,7 +124,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  // Fetch games from API for New games section
   fetch(`${window.btp_config.BTP_AI_API_URL}/recommended`, {
     method: "GET",
     headers: {
@@ -134,7 +133,55 @@ document.addEventListener("DOMContentLoaded", () => {
   })
     .then((response) => response.json())
     .then((data) => {
-      console.log(data);
+      if (data.success) {
+        const idsPayload = { ids: data.recommended_games };
+
+        // Send to another endpoint
+        return fetch(`${window.btp_config.BTP_API_URL}/api/game/batch`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "auth-token": token,
+          },
+          body: JSON.stringify(idsPayload),
+        });
+      } else {
+        throw new Error("Failed to get recommended games");
+      }
+    })
+    .then((response) => response.json())
+    .then((result) => {
+      result.forEach((game) => {
+        const imageUrl = game.image_url
+          ? `${window.btp_config.BTP_API_URL}/${game.image_url}`
+          : "../assets/images/default_image.png";
+        const gameCard = document.createElement("div");
+        gameCard.className = "game-container";
+        gameCard.innerHTML = `
+       <div class="game-overlay">
+         <button class="batch-tag">${
+           game.batch_name || "Batch Unknown"
+         }</button>
+         <div class="card-img-wrapper">
+           <img src="${imageUrl}" alt="${game.title}" class="card-img">
+         </div>
+         <div class="game-info">
+           <strong>${capitalizeWords(game.title)}</strong><br>
+           <small>${capitalizeWords(game.developer_name)}</small>
+         </div>
+       </div>
+     `;
+
+        const basePath = window.location.pathname.includes("/pages/")
+          ? ""
+          : "pages/";
+
+        gameCard.addEventListener("click", () => {
+          window.location.href = `${basePath}gamedetails.html?id=${game.id}`;
+        });
+
+        gamesGrid.appendChild(gameCard);
+      });
     })
     .catch((error) => {
       console.error("Error fetching games data:", error);
