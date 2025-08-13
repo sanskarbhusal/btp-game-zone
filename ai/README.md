@@ -1,126 +1,181 @@
-# Game Recommender API
+````markdown
+# 🎮 Game Recommender API
 
-A FastAPI-based API that provides personalized game recommendations and finds similar games by title.
-
----
+A simple **FastAPI**-based API for personalized game recommendations and finding similar games by ID.
 
 ## Features
 
-- Get **similar games** by title.
-- API documentation available via Swagger UI (`/docs`) and ReDoc (`/redoc`).
-- Lightweight, fast, and easy to deploy.
+- Find similar games by **game ID**.
+- Get personalized recommendations based on **user preferences**.
+- Interactive API documentation at:
+- `/docs` (Swagger UI)
+- `/redoc` (ReDoc)
+- ⚡ Lightweight and easy to deploy.
 
 ---
 
 ## Requirements
 
-- Python 3.8+
-- `pip` (Python package manager)
+- **Python** 3.8 or higher
+- **pip** (Python package manager)
 
 ---
 
-## 🛠 Installation & Setup
+## Installation & Setup
 
-### 1️⃣ Clone the Repository
+### 1 Clone the Repository
 
 ```bash
 git clone https://github.com/yourusername/game-recommender-api.git
 cd game-recommender-api
 ```
+````
 
-### 2️⃣ Create a Virtual Environment
+### 2 Set Up a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate the environment:
-
-**On Linux/Mac:**
+Activate the virtual environment:
+**Linux/Mac:**
 
 ```bash
 source venv/bin/activate
 ```
 
-**On Windows:**
+**Windows:**
 
 ```bash
 venv\Scripts\activate
 ```
 
-### 3️⃣ Install Dependencies
+### 3 Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4️⃣ Environment Variables
+### 4 Configure Environment Variables
 
 Create a `.env` file in the project root:
 
-```env
-API_KEY=your_api_key_here
-DB_URL=your_database_url_here
+```
+BACKEND_URL=your_backend_url_here
 ```
 
 ---
 
-## ▶ Running the Server
+## ▶ Running the API
 
-### Development Mode (Auto Reload)
+**Development Mode (auto-reload):**
 
 ```bash
 uvicorn main:app --reload
 ```
 
-### Production Mode
+**Production Mode:**
 
 ```bash
 uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
+API will be available at:
+📍 [http://localhost:8000](http://localhost:8000)
+
 ---
 
-## 📡 API Endpoints
+## API Endpoints
 
-### Root
+### 1. **Root Endpoint**
 
-```
-GET /
-```
+**GET /**
 
 **Response:**
 
 ```json
 {
-  "message": "🎮 Welcome to the Game Recommender API!",
+  "message": "Welcome to the Game Recommender API!",
   "description": "Use this API to get personalized game recommendations and discover similar games.",
   "endpoints": {
-    "GET /recommend": "Get top recommended games based on user preferences",
-    "GET /similar/{game_title}": "Get games similar to a given game title"
-  }
+    "GET /recommended/{user_id}": "Get top recommended games for a user",
+    "GET /similar/{game_id}": "Get games similar to a given game ID"
+  },
+  "docs": "/docs",
+  "redoc": "/redoc"
 }
 ```
 
-### Get Similar Games
+---
 
-```
-GET /similar/{game_title}
-```
+### 2. **Get Similar Games**
+
+**GET /similar/{game_id}**
 
 **Example:**
 
 ```bash
-curl http://127.0.0.1:8000/similar/Flappy%20Bird
+curl http://localhost:8000/similar/123
 ```
 
 **Response:**
 
 ```json
 {
-  "game_title": "Flappy Bird",
-  "similar_games": [25, 1, 9, 27, 11]
+  "success": true,
+  "message": "Similar games to '123'",
+  "similar_games": [25, 1, 9, 27]
 }
 ```
+
+**Error Response:**
+
+```json
+{
+  "success": false,
+  "error": "Game not found in the database"
+}
+```
+
+---
+
+### 3. **Get Recommended Games**
+
+**GET /recommended/{user_id}**
+
+**Example:**
+
+```bash
+curl http://localhost:8000/recommended/user123
+```
+
+**Response:**
+
+```json
+{
+  "success": true,
+  "recommended_games": [10, 15, 20, 25, 30]
+}
+```
+
+**Error Response:**
+
+```json
+{
+  "success": false,
+  "error": "User not found or unable to fetch user data."
+}
+```
+
+---
+
+## Notes
+
+- The API uses a pre-trained model (`game_recommender.pkl`) for **game similarity calculations**.
+- Ensure the `BACKEND_URL` in the `.env` file points to a valid backend for fetching user data.
+- The recommendation system prioritizes:
+
+  - Liked games **(weight: 1.8)**
+  - Recently played games **(weight: 1.3)**
 
 ---
