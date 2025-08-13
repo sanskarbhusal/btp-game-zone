@@ -1,9 +1,9 @@
 from fastapi import FastAPI
-import requests
 from dotenv import load_dotenv
 import os
 import pickle
 import httpx
+import pandas as pd
 
 
 load_dotenv()
@@ -93,6 +93,40 @@ async def user_details(user_id):
         }
     else:
         return None
+    
+
+
+# Weights value
+WEIGHTS = {
+    "liked": 1.8,
+    "recent": 1.3
+}
+
+def recommend_for_you(liked_games, recent_games, top_n=10):
+    # creates the series based on game ids and its total sim scores
+    scores = pd.Series(0, index=df['id'], dtype=float)
+    
+    # Process liked games
+    for game in liked_games:
+        if game in df["id"]:
+            scores += cosine_sim[df[df["id"]==game].index.item()] * WEIGHTS["liked"]
+
+    # Process recently played games
+    for game in recent_games:
+        if game in df["id"]:
+            scores += cosine_sim[df[df["id"]==game].index.item()] * WEIGHTS["recent"]
+
+    # Remove already played games
+    exclude = set(recent_games)
+    scores = scores.drop(exclude, errors="ignore")
+
+    
+    # Sort by sim score
+    top_ids = scores.sort_values(ascending=False).head(top_n).index
+    # take top k games based on sim score
+    recommendations = df.set_index('id').loc[top_ids].reset_index()["id"]
+    # Return top N with details
+    return list(recommendations)
 
 @app.get("/recommended/{user_id}")
 async def get_recommended_games(user_id: str):
@@ -107,14 +141,16 @@ async def get_recommended_games(user_id: str):
     fav_ids = [game["id"] for game in favorite_games]
     rec_ids = [game["id"] for game in recently_played_games]
 
+    recommend_games = recommend_for_you(fav_ids, rec_ids, top_n=5)
+
+    print(f"Recommended Game IDs: {recommend_games}")
+
     # print(f"Favorite Game IDs: {fav_ids}")
     # print(f"Recently Played Game IDs: {rec_ids}")
 
 
 
-    return {"userid": user_id,
-            "favorite_games": favorite_games,
-            "recently_played_games": recently_played_games,
-            "message": "User data fetched successfully",
-            "success": True
+    return {
+            "success": True,
+            "recommended_games": recommend_games
             }
