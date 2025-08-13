@@ -3,6 +3,7 @@ import requests
 from dotenv import load_dotenv
 import os
 import pickle
+import httpx
 
 
 load_dotenv()
@@ -61,6 +62,7 @@ def similar_game(title, k=5):
 
 
 
+
 @app.get("/similar/{game_title}")
 def get_similar_games(game_title: str):
     similar_games = similar_game(game_title)
@@ -79,8 +81,40 @@ def get_similar_games(game_title: str):
 
 
 
+
+async def user_details(user_id):
+    async with httpx.AsyncClient() as client:
+        response1 = await client.get(f"{BACKEND_URL}/api/game/favorite/{user_id}")
+        response2 = await client.get(f"{BACKEND_URL}/api/game/recently-played/{user_id}")
+    if response1.status_code == 200 and response2.status_code == 200:
+        return {
+            "favorite_games": response1.json(),
+            "recently_played_games": response2.json()
+        }
+    else:
+        return None
+
 @app.get("/recommended/{user_id}")
-def get_recommended_games(user_id:str):
-    return {"userid":user_id}
+async def get_recommended_games(user_id: str):
+    user_data = await user_details(user_id)  # user data will have two arrays 1. favorite games 2. recently played games
     
-    
+    if user_data is None:
+        return {"error": "User not found or unable to fetch user data."}
+
+    favorite_games = user_data["favorite_games"]
+    recently_played_games = user_data["recently_played_games"]
+
+    fav_ids = [game["id"] for game in favorite_games]
+    rec_ids = [game["id"] for game in recently_played_games]
+
+    # print(f"Favorite Game IDs: {fav_ids}")
+    # print(f"Recently Played Game IDs: {rec_ids}")
+
+
+
+    return {"userid": user_id,
+            "favorite_games": favorite_games,
+            "recently_played_games": recently_played_games,
+            "message": "User data fetched successfully",
+            "success": True
+            }
