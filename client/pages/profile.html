@@ -349,8 +349,8 @@
             class="profile-pic"
           />
           <div class="user-details">
-            <h2 class="user-name">Unknown</h2>
-            <p class="user-email">Unknown</p>
+            <h2 class="user-name" id="profile-name">Unknown</h2>
+            <p class="user-email" id="profile-email">Unknown</p>
           </div>
         </div>
         <div class="edit-profile">
@@ -401,7 +401,7 @@
         </div>
 
         <div class="mainFavorites-games" id="gamesContainer">
-        <!-- <div class="game1">
+          <!-- <div class="game1">
           <h3>Angry Bird</h3>
           <p>Rosala</p>
         </div>
@@ -425,10 +425,35 @@
           <h3>Angry Bird</h3>
           <p>Rosala</p>
         </div>-->
-      </div>
+        </div>
       </div>
 
-      <div class="your-stats"></div>
+      <div class="your-stats">
+        <h1>Your Stats</h1>
+        <div class="stats-list">
+          <div class="stats-info">
+            <img src="../assets/icons/Games Played.png" alt="" />
+            <div class="stats-info-details">
+              <p>Games Played</p>
+              <h6 id="games-played-stat">0</h6>
+            </div>
+          </div>
+          <div class="stats-info">
+            <img src="../assets/icons/Play Streak.png" alt="" />
+            <div class="stats-info-details">
+              <p>Play Streak</p>
+              <h6 id="play-streak-stat">0 days</h6>
+            </div>
+          </div>
+          <div class="stats-info">
+            <img src="../assets/icons/Favourite Games.png" alt="" />
+            <div class="stats-info-details">
+              <p>Favourite Games</p>
+              <h6 id="favourite-games-stat">0</h6>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- ================== FOOTER ================== -->

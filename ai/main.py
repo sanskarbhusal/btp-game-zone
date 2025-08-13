@@ -4,6 +4,9 @@ import os
 import pickle
 import httpx
 import pandas as pd
+from fastapi import Request, HTTPException
+import jwt
+
 
 
 load_dotenv()
@@ -20,7 +23,7 @@ app = FastAPI(
 
 
 #loading similar games
-SIMILAR_MODEL_PATH = "./models/game_recommender.pkl"
+SIMILAR_MODEL_PATH = "./models/game_recommenderr.pkl"
 with open(SIMILAR_MODEL_PATH, "rb") as f:
     data = pickle.load(f)
 
@@ -46,36 +49,82 @@ def read_root():
 
 
 
+# GETTING USER ID FROM JWT TOKEN
+
+JWT_SECRET = os.getenv("JWT_SECRET", "your_secret_key")
+JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
+
+def get_user_id_from_jwt(request: Request) -> str:
+    """
+    Extracts and decodes the JWT token from the 'auth-token' header to get the user_id.
+    """
+    token = request.headers.get("auth-token")
+    print(f"Received token: {token}")
+    print(f"headers: {request.headers}")
+    if not token:
+        raise HTTPException(status_code=401, detail="'auth-token' header missing")
+
+    try:
+        # payload = jwt.decode(token, JWT_SECRET, algorithms=['HS256'])
+        payload = jwt.decode(token, options={"verify_signature": False})
+        user_id = payload.get("id")
+        if not user_id:
+            raise HTTPException(status_code=401, detail="User ID not found in token")
+        return user_id
+    except jwt.ExpiredSignatureError:
+        raise HTTPException(status_code=401, detail="Token has expired")
+    except jwt.InvalidTokenError:
+        raise HTTPException(status_code=401, detail="Invalid token")
+
+
 #HELPER FUNCTION TO GET SIMILAR GAMES
 
-def similar_game(title, k=5):
-    if title not in df["title"].values:
-        return "Game not found in the DATABASE"
+# def similar_game(title, k=5):
+#     if title not in df["title"].values:
+#         return "Game not found in the DATABASE"
 
-    index = df[df["title"] == title].index[0]
-    similarity_scores = list(enumerate(cosine_sim[index]))
-    similarity_scores[index] = (index,-1.0)
-    similarity_scores = sorted(similarity_scores, key=lambda x: x[1], reverse=True)[ : k + 1]
-    game_indices = [i[0] for i in similarity_scores]
+#     index = df[df["title"] == title].index[0]
+#     similarity_scores = list(enumerate(cosine_sim[index]))
+#     similarity_scores[index] = (index,-1.0)
+#     similarity_scores = sorted(similarity_scores, key=lambda x: x[1], reverse=True)[ : k + 1]
+#     game_indices = [i[0] for i in similarity_scores]
 
-    return df.iloc[game_indices][['id','title']]
+#     return df.iloc[game_indices][['id','title']]
+
+def similar_game(id, k):
+    if id not in df["id"].values:
+        return "Game not found in the database"
+
+
+    index = df[df["id"] == id].index[0]  # It gives the index of the dataframe of that specific
+
+    similarity_scores = list(enumerate(cosine_sim[index]))  #Lists the similarity of that game with other remaining game
+
+    similarity_scores[index] = (index,-1.0)  #Deletes the self game index . Since the similarity of the game with the self is always highest
+
+    similarity_scores = sorted(similarity_scores, key=lambda x: x[1], reverse=True)[ : k + 1] # Sorts the top k similar games
+
+    game_indices = [i[0] for i in similarity_scores]  #Returns the index of the similar games
+
+    return df.iloc[game_indices]['id'].tolist() #Rteunrs the IDs of the similar game .
 
 
 
 
-@app.get("/similar/{game_title}")
-def get_similar_games(game_title: str):
-    similar_games = similar_game(game_title)
+
+@app.get("/similar/{game_id}")
+def get_similar_games(game_id: int):
+    similar_games = similar_game(game_id, k=4)  # Get top 5 similar games
     
     if isinstance(similar_games, str):
-        return {"error": similar_games}
+        return {'success':False, "error": similar_games}
     
-    ids_list = similar_games["id"].tolist()
+
 
     return {
         "success": True,
-        "message": f"Similar games to '{game_title}'",
-        "similar_games": ids_list
+        "message": f"Similar games to '{game_id}'",
+        "similar_games": similar_games
         }
     
 
@@ -83,9 +132,11 @@ def get_similar_games(game_title: str):
 
 
 async def user_details(user_id):
+    print(user_id)
     async with httpx.AsyncClient() as client:
         response1 = await client.get(f"{BACKEND_URL}/api/game/favorite/{user_id}")
         response2 = await client.get(f"{BACKEND_URL}/api/game/recently-played/{user_id}")
+        print(response1, response2)
     if response1.status_code == 200 and response2.status_code == 200:
         return {
             "favorite_games": response1.json(),
@@ -128,12 +179,17 @@ def recommend_for_you(liked_games, recent_games, top_n=10):
     # Return top N with details
     return list(recommendations)
 
-@app.get("/recommended/{user_id}")
-async def get_recommended_games(user_id: str):
-    user_data = await user_details(user_id)  # user data will have two arrays 1. favorite games 2. recently played games
-    
+@app.get("/recommended")
+async def get_recommended_games(request:Request):
+
+    userId = get_user_id_from_jwt(request)  # Extract user_id from JWT token
+    if userId is None:
+        raise HTTPException(status_code=403, detail="Unauthorized access to user data")
+
+    user_data = await user_details(userId)  # user data will have two arrays 1. favorite games 2. recently played games
+
     if user_data is None:
-        return {"error": "User not found or unable to fetch user data."}
+        return {"success":False,"error": "User not found or unable to fetch user data."}
 
     favorite_games = user_data["favorite_games"]
     recently_played_games = user_data["recently_played_games"]
@@ -143,7 +199,6 @@ async def get_recommended_games(user_id: str):
 
     recommend_games = recommend_for_you(fav_ids, rec_ids, top_n=5)
 
-    print(f"Recommended Game IDs: {recommend_games}")
 
     # print(f"Favorite Game IDs: {fav_ids}")
     # print(f"Recently Played Game IDs: {rec_ids}")

@@ -121,32 +121,41 @@
       let birthMonth = "";
       let birthYear = "";
 
-    for (const input of inputs) {
-      const fieldName = input.name || input.id;
+      for (const input of inputs) {
+        const fieldName = input.name || input.id;
 
-      if (fieldName === "birthday") birthDay = input.value;
-      if (fieldName === "birthmonth") birthMonth = input.value;
-      if (fieldName === "birthyear") birthYear = input.value;
+        if (fieldName === "birthday") birthDay = input.value;
+        if (fieldName === "birthmonth") birthMonth = input.value;
+        if (fieldName === "birthyear") birthYear = input.value;
 
-      if (input.type === "file") {
-        if (input.files && input.files.length > 0) {
-          formData.append("image", input.files[0]);
-        } else if (existingProfilePicture) {
-          // convert base64 string to Blob
-          const byteString = atob(existingProfilePicture.split(",")[1]);
-          const mimeString = existingProfilePicture.split(",")[0].split(":")[1].split(";")[0];
-          const ab = new ArrayBuffer(byteString.length);
-          const ia = new Uint8Array(ab);
-          for (let i = 0; i < byteString.length; i++) {
-            ia[i] = byteString.charCodeAt(i);
+        if (input.type === "file") {
+          if (input.files && input.files.length > 0) {
+            formData.append("image", input.files[0]);
+          } else if (existingProfilePicture) {
+            // convert base64 string to Blob
+            const byteString = atob(existingProfilePicture.split(",")[1]);
+            const mimeString = existingProfilePicture
+              .split(",")[0]
+              .split(":")[1]
+              .split(";")[0];
+            const ab = new ArrayBuffer(byteString.length);
+            const ia = new Uint8Array(ab);
+            for (let i = 0; i < byteString.length; i++) {
+              ia[i] = byteString.charCodeAt(i);
+            }
+            const blob = new Blob([ab], { type: mimeString });
+            formData.append(
+              "image",
+              blob,
+              existingProfilePictureName || "profile.png"
+            );
           }
-          const blob = new Blob([ab], { type: mimeString });
-          formData.append("image", blob, existingProfilePictureName || "profile.png");
+        } else if (
+          !["birth-day", "birth-month", "birth-year"].includes(fieldName)
+        ) {
+          formData.append(fieldName, input.value);
         }
-      } else if (!["birth-day", "birth-month", "birth-year"].includes(fieldName)) {
-        formData.append(fieldName, input.value);
       }
-    }
 
       if (birthYear && birthMonth && birthDay) {
         const formattedDOB = `${birthYear}-${birthMonth.padStart(
@@ -189,6 +198,7 @@
 
       saveBtn.style.display = "none";
       if (editBtn) editBtn.style.display = "inline-block";
+      location.reload();
     } catch (err) {
       showMessage(err.message, "error");
     }
