@@ -1,4 +1,3 @@
-````markdown
 # Game Recommender API
 
 A FastAPI-based API that provides personalized game recommendations and finds similar games by title.
@@ -28,7 +27,6 @@ A FastAPI-based API that provides personalized game recommendations and finds si
 git clone https://github.com/yourusername/game-recommender-api.git
 cd game-recommender-api
 ```
-````
 
 ### 2️⃣ Create a Virtual Environment
 
@@ -126,14 +124,3 @@ curl http://127.0.0.1:8000/similar/Flappy%20Bird
 ```
 
 ---
-
-## 📜 License
-
-MIT License
-
-```
-
----
-
-If you want, I can **add a `Dockerfile`** so your service can run anywhere with just `docker run`. That would make it super portable.
-```
