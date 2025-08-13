@@ -139,12 +139,20 @@ curl http://localhost:8000/similar/123
 
 ### 3. **Get Recommended Games**
 
-**GET /recommended/{user_id}**
+**GET /recommended**
+
+```json
+{
+  "headers": {
+    "auth-token": "your_token_here"
+  }
+}
+```
 
 **Example:**
 
 ```bash
-curl http://localhost:8000/recommended/user123
+curl http://localhost:8000/recommended
 ```
 
 **Response:**
