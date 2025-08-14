@@ -198,3 +198,24 @@ export const incrementPlayCount = async  (gameId) => {
     throw err;
   }
 }
+
+
+export const setOnFavorite = async (userId, gameId) => {
+  try {
+    const query = `
+      INSERT INTO favorites (user_id, game_id, is_fav, last_played)
+      VALUES ($1, $2, FALSE, CURRENT_TIMESTAMP)
+      ON CONFLICT (game_id, user_id)
+      DO UPDATE SET 
+        last_played = CURRENT_TIMESTAMP,
+        updated_at = CURRENT_TIMESTAMP;
+    `;
+
+    await pool.query(query, [userId, gameId]);
+
+    return { success: true, message: 'Favorite set/updated successfully' };
+  } catch (err) {
+    console.error('Error setting favorite:', err);
+    throw err;
+  }
+};

@@ -18,7 +18,7 @@ import verifyToken from "../middlewares/verifyToken.js";
 const router = Router();
 
 router.get("/", getAllGames);
-router.put("/setcount/:id", setGameCount);
+router.put("/setcount/:id", verifyToken,setGameCount);
 router.post("/batch", verifyToken, getGamesByIds);
 router.get("/recently-played", verifyToken, getRecentlyPlayedGames);
 router.get("/:id", getGameById);
