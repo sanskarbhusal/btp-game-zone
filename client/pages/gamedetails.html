@@ -345,7 +345,7 @@
           <div class="card-info">
             <h2>Basket Egg</h2>
             <p>Sambid</p>
-            <button class="play-button">
+            <button class="play-button" id="play-now-btn">
               <span>Play Now</span>
             </button>
           </div>
@@ -513,6 +513,43 @@
         </div>
       </div>
     </footer>
+    <script>
+  document.getElementById('play-now-btn').addEventListener("click", async (e) => {
+    // Get game ID from URL
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const gameId = urlParams.get('id');
+
+    if (!gameId) {
+      console.error('Game ID not found in URL');
+      return;
+    }
+
+    // Call API to increment play count
+    await setGame(gameId);
+  });
+
+  async function setGame(gameId) {
+    try {
+      const response = await fetch(`${window.btp_config.BTP_API_URL}/api/game/setcount/${gameId}`, {
+        method: 'PUT', // usually increment endpoints use PUT
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {  // check HTTP status
+        const countElem = document.querySelector('.play-count');
+        const currentCount = parseInt(countElem.textContent) || 0;
+        countElem.textContent = currentCount + 1;
+      } else {
+        console.error('Failed to increment play count', data);
+      }
+    } catch (err) {
+      console.error('Error calling API:', err);
+    }
+  }
+</script>
+
     <script src="../scripts/api/game/gamedetails.js"></script>
     <script src="../scripts/api/game/sidebar.js"></script>
     <script src="../scripts/api/game/navbar1.js"></script>

@@ -180,3 +180,21 @@ export const saveStreak = async (userId) => {
     [newStreak, userId]
   );
 };
+
+export const incrementPlayCount = async  (gameId) => {
+  const query = `
+    UPDATE games
+    SET play_count = play_count + 1,
+        updated_at = CURRENT_TIMESTAMP
+    WHERE id = $1
+    RETURNING play_count;
+  `;
+
+  try {
+    const result = await pool.query(query, [gameId]);
+    return result.rows[0]; // returns the updated play_count
+  } catch (err) {
+    console.error('Error incrementing play_count:', err);
+    throw err;
+  }
+}
