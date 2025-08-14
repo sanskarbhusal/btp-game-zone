@@ -1,41 +1,55 @@
 function cleanup() {
-    // Remove existing event listeners
-    const existingForm = document.getElementById("passwordForm");
-    if (existingForm) {
-        existingForm.removeEventListener("submit", handleFormSubmit);
-    }
+  // Remove existing event listeners
+  const existingForm = document.getElementById("passwordForm");
+  if (existingForm) {
+    existingForm.removeEventListener("submit", handleFormSubmit);
+  }
 }
 
 const form = document.getElementById("passwordForm");
 
-
-
-
 let hasPassword = true;
 
-async function checkPasswordStatus(){
-    try{
-        const res = await fetch(`${window.btp_config.BTP_API_URL}/api/user/pwdstatus`,{
-            headers: {
-                "auth-token": localStorage.getItem("auth-token"),
-            }
-        });
+async function checkPasswordStatus() {
+  try {
+    const res = await fetch(
+      `${window.btp_config.BTP_API_URL}/api/user/pwdstatus`,
+      {
+        headers: {
+          "auth-token": localStorage.getItem("auth-token"),
+        },
+      }
+    );
 
-        const data = await res.json();
-        hasPassword = data.hasPassword;
+    const data = await res.json();
+    hasPassword = data.hasPassword;
 
-        const currentPasswordGroup = document.getElementById("currentPasswordGroup");
-        const formTitle = document.getElementById("formTitle");
-        const submitButton = document.getElementById("submitButton");
+    const currentPasswordGroup = document.getElementById(
+      "currentPasswordGroup"
+    );
+    const formTitle = document.getElementById("formTitle");
+    const submitButton = document.getElementById("submitButton");
 
-        if(!hasPassword){
-            currentPasswordGroup.style.display = "none";
-            formTitle.textContent = "Set Password";
-            submitButton.textContent = "Set Password";
-        }
-    }catch(err){
-        console.error("failed to fetch password status:", err)
+    if (!hasPassword) {
+      currentPasswordGroup.style.display = "none";
+      formTitle.textContent = "Set Password";
+      submitButton.textContent = "Set Password";
     }
+  } catch (err) {
+    console.error("failed to fetch password status:", err);
+  }
+}
+
+window.initPasswordForm = function () {
+  console.log("🎯 Initializing password form...");
+  cleanup();
+  hasPassword = true;
+  checkPasswordStatus();
+
+  const form = document.getElementById("passwordForm");
+  if (form) {
+    form.addEventListener("submit", handleFormSubmit);
+  }
 };
 
 window.initPasswordForm = function(){
@@ -55,19 +69,19 @@ window.cleanupPasswordForm = function() {
 
 // form.addEventListener("submit", async(e)=>{
 async function handleFormSubmit(e) {
-    e.preventDefault();
-    clearErrors();
+  e.preventDefault();
+  clearErrors();
 
-    const oldpwd = document.getElementById("currentPassword").value.trim();
-    const newpwd = document.getElementById("newPassword").value.trim();
-    const confirmpwd = document.getElementById("confirmPassword").value.trim();
+  const oldpwd = document.getElementById("currentPassword").value.trim();
+  const newpwd = document.getElementById("newPassword").value.trim();
+  const confirmpwd = document.getElementById("confirmPassword").value.trim();
 
-    let hasError = false;
+  let hasError = false;
 
-    if(hasPassword && !oldpwd){
-        setError("currentPassword_error", "Current password is required");
-        hasError=true;
-    }
+  if (hasPassword && !oldpwd) {
+    setError("currentPassword_error", "Current password is required");
+    hasError = true;
+  }
 
     if(!newpwd){
         setError("newPassword_error", "New password is required");
@@ -83,49 +97,63 @@ async function handleFormSubmit(e) {
     }
     }
 
-    if(!confirmpwd){
-        setError("confirmPassword_error", "Confirm password is required");
-        console.log("confirm password is required");
-        hasError=true;
-    }else if (newpwd !== confirmpwd) {
-        setError("confirmPassword_error", "Passwords do not match");
-        hasError=true;
-    }
+  if (!confirmpwd) {
+    setError("confirmPassword_error", "Confirm password is required");
+    console.log("confirm password is required");
+    hasError = true;
+  } else if (newpwd !== confirmpwd) {
+    setError("confirmPassword_error", "Passwords do not match");
+    hasError = true;
+  }
 
-    if(hasError) return;
+  if (hasError) return;
 
-    try{
-        const apiUrl = hasPassword ? `${window.btp_config.BTP_API_URL}/api/user/updatepwd` : `${window.btp_config.BTP_API_URL}/api/user/setpwd`;
-        
-        const bodyData = hasPassword ? {oldpwd, newpwd} : {newpwd};
+  try {
+    const apiUrl = hasPassword
+      ? `${window.btp_config.BTP_API_URL}/api/user/updatepwd`
+      : `${window.btp_config.BTP_API_URL}/api/user/setpwd`;
 
-        const response = await fetch(apiUrl, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json",
-                "auth-token": localStorage.getItem("auth-token"),
-            },
-            body: JSON.stringify(bodyData),
-        });
+    const bodyData = hasPassword ? { oldpwd, newpwd } : { newpwd };
 
-        const data = await response.json();
+    const response = await fetch(apiUrl, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "auth-token": localStorage.getItem("auth-token"),
+      },
+      body: JSON.stringify(bodyData),
+    });
 
-        if (response.ok){
-            alert(data.message || "Password updated successfully.");
-            form.reset();
-            hasPassword = true; 
-            await checkPasswordStatus();
-            if (typeof closeModal === "function") {
-                closeModal();
-            }else {
-                const closeButton = document.querySelector(".modal__close");
-                if (closeButton) {
-                    closeButton.click();
-                }
-            }
+    const data = await response.json();
+
+    if (response.ok) {
+      alert(data.message || "Password updated successfully.");
+      form.reset();
+      hasPassword = true;
+      await checkPasswordStatus();
+      if (typeof closeModal === "function") {
+        closeModal();
+      } else {
+        const closeButton = document.querySelector(".modal__close");
+        if (closeButton) {
+          closeButton.click();
         }
-        else{
-            alert(data.message || "Failed to update password.");
+      }
+    } else {
+      if (data.field && data.message) {
+        // show error for the specific field
+        switch (data.field) {
+          case "oldpwd":
+            setError("currentPassword_error", data.message);
+            break;
+          case "newpwd":
+            setError("newPassword_error", data.message);
+            break;
+          case "confirmpwd":
+            setError("confirmPassword_error", data.message);
+            break;
+          default:
+            setError("currentPassword_error", data.message);
         }
     } catch (error) {
         console.error("Error updating password:", error);
@@ -139,10 +167,23 @@ function setError(id, message){
         el.textContent = message;
         el.style.display = message ? "block" : "none";
     }
+  } catch (error) {
+    console.error("Error updating password:", error);
+    alert("An error occurred while updating the password. Please try again.");
+  }
 }
 
-function clearErrors(){
-    setError("currentPassword_error", "");
-    setError("newPassword_error", "");
-    setError("confirmPassword_error", "");
+function setError(id, message) {
+  const el = document.getElementById(id);
+  console.log("seeting error");
+  if (el) {
+    el.textContent = message;
+    el.style.display = message ? "block" : "none";
+  }
+}
+
+function clearErrors() {
+  setError("currentPassword_error", "");
+  setError("newPassword_error", "");
+  setError("confirmPassword_error", "");
 }
