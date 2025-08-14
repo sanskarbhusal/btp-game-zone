@@ -83,17 +83,19 @@ async function handleFormSubmit(e) {
     hasError = true;
   }
 
-  if (!newpwd) {
-    setError("newPassword_error", "New password is required");
-    hasError = true;
-  } else if (newpwd.length < 8) {
-    setError(
-      "newPassword_error",
-      "New password must be at least 8 characters long"
-    );
-    hasError = true;
-    console.log("new password must be at least 8 characters long");
-  }
+    if(!newpwd){
+        setError("newPassword_error", "New password is required");
+        hasError=true;
+    }else {
+        const pwdRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
+        if(!pwdRegex.test(newpwd)){
+        setError(
+            "newPassword_error", 
+            "Password must be at least 8 characters and include 1 uppercase letter, 1 number, and 1 special character"
+        );
+        hasError = true;
+    }
+    }
 
   if (!confirmpwd) {
     setError("confirmPassword_error", "Confirm password is required");
