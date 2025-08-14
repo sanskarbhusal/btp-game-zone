@@ -52,9 +52,20 @@ window.initPasswordForm = function () {
   }
 };
 
-window.cleanupPasswordForm = function () {
-  cleanup();
-};
+window.initPasswordForm = function(){
+    cleanup(); 
+    hasPassword = true;
+    checkPasswordStatus();
+
+    const form = document.getElementById("passwordForm");
+    if (form) {
+        form.addEventListener("submit", handleFormSubmit);
+    }
+}
+
+window.cleanupPasswordForm = function() {
+    cleanup();
+}
 
 // form.addEventListener("submit", async(e)=>{
 async function handleFormSubmit(e) {
@@ -142,10 +153,17 @@ async function handleFormSubmit(e) {
           default:
             setError("currentPassword_error", data.message);
         }
-      } else if (data.message) {
-        // If no field info, assume old password error
-        setError("currentPassword_error", data.message);
-      }
+    } catch (error) {
+        console.error("Error updating password:", error);
+        alert("An error occurred while updating the password. Please try again.");
+    }
+};
+
+function setError(id, message){
+    const el = document.getElementById(id);
+    if(el) {
+        el.textContent = message;
+        el.style.display = message ? "block" : "none";
     }
   } catch (error) {
     console.error("Error updating password:", error);

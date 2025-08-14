@@ -58,6 +58,36 @@ export const getAllGamesDb = async ({ category, sort }) => {
   return result.rows;
 };
 
+export const getGamesByIdsDb = async (ids) => {
+  if (!ids || !Array.isArray(ids) || ids.length === 0) return [];
+
+  const values = ids;
+  const placeholders = ids.map((_, i) => `$${i + 1}`).join(", ");
+
+  const query = `
+    SELECT 
+      g.id,
+      g.title,
+      g.image_url,
+      g.description,
+      b.batch_name,
+      d.developer_name,
+      STRING_AGG(DISTINCT c.category_name, ', ') AS categories,
+      STRING_AGG(DISTINCT t.tag_name, ', ') AS tags
+    FROM games g
+    LEFT JOIN game_categories gc ON g.id = gc.game_id
+    LEFT JOIN categories c ON gc.category_id = c.id
+    LEFT JOIN batches b ON g.batch_id = b.id
+    LEFT JOIN developers d ON g.developer_id = d.id
+    LEFT JOIN game_tags gt ON g.id = gt.game_id
+    LEFT JOIN tags t ON gt.tag_id = t.id
+    WHERE g.id IN (${placeholders})
+    GROUP BY g.id, g.title, g.image_url, g.description, b.batch_name, d.developer_name
+  `;
+
+  const result = await pool.query(query, values);
+  return result.rows;
+};
 
 export const getGameByIdDb = async (id) => {
   let query = `SELECT
@@ -106,7 +136,7 @@ export const getGameByIdDb = async (id) => {
   return games[0];
 };
 
-const getPreviousPlayTime = async id => {
+const getPreviousPlayTime = async (id) => {
   let query = `
     SELECT last_played 
     FROM favorites 
@@ -118,7 +148,7 @@ const getPreviousPlayTime = async id => {
   return rows.length > 0 ? rows[0].last_played : null;
 };
 
-export const saveStreak = async userId => {
+export const saveStreak = async (userId) => {
   const previousPlayTime = await getPreviousPlayTime(userId);
 
   if (previousPlayTime == null) {

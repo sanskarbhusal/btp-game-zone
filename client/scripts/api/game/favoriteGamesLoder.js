@@ -1,7 +1,7 @@
 const authToken = localStorage.getItem("auth-token");
 const userId = localStorage.getItem("user-id");
 document.addEventListener("DOMContentLoaded", () => {
-  const API_URL = `http://localhost:9000/api/game/favorite/${userId}`;
+  const API_URL = `${window.btp_config.BTP_API_URL}/api/game/favorite/${userId}`;
 
   fetch(API_URL, {
     method: "GET",
@@ -9,17 +9,17 @@ document.addEventListener("DOMContentLoaded", () => {
       "auth-token": authToken,
     },
   })
-    .then((response) => {
+    .then(response => {
       if (!response.ok) {
         throw new Error("Failed to fetch favorite games");
       }
       return response.json();
     })
-    .then((games) => {
+    .then(games => {
       const container = document.getElementById("gamesContainer");
       container.innerHTML = "";
 
-      games.forEach((game) => {
+      games.forEach(game => {
         const gameCard = document.createElement("div");
         gameCard.className = "game1";
         gameCard.style.backgroundImage = `url('../../server/${game.image_url}')`;
@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       });
     })
-    .catch((error) => {
+    .catch(error => {
       console.error("Error loading games:", error);
     });
 });

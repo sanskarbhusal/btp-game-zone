@@ -80,7 +80,8 @@ button .icon {
 
 .hero-section {
   display: flex;
-  gap: 40px; 
+  flex-wrap: wrap;
+  gap: 40px;
   padding: 20px;
   margin-top: 8rem;
   padding-left: 11%;
@@ -88,15 +89,15 @@ button .icon {
 }
 
 .game-collection {
-  flex: 0 0 80%; 
+  flex: 0 0 70%;
   height: auto;
   background-color: #ffffffb2;
   border-radius: 1%;
 }
 
-
 .your-stats {
-  flex: 1; 
+  flex: 1;
+  min-width: 220px;
   height: 300px;
   background-color: #ffffffb2;
   border-radius: 1%;
@@ -237,24 +238,23 @@ button .icon {
   line-height: 1.4;
 }
 
-
 @media screen and (max-width: 768px) {
   .mainFavorites {
     padding: 15px;
     gap: 15px;
   }
-  
+
   .mainFavorites-games {
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: clamp(10px, 2.5vw, 20px);
   }
-  
+
   .mainFavorites-games > div {
     min-height: 280px;
     height: clamp(280px, 32vw, 320px);
     padding: 12px;
   }
-  
+
   .game1:hover {
     transform: scale(1.02);
   }
@@ -265,60 +265,64 @@ button .icon {
     padding: 10px;
     gap: 10px;
   }
-  
+
   .mainFavorites h1 {
     font-size: clamp(1.2rem, 5vw, 1.5rem);
     text-align: center;
   }
-  
+
   .mainFavorites-nav {
     justify-content: center;
     font-size: clamp(11px, 3vw, 14px);
     margin-bottom: 1em;
   }
-  
+
   .mainFavorites-games {
     grid-template-columns: 1fr;
     gap: 15px;
   }
-  
+
   .mainFavorites-games > div {
     min-height: 320px;
     height: 340px;
     padding: 12px;
   }
-  
+
   .game1 h3 {
     font-size: clamp(0.9rem, 4vw, 1.1rem);
     margin-left: 3%;
   }
-  
+
   .game1 p {
     font-size: clamp(0.75rem, 3.5vw, 0.85rem);
     margin-left: 3%;
     margin-bottom: 3%;
   }
-  
+
   .game1:hover {
     transform: scale(1.01);
   }
+  .account__card svg,
+  .account__card img {
+    width: 18px !important;
+    height: 18px !important;
+  }
 }
-
 
 @media screen and (max-width: 320px) {
   .mainFavorites {
     padding: 8px;
   }
-  
+
   .mainFavorites-games > div {
     min-height: 250px;
     height: 280px;
   }
-  
+
   .game1 h3 {
     font-size: 0.9rem;
   }
-  
+
   .game1 p {
     font-size: 0.75rem;
   }
@@ -349,4 +353,104 @@ button .icon {
 h2 {
   font-size: 34px !important;
   font-weight: 500 !important;
+}
+.your-stats h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+.your-stats {
+  padding: 20px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-left: 2%;
+}
+.stats-info {
+  display: flex;
+  gap: 1rem;
+}
+.your-stats p {
+  font-size: 12px;
+}
+.your-stats h6 {
+  font-size: 18px;
+  font-weight: 500;
+}
+@media screen and (max-width: 970px) {
+  .your-stats {
+    order: 1;
+  }
+  .game-collection {
+    order: 2;
+  }
+  .game-collection {
+    flex: 0 0 100%;
+  }
+}
+
+@media screen and (max-width: 1150px) {
+  .hero-section {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+  .footer-top {
+    padding-left: 0 !important;
+  }
+  .profile-container {
+    bottom: -55% !important;
+  }
+  .profile-pic {
+    width: 140px;
+    height: 140px;
+  }
+  .user-name {
+    font-size: 24px !important;
+  }
+  .profile-container {
+    bottom: -33%;
+    left: 5%;
+    max-width: 90%;
+    width: 90%;
+  }
+}
+@media screen and (max-width: 750px) {
+  .profile-pic {
+    width: 100px;
+    height: 100px;
+  }
+  .user-name {
+    font-size: 16px !important;
+  }
+  .account__card {
+    justify-content: flex-end !important;
+  }
+  .profile-container {
+    bottom: -75% !important;
+  }
+}
+@media screen and (max-width: 574px) {
+  .user-email {
+    font-size: 11px;
+  }
+  .profile-info {
+    display: block;
+  }
+  .profile-container {
+    bottom: -95% !important;
+  }
+}
+@media screen and (max-width: 510px) {
+  .profile-container {
+    bottom: -115% !important;
+  }
+  .profile-pic {
+    width: 70px;
+    height: 70px;
+  }
 }

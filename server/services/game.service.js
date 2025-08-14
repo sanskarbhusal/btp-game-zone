@@ -1,4 +1,8 @@
-import { getAllGamesDb, getGameByIdDb } from "../queries/game.db.js";
+import {
+  getAllGamesDb,
+  getGameByIdDb,
+  getGamesByIdsDb,
+} from "../queries/game.db.js";
 
 import { ErrorHandler } from "../helpers/error.js";
 
@@ -12,6 +16,24 @@ class GameService {
       return games;
     } catch (error) {
       throw new ErrorHandler(error.statusCode, error.message);
+    }
+  }
+
+  async getMultipleGames(ids) {
+    try {
+      if (!ids || !Array.isArray(ids) || ids.length === 0) {
+        throw new ErrorHandler(400, "Game IDs are required");
+      }
+
+      const games = await getGamesByIdsDb(ids);
+
+      if (!games || games.length === 0) {
+        throw new ErrorHandler(404, "No games found for the given IDs");
+      }
+
+      return games;
+    } catch (error) {
+      throw new ErrorHandler(error.statusCode || 500, error.message);
     }
   }
 

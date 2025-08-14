@@ -44,18 +44,26 @@
         <button id="login-button" class="login-button">Login</button>
         <div class="profile" id="profile-section">
           <img src="../assets/icons/Logo.svg" alt="Profile" id="profile-icon" />
+
           <div class="overlay" id="overlay">
             <div class="profile-info">
-              <img src="../assets/icons/Logo.svg" alt="Profile Picture" />
+              <img
+                src="../assets/icons/Logo.svg"
+                alt="Profile Picture"
+                id="profile-info-icon"
+              />
               <div class="details">
                 <div class="name" id="profile-name">John Doe</div>
                 <div class="email" id="profile-email">john.doe@example.com</div>
               </div>
             </div>
             <ul class="menu">
-              <li>
+              <li id="account-settings-page">
                 <img src="../assets/icons/Settings.svg" alt="" /> Account
                 Settings
+              </li>
+              <li id="sync-manifest">
+                <img src="../assets/icons/sync-icon.svg" alt="" /> Sync Manifest
               </li>
               <li id="signout-button">
                 <img src="../assets/icons/SignOut.svg" alt="" /> Sign Out
@@ -65,7 +73,16 @@
         </div>
       </div>
     </div>
-    <!--side bar section -->
+
+    <div class="custom-hero-wrapper">
+      <div class="custom-hero-slider-container">
+        <div class="custom-hero-slider"></div>
+      </div>
+      <div class="custom-hero-dots-container"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <!--  -->
     <aside id="sidebar" class="sidebar-collapsed">
       <div>
         <div id="sidebar-header">
@@ -122,7 +139,7 @@
               Log in to track your game progress & save your favorites
             </p>
             <div>
-              <a href="../pages/login.html" class="btn btn-outline-base"
+              <a href="./pages/login.html" class="btn btn-outline-base"
                 >Login</a
               >
             </div>
@@ -133,7 +150,7 @@
               data-targetDropdown="category-dropdown"
             >
               CATEGORY
-              <img src="../assets/icons/uparrowchevron-icon.svg" alt="" />
+              <img src="./assets/icons/uparrowchevron-icon.svg" alt="" />
             </button>
             <ul
               id="category-dropdown"
@@ -157,7 +174,7 @@
                 >
               </li>
               <li class="sidebar-nav-item">
-                <a href="#" class="sidebar-nav-link"
+                <a href="./pages/newrelease.html" class="sidebar-nav-link"
                   ><svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="15"
@@ -198,7 +215,7 @@
               data-targetDropdown="collection-dropdown"
             >
               COLLECTION
-              <img src="../assets/icons/uparrowchevron-icon.svg" alt="" />
+              <img src="./assets/icons/uparrowchevron-icon.svg" alt="" />
             </button>
             <ul
               id="collection-dropdown"
@@ -428,7 +445,32 @@
         </div>
       </div>
 
-      <div class="your-stats"></div>
+      <div class="your-stats">
+        <h1>Your Stats</h1>
+        <div class="stats-list">
+          <div class="stats-info">
+            <img src="../assets/icons/Games Played.png" alt="" />
+            <div class="stats-info-details">
+              <p>Games Played</p>
+              <h6 id="games-played-stat">0</h6>
+            </div>
+          </div>
+          <div class="stats-info">
+            <img src="../assets/icons/Play Streak.png" alt="" />
+            <div class="stats-info-details">
+              <p>Play Streak</p>
+              <h6 id="play-streak-stat">0 days</h6>
+            </div>
+          </div>
+          <div class="stats-info">
+            <img src="../assets/icons/Favourite Games.png" alt="" />
+            <div class="stats-info-details">
+              <p>Favourite Games</p>
+              <h6 id="favourite-games-stat">0</h6>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- ================== FOOTER ================== -->
@@ -478,7 +520,7 @@
     <script src="../scripts/api/game/gamedetails.js"></script>
     <script src="../scripts/api/game/profile.js"></script>
     <script src="../scripts/api/game/sidebar.js"></script>
-    <script src="../scripts/api/game/navbar1.js"></script>
+    <script src="../scripts/api/game/navbar.js"></script>
     <script src="../scripts/api/game/search_game.js"></script>
     <script src="../scripts/api/layout/account.js"></script>
     <script src="../scripts/api/game/favoriteGamesLoder.js"></script>
