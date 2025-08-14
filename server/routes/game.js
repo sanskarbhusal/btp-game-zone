@@ -9,7 +9,7 @@ import {
   getFavoriteStatus,
   getRecentlyPlayedGames,
   setLastPlayedGame,
-  setStreak
+  setStreak,
 } from "../controllers/game.controller.js";
 import verifyToken from "../middlewares/verifyToken.js";
 

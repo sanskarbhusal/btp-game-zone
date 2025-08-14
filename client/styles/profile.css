@@ -89,7 +89,7 @@ button .icon {
 }
 
 .game-collection {
-  flex: 0 0 80%;
+  flex: 0 0 70%;
   height: auto;
   background-color: #ffffffb2;
   border-radius: 1%;
@@ -302,6 +302,11 @@ button .icon {
   .game1:hover {
     transform: scale(1.01);
   }
+  .account__card svg,
+  .account__card img {
+    width: 18px !important;
+    height: 18px !important;
+  }
 }
 
 @media screen and (max-width: 320px) {
@@ -377,7 +382,7 @@ h2 {
   font-size: 18px;
   font-weight: 500;
 }
-@media screen and (max-width: 1666px) {
+@media screen and (max-width: 970px) {
   .your-stats {
     order: 1;
   }
@@ -386,5 +391,57 @@ h2 {
   }
   .game-collection {
     flex: 0 0 100%;
+  }
+}
+
+@media screen and (max-width: 1150px) {
+  .hero-section {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+  .footer-top {
+    padding-left: 0 !important;
+  }
+  .profile-container {
+    bottom: -55% !important;
+  }
+  .profile-pic {
+    width: 140px;
+    height: 140px;
+  }
+  .user-name {
+    font-size: 24px !important;
+  }
+  .profile-container {
+    bottom: -33%;
+    left: 5%;
+    max-width: 90%;
+    width: 90%;
+  }
+}
+@media screen and (max-width: 750px) {
+  .profile-pic {
+    width: 100px;
+    height: 100px;
+  }
+  .user-name {
+    font-size: 16px !important;
+  }
+  .account__card {
+    justify-content: flex-end !important;
+  }
+  .profile-container {
+    bottom: -75% !important;
+  }
+}
+@media screen and (max-width: 574px) {
+  .user-email {
+    font-size: 11px;
+  }
+  .profile-info {
+    display: block;
+  }
+  .profile-container {
+    bottom: -95% !important;
   }
 }
