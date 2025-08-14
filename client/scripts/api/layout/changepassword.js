@@ -39,7 +39,6 @@ async function checkPasswordStatus(){
 };
 
 window.initPasswordForm = function(){
-    console.log("🎯 Initializing password form...");
     cleanup(); 
     hasPassword = true;
     checkPasswordStatus();
@@ -125,14 +124,12 @@ async function handleFormSubmit(e) {
         }
     } catch (error) {
         console.error("Error updating password:", error);
-        console.error("Error updating password:", error);
         alert("An error occurred while updating the password. Please try again.");
     }
 };
 
 function setError(id, message){
     const el = document.getElementById(id);
-    console.log("seeting error");
     if(el) {
         el.textContent = message;
         el.style.display = message ? "block" : "none";
