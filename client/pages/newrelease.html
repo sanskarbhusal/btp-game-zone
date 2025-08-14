@@ -21,23 +21,18 @@
   <body>
     <!-- ================== NAVBAR ================== -->
     <!-- Contains logo and top navigation links -->
-    <div class="navbar">
+   <div class="navbar">
       <div class="logo">
         <button class="btn btn-sidebar-collapse">
           <img src="../assets/icons/hamburger-icon.svg" alt="" />
-          
-                </button >
-              <a href="../index.html">
-          <img
-            src="../assets/images/bajra_logo.png"
-            alt="Bajra Logo"
-            id="sidebar-brand"
-            style="cursor: pointer;"
-          />
+        </button>
+        <a href="../index.html">
+        <img
+          src="../assets/images/bajra_logo.png"
+          alt="Bajra Logo"
+          id="sidebar-brand"
+        />
         </a>
-
-          
-      
       </div>
       <div class="navbar-right">
         <div class="search-bar">
@@ -47,11 +42,8 @@
           </button>
         </div>
         <button id="login-button" class="login-button">Login</button>
-       
         <div class="profile" id="profile-section">
-        
           <img src="../assets/icons/Logo.svg" alt="Profile" id="profile-icon" />
-       
 
           <div class="overlay" id="overlay">
             <div class="profile-info">
@@ -66,7 +58,7 @@
               </div>
             </div>
             <ul class="menu">
-              <li>
+              <li id="account-settings-page">
                 <img src="../assets/icons/Settings.svg" alt="" /> Account
                 Settings
               </li>
@@ -81,7 +73,6 @@
         </div>
       </div>
     </div>
-
     <!-- Sidebar -->
     <!--  -->
     <aside id="sidebar" class="sidebar-collapsed">
@@ -427,12 +418,12 @@
     </footer>
 
     <script src="../scripts/api/base/config.js"></script>
-    <!-- <script src="../scripts/api/game/navbar.js"></script> -->
+    <script src="../scripts/api/game/navbar.js"></script>
     <script src="../scripts/api/game/sidebar.js"></script>
     <script src="../scripts/api/game/popular_game.js"></script>
     <script src="../scripts/api/game/search_game.js"></script>
     <script src="../scripts/api/game/carosel.js"></script>
-    <script src="../scripts/api/game/navbar1.js"></script>
+  
 
 
   </body>

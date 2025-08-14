@@ -1,6 +1,6 @@
 {
     "id": "20",
-    "title": "Bajrabali Catch The Fruits",
+    "title": "Catch The Fruits",
     "slug": "bajrabali-catch-the-fruits",
     "releaseDate": "2025-08-06",
     "description": "This is a 2d browser game where player catch the fruit entity into the basket by controlling a basket either from mouse event or keyboard The objective is to catch only falling fruits while avoiding touching bomb entity with basket and collisions  The game features is timer based on which player has to get that progress until timer ends. Players are given 100% live to collect fruits  as many as possible.",
