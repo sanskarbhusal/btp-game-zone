@@ -2,7 +2,7 @@ import gameService from "../services/game.service.js";
 import { ErrorHandler } from "../helpers/error.js";
 import { Worker } from "worker_threads";
 import pool from "../config/db.js";
-import { saveStreak , incrementPlayCount} from "../queries/game.db.js";
+import { saveStreak , incrementPlayCount , setOnFavorite} from "../queries/game.db.js";
 
 const getAllGames = async (req, res) => {
   const { category, sort } = req.query;
@@ -248,8 +248,10 @@ const setStreak = async (req, res) => {
 
 const setGameCount = async(req, res) => {
   try{
-    const id = req.params.id;
-    const setPlayCount = incrementPlayCount(id);
+    const id = parseInt(req.params.id, 10); 
+    const userId = req.userId;
+    await setOnFavorite(userId, id);
+    const setPlayCount = await incrementPlayCount(id);
     if(setPlayCount){
       res.status(200).json({
         success: true,
