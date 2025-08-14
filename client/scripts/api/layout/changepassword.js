@@ -20,16 +20,35 @@ async function checkPasswordStatus() {
         },
       }
     );
+    async function checkPasswordStatus() {
+      try {
+        const res = await fetch(
+          `${window.btp_config.BTP_API_URL}/api/user/pwdstatus`,
+          {
+            headers: {
+              "auth-token": localStorage.getItem("auth-token"),
+            },
+          }
+        );
 
-    const data = await res.json();
-    hasPassword = data.hasPassword;
+        const data = await res.json();
+        hasPassword = data.hasPassword;
 
-    const currentPasswordGroup = document.getElementById(
-      "currentPasswordGroup"
-    );
-    const formTitle = document.getElementById("formTitle");
-    const submitButton = document.getElementById("submitButton");
+        const currentPasswordGroup = document.getElementById(
+          "currentPasswordGroup"
+        );
+        const formTitle = document.getElementById("formTitle");
+        const submitButton = document.getElementById("submitButton");
 
+        if (!hasPassword) {
+          currentPasswordGroup.style.display = "none";
+          formTitle.textContent = "Set Password";
+          submitButton.textContent = "Set Password";
+        }
+      } catch (err) {
+        console.error("failed to fetch password status:", err);
+      }
+    }
     if (!hasPassword) {
       currentPasswordGroup.style.display = "none";
       formTitle.textContent = "Set Password";
@@ -60,14 +79,20 @@ window.initPasswordForm = function () {
   if (form) {
     form.addEventListener("submit", handleFormSubmit);
   }
+  attachTogglePasswordListeners();
 };
 
+window.cleanupPasswordForm = function () {
+  cleanup();
+};
 window.cleanupPasswordForm = function () {
   cleanup();
 };
 
 // form.addEventListener("submit", async(e)=>{
 async function handleFormSubmit(e) {
+  e.preventDefault();
+  clearErrors();
   e.preventDefault();
   clearErrors();
 
@@ -81,20 +106,25 @@ async function handleFormSubmit(e) {
     setError("currentPassword_error", "Current password is required");
     hasError = true;
   }
+  if (hasPassword && !oldpwd) {
+    setError("currentPassword_error", "Current password is required");
+    hasError = true;
+  }
 
-    if(!newpwd){
-        setError("newPassword_error", "New password is required");
-        hasError=true;
-    }else {
-        const pwdRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
-        if(!pwdRegex.test(newpwd)){
-        setError(
-            "newPassword_error", 
-            "Password must be at least 8 characters and include 1 uppercase letter, 1 number, and 1 special character"
-        );
-        hasError = true;
+  if (!newpwd) {
+    setError("newPassword_error", "New password is required");
+    hasError = true;
+  } else {
+    const pwdRegex =
+      /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
+    if (!pwdRegex.test(newpwd)) {
+      setError(
+        "newPassword_error",
+        "Password must be at least 8 characters and include 1 uppercase letter, 1 number, and 1 special character"
+      );
+      hasError = true;
     }
-    }
+  }
 
   if (!confirmpwd) {
     setError("confirmPassword_error", "Confirm password is required");
@@ -176,4 +206,24 @@ function clearErrors() {
   setError("currentPassword_error", "");
   setError("newPassword_error", "");
   setError("confirmPassword_error", "");
+}
+
+function attachTogglePasswordListeners() {
+  document.querySelectorAll(".toggle-password").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+
+      const targetId = btn.getAttribute("data-target");
+      const input = document.getElementById(targetId);
+      const img = btn.querySelector("img");
+
+      if (input.type === "password") {
+        input.type = "text";
+        img.src = "../assets/icons/EyeOff.png";
+      } else {
+        input.type = "password";
+        img.src = "../assets/icons/Eye.svg";
+      }
+    });
+  });
 }
