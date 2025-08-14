@@ -7,6 +7,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const name = localStorage.getItem("username");
   const email = localStorage.getItem("email");
+  if (!authToken) {
+    window.location.href = "../index.html";
+  }
   if (nameElement && name) {
     nameElement[0].textContent = capitalizeWords(name);
   }
