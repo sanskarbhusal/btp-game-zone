@@ -41,7 +41,6 @@ async function checkPasswordStatus() {
 }
 
 window.initPasswordForm = function () {
-  console.log("🎯 Initializing password form...");
   cleanup();
   hasPassword = true;
   checkPasswordStatus();
@@ -52,20 +51,20 @@ window.initPasswordForm = function () {
   }
 };
 
-window.initPasswordForm = function(){
-    cleanup(); 
-    hasPassword = true;
-    checkPasswordStatus();
+window.initPasswordForm = function () {
+  cleanup();
+  hasPassword = true;
+  checkPasswordStatus();
 
-    const form = document.getElementById("passwordForm");
-    if (form) {
-        form.addEventListener("submit", handleFormSubmit);
-    }
-}
+  const form = document.getElementById("passwordForm");
+  if (form) {
+    form.addEventListener("submit", handleFormSubmit);
+  }
+};
 
-window.cleanupPasswordForm = function() {
-    cleanup();
-}
+window.cleanupPasswordForm = function () {
+  cleanup();
+};
 
 // form.addEventListener("submit", async(e)=>{
 async function handleFormSubmit(e) {
@@ -140,8 +139,8 @@ async function handleFormSubmit(e) {
         }
       }
     } else {
+      // Show API error
       if (data.field && data.message) {
-        // show error for the specific field
         switch (data.field) {
           case "oldpwd":
             setError("currentPassword_error", data.message);
@@ -155,17 +154,9 @@ async function handleFormSubmit(e) {
           default:
             setError("currentPassword_error", data.message);
         }
-    } catch (error) {
-        console.error("Error updating password:", error);
-        alert("An error occurred while updating the password. Please try again.");
-    }
-};
-
-function setError(id, message){
-    const el = document.getElementById(id);
-    if(el) {
-        el.textContent = message;
-        el.style.display = message ? "block" : "none";
+      } else if (data.message) {
+        setError("currentPassword_error", data.message);
+      }
     }
   } catch (error) {
     console.error("Error updating password:", error);
@@ -175,7 +166,6 @@ function setError(id, message){
 
 function setError(id, message) {
   const el = document.getElementById(id);
-  console.log("seeting error");
   if (el) {
     el.textContent = message;
     el.style.display = message ? "block" : "none";
