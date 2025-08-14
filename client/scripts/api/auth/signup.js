@@ -111,7 +111,7 @@ document
       passwordError.style.display = "block";
       passwordInput.classList.add("invalid");
       valid = false;
-    } else if (pwdRegex.test(password)) {
+    } else if (!pwdRegex.test(password)) {
       passwordError.textContent =
         "Password must be at least 8 characters and include 1 uppercase letter, 1 number, and 1 special character";
       passwordError.style.display = "block";
