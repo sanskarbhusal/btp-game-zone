@@ -345,7 +345,7 @@
           <div class="card-info">
             <h2>Basket Egg</h2>
             <p>Sambid</p>
-            <button class="play-button">
+            <button class="play-button" id="play-now-btn">
               <span>Play Now</span>
             </button>
           </div>
@@ -353,7 +353,7 @@
         <div class="card-footer">
           <div class="footer-left">
             <img src="../assets/icons/People.svg" alt="People icon" />
-            <span>1,000 people have played this</span>
+            <span>This game has been played <span id="played-count-displayer"></span> Times</span>
           </div>
           <div class="footer-right">
             <button
@@ -465,7 +465,7 @@
 
       <div class="sidebar-similar">
         <div class="similar-games">
-          <h2>Similar Games</h2>
+          <h2 id="similar-games-header">Similar Games</h2>
         </div>
       </div>
     </div>
@@ -513,6 +513,8 @@
         </div>
       </div>
     </footer>
+    
+    <script src="../scripts/api/game/count_handeler.js"></script>
     <script src="../scripts/api/game/gamedetails.js"></script>
     <script src="../scripts/api/game/sidebar.js"></script>
     <script src="../scripts/api/game/navbar1.js"></script>

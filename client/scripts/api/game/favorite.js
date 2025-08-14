@@ -6,13 +6,18 @@ const userId = localStorage.getItem("user-id");
 let is_fav = false;
 const icon_btn = document.getElementById("favoriteBtn");
 
-document.addEventListener("DOMContentLoaded", () => {
-  if (gameId && userId) {
-    checkIsFavorite(userId, gameId, authToken);
-  } else {
-    console.warn("Missing gameId or userId");
-  }
-});
+if (!authToken || !userId) {
+  if (fav_btn) fav_btn.style.display = "none";
+  if (icon_btn) icon_btn.style.display = "none";
+} else {
+  document.addEventListener("DOMContentLoaded", () => {
+    if (gameId && userId) {
+      checkIsFavorite(userId, gameId, authToken);
+    } else {
+      console.warn("Missing gameId or userId");
+    }
+  });
+}
 
 async function checkIsFavorite() {
   try {
@@ -69,7 +74,7 @@ async function checkIsFavorite() {
     fav_btn.style.color = "black";
     fav_btn.innerHTML = `
       <img src="../assets/icons/Heart.svg" alt="Favorite" />
-      <span>Added to Favorites</span>
+      <span>Add to Favorites</span>
     `;
   }
   // Update the icon-only button (favoriteBtn)

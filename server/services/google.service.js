@@ -239,11 +239,10 @@ export const googleAuthCallback = async (req, res, next) => {
       const { rows } = await pool.query(
         `UPDATE users SET 
            google_id = $1, 
-           gender = $2,
            updated_at = NOW()
-         WHERE id = $3
+         WHERE id = $2
          RETURNING id, username, email`,
-        [userInfo.id, gender, user.id]
+        [userInfo.id, user.id]
       );
       user = rows[0];
     } else {
@@ -291,8 +290,8 @@ export const googleAuthCallback = async (req, res, next) => {
       secure: process.env.NODE_ENV === "development" ? false : true,
     });
 
-    const escapeHtml = str => {
-      return str.replace(/[&<>"']/g, match => {
+    const escapeHtml = (str) => {
+      return str.replace(/[&<>"']/g, (match) => {
         const escape = {
           "&": "&amp;",
           "<": "&lt;",

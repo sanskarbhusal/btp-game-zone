@@ -58,6 +58,36 @@ export const getAllGamesDb = async ({ category, sort }) => {
   return result.rows;
 };
 
+export const getGamesByIdsDb = async (ids) => {
+  if (!ids || !Array.isArray(ids) || ids.length === 0) return [];
+
+  const values = ids;
+  const placeholders = ids.map((_, i) => `$${i + 1}`).join(", ");
+
+  const query = `
+    SELECT 
+      g.id,
+      g.title,
+      g.image_url,
+      g.description,
+      b.batch_name,
+      d.developer_name,
+      STRING_AGG(DISTINCT c.category_name, ', ') AS categories,
+      STRING_AGG(DISTINCT t.tag_name, ', ') AS tags
+    FROM games g
+    LEFT JOIN game_categories gc ON g.id = gc.game_id
+    LEFT JOIN categories c ON gc.category_id = c.id
+    LEFT JOIN batches b ON g.batch_id = b.id
+    LEFT JOIN developers d ON g.developer_id = d.id
+    LEFT JOIN game_tags gt ON g.id = gt.game_id
+    LEFT JOIN tags t ON gt.tag_id = t.id
+    WHERE g.id IN (${placeholders})
+    GROUP BY g.id, g.title, g.image_url, g.description, b.batch_name, d.developer_name
+  `;
+
+  const result = await pool.query(query, values);
+  return result.rows;
+};
 
 export const getGameByIdDb = async (id) => {
   let query = `SELECT
@@ -106,7 +136,7 @@ export const getGameByIdDb = async (id) => {
   return games[0];
 };
 
-const getPreviousPlayTime = async id => {
+const getPreviousPlayTime = async (id) => {
   let query = `
     SELECT last_played 
     FROM favorites 
@@ -118,7 +148,7 @@ const getPreviousPlayTime = async id => {
   return rows.length > 0 ? rows[0].last_played : null;
 };
 
-export const saveStreak = async userId => {
+export const saveStreak = async (userId) => {
   const previousPlayTime = await getPreviousPlayTime(userId);
 
   if (previousPlayTime == null) {
@@ -149,4 +179,43 @@ export const saveStreak = async userId => {
     "UPDATE users SET streak = $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2",
     [newStreak, userId]
   );
+};
+
+export const incrementPlayCount = async  (gameId) => {
+  const query = `
+    UPDATE games
+    SET play_count = play_count + 1,
+        updated_at = CURRENT_TIMESTAMP
+    WHERE id = $1
+    RETURNING play_count;
+  `;
+
+  try {
+    const result = await pool.query(query, [gameId]);
+    return result.rows[0]; // returns the updated play_count
+  } catch (err) {
+    console.error('Error incrementing play_count:', err);
+    throw err;
+  }
+}
+
+
+export const setOnFavorite = async (userId, gameId) => {
+  try {
+    const query = `
+      INSERT INTO favorites (user_id, game_id, is_fav, last_played)
+      VALUES ($1, $2, FALSE, CURRENT_TIMESTAMP)
+      ON CONFLICT (game_id, user_id)
+      DO UPDATE SET 
+        last_played = CURRENT_TIMESTAMP,
+        updated_at = CURRENT_TIMESTAMP;
+    `;
+
+    await pool.query(query, [userId, gameId]);
+
+    return { success: true, message: 'Favorite set/updated successfully' };
+  } catch (err) {
+    console.error('Error setting favorite:', err);
+    throw err;
+  }
 };

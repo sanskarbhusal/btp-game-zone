@@ -89,6 +89,8 @@ document
     let valid = true;
 
     const emailRegex = /^[a-zA-Z0-9._%+-]+@bajratechnologies\.com$/;
+    const pwdRegex =
+      /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
     if (!email) {
       emailError.textContent = "Email is required.";
       emailError.style.display = "block";
@@ -106,6 +108,12 @@ document
 
     if (!password) {
       passwordError.textContent = "Password cannot be empty.";
+      passwordError.style.display = "block";
+      passwordInput.classList.add("invalid");
+      valid = false;
+    } else if (!pwdRegex.test(password)) {
+      passwordError.textContent =
+        "Password must be at least 8 characters and include 1 uppercase letter, 1 number, and 1 special character";
       passwordError.style.display = "block";
       passwordInput.classList.add("invalid");
       valid = false;

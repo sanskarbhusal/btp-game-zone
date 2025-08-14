@@ -108,6 +108,15 @@
 
     // Clear previous messages
     messageBox.style.display = "none";
+    // Username validation
+    const usernameInput = document.getElementById("username");
+    const usernameError = document.getElementById("userdetails_username_error");
+    usernameError.textContent = ""; // clear old error
+    if (usernameInput.value.trim() === "") {
+      usernameError.textContent = "Username is required";
+      usernameError.style.display = "block";
+      return; // stop execution if invalid
+    }
 
     if (!token) {
       showMessage("You are not logged in.", "error");
