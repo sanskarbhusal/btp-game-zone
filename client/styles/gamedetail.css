@@ -160,9 +160,13 @@ li {
   box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
 }
 
+
+
 .similar-games h2 {
   font-size: 1.25rem;
-  margin-bottom: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  color: #333;
+  font-weight: 600;
 }
 
 .similar-game {
