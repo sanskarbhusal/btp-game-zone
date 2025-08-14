@@ -1,0 +1,32 @@
+# 1. Use lightweight Python image
+FROM python:3.11-slim
+
+# 2. working directory inside container
+WORKDIR /app
+
+# 3. Install system dependencies for some Python packages
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    libssl-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# 4. Copy requirements.txt and install dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# 5. Copy application code
+COPY . .
+
+# 6. Expose port for FastAPI
+EXPOSE 8000
+
+# 7. Run app using uvicorn
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+
+
+# Build the Docker image
+# docker build -t game-recommender-api .
+
+# Run the container
+# docker run -d -p 8000:8000 game-recommender-api
