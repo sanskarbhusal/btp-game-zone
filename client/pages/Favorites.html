@@ -20,18 +20,16 @@
   </head>
   <body>
     <!--nav section -->
-    <div class="navbar">
+     <div class="navbar">
       <div class="logo">
         <button class="btn btn-sidebar-collapse">
           <img src="../assets/icons/hamburger-icon.svg" alt="" />
         </button>
-        <a href="../index.html">
-          <img
-            src="../assets/images/bajra_logo.png"
-            alt="Bajra Logo"
-            id="sidebar-brand"
-          />
-        </a>
+        <img
+          src="../assets/images/bajra_logo.png"
+          alt="Bajra Logo"
+          id="sidebar-brand"
+        />
       </div>
       <div class="navbar-right">
         <div class="search-bar">
@@ -43,18 +41,26 @@
         <button id="login-button" class="login-button">Login</button>
         <div class="profile" id="profile-section">
           <img src="../assets/icons/Logo.svg" alt="Profile" id="profile-icon" />
+
           <div class="overlay" id="overlay">
             <div class="profile-info">
-              <img src="../assets/icons/Logo.svg" alt="Profile Picture" />
+              <img
+                src="../assets/icons/Logo.svg"
+                alt="Profile Picture"
+                id="profile-info-icon"
+              />
               <div class="details">
                 <div class="name" id="profile-name">John Doe</div>
                 <div class="email" id="profile-email">john.doe@example.com</div>
               </div>
             </div>
             <ul class="menu">
-              <li>
+              <li id="account-settings-page">
                 <img src="../assets/icons/Settings.svg" alt="" /> Account
                 Settings
+              </li>
+              <li id="sync-manifest">
+                <img src="../assets/icons/sync-icon.svg" alt="" /> Sync Manifest
               </li>
               <li id="signout-button">
                 <img src="../assets/icons/SignOut.svg" alt="" /> Sign Out
@@ -431,7 +437,7 @@
 
     <script src="../scripts/api/game/favoriteGamesLoder.js"></script>
     <script src="../scripts/api/game/sidebar.js"></script>
-    <script src="../scripts/api/game/navbar1.js"></script>
+    <script src="../scripts/api/game/navbar.js"></script>
     <script src="../scripts/api/game/search_game.js"></script>
   </body>
 </html>
