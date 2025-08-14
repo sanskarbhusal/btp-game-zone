@@ -4,6 +4,7 @@ function capitalizeWords(str) {
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
     .join(" ");
 }
+
 document.addEventListener("DOMContentLoaded", async () => {
   // Game Route
   const urlParams = new URLSearchParams(window.location.search);
@@ -35,6 +36,48 @@ document.addEventListener("DOMContentLoaded", async () => {
   const batchName = document.querySelector(".batch-name");
   const gameDescriptionContainer = document.querySelector(".game-description");
   const gameControl = document.querySelector(".game-controls");
+
+
+//Similar Games
+const similarGamesId = await getData(`${window.btp_config.BTP_AI_API_URL}/similar/${id}`);
+
+if (similarGamesId && similarGamesId.success) {
+  const similarIds = similarGamesId.similar_games;
+
+  const header = document.getElementById("similar-games-header");
+  gameBox.innerHTML = "";
+  gameBox.appendChild(header);
+
+  const similarGames = await Promise.all(
+    similarIds.map(simId => getData(`${window.btp_config.BTP_API_URL}/api/game/${simId}`))
+  );
+
+  similarGames.forEach(simGame => {
+    if (!simGame) return;
+
+    const gameCard = document.createElement("div");
+    gameCard.setAttribute("class", "similar-game");
+
+    const imageUrl = simGame.image_url
+      ? `${window.btp_config.BTP_API_URL}/${simGame.image_url}`
+      : "../assets/images/default_image.png";
+
+    gameCard.innerHTML = `
+      <img src="${imageUrl}" alt="${capitalizeWords(simGame.title)}" class="game-img" />
+      <div class="game-info">
+        <h3 style="font-weight: 500; ">${capitalizeWords(simGame.title)}</h3>
+        <p style="color: grey; font-size: 0.9em;">${capitalizeWords(simGame.developer_name)}</p>
+      </div>
+    `;
+
+    // redirect on click
+    gameCard.addEventListener("click", () => {
+      window.location.href = `../pages/gamedetails.html?id=${simGame.game_id}`;
+    });
+
+    gameBox.appendChild(gameCard);
+  });
+}
 
   if (gameDetails) {
     const gameIframe = document.querySelector(".head__container iframe");
@@ -101,40 +144,40 @@ document.addEventListener("DOMContentLoaded", async () => {
     gameControl.textContent = gameDetails.game_control;
   }
 
-  const similar_games_url = `${window.btp_config.BTP_API_URL}/api/game/suggested/${id}`;
+  // const similar_games_url = `${window.btp_config.BTP_API_URL}/api/game/suggested/${id}`;
 
-  const allgames = await getData(similar_games_url);
+  // const allgames = await getData(similar_games_url);
 
-  if (allgames) {
-    allgames.forEach((game) => {
-      const gameCard = document.createElement("div");
-      gameCard.setAttribute("class", "similar-game");
-      const imageUrl = game.image_url
-        ? `${window.btp_config.BTP_API_URL}/${game.image_url}`
-        : "../assets/images/default_image.png";
+  // if (allgames) {
+  //   allgames.forEach((game) => {
+  //     const gameCard = document.createElement("div");
+  //     gameCard.setAttribute("class", "similar-game");
+  //     const imageUrl = game.image_url
+  //       ? `${window.btp_config.BTP_API_URL}/${game.image_url}`
+  //       : "../assets/images/default_image.png";
 
-      gameCard.innerHTML = `
-        <img src="${imageUrl}" alt="${capitalizeWords(
-        game.title
-      )}" class="game-img" />
-        <div class="game-info">
-          <h3>${capitalizeWords(game.title)}</h3>
+  //     gameCard.innerHTML = `
+  //       <img src="${imageUrl}" alt="${capitalizeWords(
+  //       game.title
+  //     )}" class="game-img" />
+  //       <div class="game-info">
+  //         <h3>${capitalizeWords(game.title)}</h3>
         
-        </div>
-      `;
+  //       </div>
+  //     `;
 
-      // Add event listener to redirect when clicked
-      gameCard.addEventListener("click", () => {
-        window.location.href = `../pages/gamedetails.html?id=${game.game_id}`; // Redirect to game details page with game ID
-      });
+  //     Add event listener to redirect when clicked
+  //     gameCard.addEventListener("click", () => {
+  //       window.location.href = `../pages/gamedetails.html?id=${game.game_id}`; // Redirect to game details page with game ID
+  //     });
 
-      gameBox.appendChild(gameCard);
-    });
-  }
+  //     gameBox.appendChild(gameCard);
+  //   });
+  // }
 
   gameContainer.appendChild(gameBox);
 
-  // addButtonTooltips(gameDetails);
+  addButtonTooltips(gameDetails);
 });
 
 async function getData(url) {
@@ -299,44 +342,44 @@ const isLoggedIn = Boolean(
     localStorage.getItem("user-id")
 );
 
-if (isLoggedIn) {
-  const scoreContainer = document.createElement("div");
-  scoreContainer.className = "score-container";
-  scoreContainer.style.marginBottom = "1rem"; // Add spacing
-  scoreContainer.innerHTML = `
-    <h2>Score</h2>
-    <p id="user-score">Highest Score : 0</p>
-  `;
+// if (isLoggedIn) {
+//   const scoreContainer = document.createElement("div");
+//   scoreContainer.className = "score-container";
+//   scoreContainer.style.marginBottom = "1rem"; // Add spacing
+//   scoreContainer.innerHTML = `
+//     <h2>Score</h2>
+//     <p id="user-score">Highest Score : 0</p>
+//   `;
 
-  const sidebar = document.querySelector(".sidebar-similar");
-  const similarGamesSection = document.querySelector(".similar-games");
+//   const sidebar = document.querySelector(".sidebar-similar");
+//   const similarGamesSection = document.querySelector(".similar-games");
 
-  sidebar.insertBefore(scoreContainer, similarGamesSection);
+//   sidebar.insertBefore(scoreContainer, similarGamesSection);
 
-  // Fetch highest score from the server if applicable
-  const accessToken = localStorage.getItem("auth-token");
-  const urlParams = new URLSearchParams(window.location.search);
-  const gameId = urlParams.get("id");
+//   // Fetch highest score from the server if applicable
+//   const accessToken = localStorage.getItem("auth-token");
+//   const urlParams = new URLSearchParams(window.location.search);
+//   const gameId = urlParams.get("id");
 
-  if (gameId) {
-    fetch(`${window.btp_config.BTP_API_URL}/api/game-score/highest/${gameId}`, {
-      headers: {
-        "auth-token": accessToken,
-      },
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch highest score");
-        return res.json();
-      })
-      .then((data) => {
-        const highestScore = data?.highest_score || 0;
-        const scoreDisplay = document.getElementById("user-score");
-        if (scoreDisplay) {
-          scoreDisplay.textContent = `Highest Score : ${highestScore}`;
-        }
-      })
-      .catch((error) => {
-        console.error("Error fetching highest score:", error);
-      });
-  }
-}
+//   if (gameId) {
+//     fetch(`${window.btp_config.BTP_API_URL}/api/game-score/highest/${gameId}`, {
+//       headers: {
+//         "auth-token": accessToken,
+//       },
+//     })
+//       .then((res) => {
+//         if (!res.ok) throw new Error("Failed to fetch highest score");
+//         return res.json();
+//       })
+//       .then((data) => {
+//         const highestScore = data?.highest_score || 0;
+//         const scoreDisplay = document.getElementById("user-score");
+//         if (scoreDisplay) {
+//           scoreDisplay.textContent = `Highest Score : ${highestScore}`;
+//         }
+//       })
+//       .catch((error) => {
+//         console.error("Error fetching highest score:", error);
+//       });
+//   }
+// }

@@ -14,6 +14,21 @@ const getAllGames = async (req, res) => {
   }
 };
 
+export const getGamesByIds = async (req, res, next) => {
+  try {
+    const { ids } = req.body;
+
+    if (!ids || !Array.isArray(ids) || ids.length === 0) {
+      return res.status(400).json({ message: "Game IDs are required" });
+    }
+
+    const games = await gameService.getMultipleGames(ids);
+    return res.status(200).json(games);
+  } catch (error) {
+    next(error);
+  }
+};
+
 const setFavoriteGame = async (req, res) => {
   const { id: gameId } = req.params;
   const userId = req.userId;
@@ -115,16 +130,19 @@ const setLastPlayedGame = async (req, res) => {
   const { id: gameId } = req.params;
   const userId = req.userId;
 
-  try{
-    const gameCheck = await pool.query("SELECT 1 FROM games WHERE id = $1", [gameId]);
-    if(gameCheck.rowCount === 0) {
+  try {
+    const gameCheck = await pool.query("SELECT 1 FROM games WHERE id = $1", [
+      gameId,
+    ]);
+    if (gameCheck.rowCount === 0) {
       return res.status(404).json({ message: "Game not found" });
     }
 
-     // Check if game entry exists in favorites table
+    // Check if game entry exists in favorites table
     const favCheck = await pool.query(
       "SELECT 1 FROM favorites WHERE game_id = $1 AND user_id = $2",
-      [gameId, userId]);
+      [gameId, userId]
+    );
 
     if (favCheck.rowCount === 0) {
       await pool.query(
@@ -132,7 +150,7 @@ const setLastPlayedGame = async (req, res) => {
          VALUES ($1, $2, CURRENT_TIMESTAMP)`,
         [gameId, userId]
       );
-    }else{
+    } else {
       await pool.query(
         `UPDATE favorites
          SET last_played = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP
@@ -142,11 +160,11 @@ const setLastPlayedGame = async (req, res) => {
     }
 
     res.status(200).json({ message: "Last played time updated." });
-  }catch (error) {
+  } catch (error) {
     console.error("Error checking game existence:", error);
     return res.status(500).json({ message: "Internal server error" });
   }
-}
+};
 
 const getRecentlyPlayedGames = async (req, res) => {
   const userId = req.userId;
