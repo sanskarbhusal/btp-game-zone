@@ -11,12 +11,14 @@ import {
   setLastPlayedGame,
   setStreak,
   getGamesByIds,
+  setGameCount,
 } from "../controllers/game.controller.js";
 import verifyToken from "../middlewares/verifyToken.js";
 
 const router = Router();
 
 router.get("/", getAllGames);
+router.put("/setcount/:id", setGameCount);
 router.post("/batch", verifyToken, getGamesByIds);
 router.get("/recently-played", verifyToken, getRecentlyPlayedGames);
 router.get("/:id", getGameById);

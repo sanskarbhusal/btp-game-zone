@@ -2,7 +2,7 @@ import gameService from "../services/game.service.js";
 import { ErrorHandler } from "../helpers/error.js";
 import { Worker } from "worker_threads";
 import pool from "../config/db.js";
-import { saveStreak } from "../queries/game.db.js";
+import { saveStreak , incrementPlayCount} from "../queries/game.db.js";
 
 const getAllGames = async (req, res) => {
   const { category, sort } = req.query;
@@ -246,6 +246,24 @@ const setStreak = async (req, res) => {
   }
 };
 
+const setGameCount = async(req, res) => {
+  try{
+    const id = req.params.id;
+    const setPlayCount = incrementPlayCount(id);
+    if(setPlayCount){
+      res.status(200).json({
+        success: true,
+        message: "Count updated successfully."
+      })
+    }
+  }catch{
+    res.status(500).json({
+      success: false,
+      error: "Internal server error",
+    });
+  }
+}
+
 export {
   getAllGames,
   getGameById,
@@ -257,4 +275,5 @@ export {
   setLastPlayedGame,
   getRecentlyPlayedGames,
   setStreak,
+  setGameCount,
 };
