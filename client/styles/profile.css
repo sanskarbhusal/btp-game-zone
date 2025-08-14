@@ -445,3 +445,12 @@ h2 {
     bottom: -95% !important;
   }
 }
+@media screen and (max-width: 510px) {
+  .profile-container {
+    bottom: -115% !important;
+  }
+  .profile-pic {
+    width: 70px;
+    height: 70px;
+  }
+}
