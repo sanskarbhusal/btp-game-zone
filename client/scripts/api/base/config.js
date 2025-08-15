@@ -1,7 +1,7 @@
 (function () {
   const btp_config = {
     BTP_API_URL: "http://192.168.88.52:9000",
-    FRONT_END_URL: "http://192.168.88.52:5500",
+    FRONT_END_URL: "http://192.168.88.52:8080",
     BTP_AI_API_URL: "http://192.168.88.52:8000",
     REDIRECT_URL_OAUTH: "http://localhost:9000/auth/google/callback",
     CLIENT_ID:
