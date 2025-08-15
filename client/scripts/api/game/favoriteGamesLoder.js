@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
       games.forEach(game => {
         const gameCard = document.createElement("div");
         gameCard.className = "game1";
-        gameCard.style.backgroundImage = `url('../../server/${game.image_url}')`;
+        gameCard.style.backgroundImage = `url('${window.btp_config.BTP_API_URL}/${game.image_url}')`;
 
         gameCard.innerHTML = `
             <h3>${game.title}</h3>
@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         container.appendChild(gameCard);
         gameCard.addEventListener("click", () => {
-          window.location.href = `${window.btp_config.FRONT_END_URL}/client/pages/gamedetails.html?id=${game.id}`;
+          window.location.href = `${window.btp_config.FRONT_END_URL}/pages/gamedetails.html?id=${game.id}`;
         });
       });
     })

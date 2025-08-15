@@ -290,7 +290,7 @@ function selectGame(gameId) {
     hideDropdown();
 
     const baseUrl = window.btp_config?.FRONT_END_URL || "";
-    const gameDetailsUrl = `${baseUrl}/client/pages/gamedetails.html?id=${game.id}`;
+    const gameDetailsUrl = `${baseUrl}/pages/gamedetails.html?id=${game.id}`;
 
     window.location.href = gameDetailsUrl;
 
@@ -527,7 +527,7 @@ function setupEventListeners() {
 // Utility function to get game URL
 function getGameUrl(gameId) {
   const baseUrl = window.btp_config?.FRONT_END_URL || "";
-  return `${baseUrl}/client/pages/gamedetails.html?id=${gameId}`;
+  return `${baseUrl}/pages/gamedetails.html?id=${gameId}`;
 }
 
 // Utility function to get game image URL
