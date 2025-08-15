@@ -20,16 +20,6 @@ async function checkPasswordStatus() {
         },
       }
     );
-    async function checkPasswordStatus() {
-      try {
-        const res = await fetch(
-          `${window.btp_config.BTP_API_URL}/api/user/pwdstatus`,
-          {
-            headers: {
-              "auth-token": localStorage.getItem("auth-token"),
-            },
-          }
-        );
 
         const data = await res.json();
         hasPassword = data.hasPassword;
@@ -49,26 +39,6 @@ async function checkPasswordStatus() {
         console.error("failed to fetch password status:", err);
       }
     }
-    if (!hasPassword) {
-      currentPasswordGroup.style.display = "none";
-      formTitle.textContent = "Set Password";
-      submitButton.textContent = "Set Password";
-    }
-  } catch (err) {
-    console.error("failed to fetch password status:", err);
-  }
-}
-
-window.initPasswordForm = function () {
-  cleanup();
-  hasPassword = true;
-  checkPasswordStatus();
-
-  const form = document.getElementById("passwordForm");
-  if (form) {
-    form.addEventListener("submit", handleFormSubmit);
-  }
-};
 
 window.initPasswordForm = function () {
   cleanup();
@@ -85,14 +55,9 @@ window.initPasswordForm = function () {
 window.cleanupPasswordForm = function () {
   cleanup();
 };
-window.cleanupPasswordForm = function () {
-  cleanup();
-};
 
-// form.addEventListener("submit", async(e)=>{
+
 async function handleFormSubmit(e) {
-  e.preventDefault();
-  clearErrors();
   e.preventDefault();
   clearErrors();
 
@@ -102,10 +67,6 @@ async function handleFormSubmit(e) {
 
   let hasError = false;
 
-  if (hasPassword && !oldpwd) {
-    setError("currentPassword_error", "Current password is required");
-    hasError = true;
-  }
   if (hasPassword && !oldpwd) {
     setError("currentPassword_error", "Current password is required");
     hasError = true;
