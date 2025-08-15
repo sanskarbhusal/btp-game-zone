@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         container.appendChild(gameCard);
         gameCard.addEventListener("click", () => {
-          window.location.href = `http://127.0.0.1:5500/client/pages/gamedetails.html?id=${game.id}`;
+          window.location.href = `${window.btp_config.FRONT_END_URL}/client/pages/gamedetails.html?id=${game.id}`;
         });
       });
     })
