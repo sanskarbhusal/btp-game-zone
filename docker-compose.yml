@@ -29,12 +29,12 @@ services:
     environment:
       POSTGRES_HOST: db
 
-  recommender:
-    container_name: game-zone-recommender
+  ai:
+    container_name: game-zone-ai
     build:
-      context: ./recommender
+      context: ./ai
       dockerfile: Dockerfile
-    image: game-zone-recommender
+    image: game-zone-ai
     restart: always
     ports:
       - "8000:8000"
