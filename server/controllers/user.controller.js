@@ -79,7 +79,6 @@ const updatePassword = async (req, res, next) => {
 
     return res.status(200).json({ message: "Password updated successfully" });
   } catch (err) {
-    console.error("Update password error:", err);
     return next(new ErrorHandler(500, "Failed to update password"));
   }
 };
@@ -89,17 +88,13 @@ const getPasswordStatus = async (req, res, next) => {
   try {
     const userId = req.userId;
     const result = await userService.checkPasswordExists(userId);
-    console.log("Password check result:", result);
 
     if (!result) {
       return res.status(404).json({ message: "User not found." });
     }
 
-    console.log("Has password:", result.hasPassword);
-
     return res.status(200).json({ hasPassword: result.hasPassword });
   } catch (error) {
-    console.log("Get password status error: ", error);
     return next(new ErrorHandler(500, "Failed to retrieve password status"));
   }
 };
@@ -109,7 +104,6 @@ const setPassword = async (req, res, next) => {
   try {
     const userId = req.userId;
     const { newpwd } = req.body;
-    console.log(newpwd);
 
     if (!newpwd) {
       return next(new ErrorHandler(400, "New password is required"));
@@ -135,7 +129,6 @@ const setPassword = async (req, res, next) => {
 
     return res.status(200).json({ message: "Password set successfully" });
   } catch (error) {
-    console.error("Set password error:", error);
     return next(new ErrorHandler(500, "Failed to set password"));
   }
 };
@@ -156,7 +149,6 @@ const fetchUser = async (req, res) => {
       return res.status(404).json({ message: "User not found." });
     }
   } catch (error) {
-    console.error("Error fetching user:", error);
     return res.status(500).json({ message: "Internal server error." });
   }
 };
@@ -177,7 +169,6 @@ const deleteUser = async (req, res) => {
       });
     }
   } catch (error) {
-    console.error("Error deleting user:", error);
     return res.status(500).json({
       message: "An unexpected error occurred while deleting the user.",
     });
@@ -204,7 +195,6 @@ const getProfileController = async (req, res) => {
       data: profileData.data,
     });
   } catch (error) {
-    console.error("Error in profile controller:", error);
     res.status(500).json({
       success: false,
       error: "Internal server error",
