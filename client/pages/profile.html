@@ -517,6 +517,11 @@
       </div>
     </footer>
 
+     <script>
+      if (!localStorage.getItem("auth-token")) {
+        window.location.href = "login.html";
+      }
+    </script>
     <script src="../scripts/api/game/gamedetails.js"></script>
     <script src="../scripts/api/game/profile.js"></script>
     <script src="../scripts/api/game/sidebar.js"></script>
