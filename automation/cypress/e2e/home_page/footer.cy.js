@@ -1,6 +1,6 @@
 describe("Footer Component Tests", () => {
   beforeEach(() => {
-    cy.visit("/index.html");
+    cy.visit("/client/index.html");
   });
 
   it("should display the footer with all main sections", () => {

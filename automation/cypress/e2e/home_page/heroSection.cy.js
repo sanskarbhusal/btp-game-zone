@@ -6,7 +6,7 @@ describe("Hero Slider Component", () => {
     );
   });
   beforeEach(() => {
-    cy.visit(`/index.html`);
+    cy.visit(`/client/index.html`);
   });
 
   describe("Initialization", () => {
