@@ -1,0 +1,25 @@
+{
+    "id": 34,
+    "title": "Space Invaders",
+    "slug": "space-invaders",
+    "releaseDate": "2025-11-30",
+    "description": "This is single player space shooting game. Player have to shoot enemy wave. You will be in space. The game has sound effects for shoot and blast.",
+    "gameControl": "Use right and left arrow to move the space-ship and press space to shoot.",
+    "url": "https://j-25-11.pages.bajratechnologies.com/J-25-11-QA/sanskar-bhusal/space-invader/",
+    "developer": "Sanskar Bhusal",
+    "batchName": "Bajra Sapiens",
+    "stackName": "QA",
+    "tags": [
+        "Shooter",
+        "Arcade",
+        "Arcadeshooter",
+        "shooter",
+        "space",
+        "space-shooter"
+    ],
+    "categories": [
+        "Shooter",
+        "Arcade"
+    ],
+    "thumbnail": "games/bajrasapiens_space_invaders/thumbnail.png"
+}
