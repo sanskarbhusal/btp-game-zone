@@ -1,0 +1,15 @@
+{
+  "id": 33,
+  "title": "Bug On The Wire",
+  "slug": "bug-on-the-wire",
+  "releaseDate": "2025-12-15",
+  "description": "A fast-paced JavaScript arcade game where players guide a bug along electrified wires, dodging oncoming birds to survive as long as possible and score high.",
+  "gameControl": "UP DOWN FOR BUG MOVEMENT LEFT RIGHT FOR FAST AND SLOW SPEED",
+  "url": "https://game-assignment-482336.pages.bajratechnologies.com/",
+  "developer": "Salan Katuwal",
+  "batchName": "Bajra Sapiens",
+  "stackName": "Python",
+  "tags": ["Single Player", "Avoid", "BUG", "COLLIDE", "TIMING", "2D"],
+  "categories": ["Arcade", "Survival", "Obstacle", "AvoidanceTiming"],
+  "thumbnail": "games/bajrasapiens_bug_on_the_wire/thumbnail_bug.png"
+}
