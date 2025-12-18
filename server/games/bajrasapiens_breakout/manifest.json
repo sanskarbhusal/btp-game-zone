@@ -1,0 +1,15 @@
+{
+  "id":35 ,
+  "title": "Breakout",
+  "slug": "bajrasapiens-breakout",
+  "releaseDate": "2025-12-18",
+  "description": "Breakout is a classic 2D arcade game where players control a paddle to bounce a ball and break blocks.",
+  "gameControl": "Press A or ← Arrow to move left   |   Press D or → Arrow to move right",
+  "url": "https://breakout-game-assignment-66fdd5.pages.bajratechnologies.com/",
+  "developer": "Santosh Bastola",
+  "batchName": "Bajra Sapiens",
+  "stackName": "QA",
+  "tags": ["arcade", "2d", "retro", "Single Player", "Endless"],
+  "categories": ["Adventure", "Arcade"],
+  "thumbnail": "games/bajrasapiens_breakout/bajrasapiens_breakout.png"
+}
