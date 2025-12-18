@@ -1,0 +1,14 @@
+{
+ "id": 32, 
+ "title": "Bubble Shooter",
+ "slug": "bajrasapiens-bubble-shooter", 
+ "releaseDate":"2025-12-18",
+ "description": "Bubble shooter is an game on which the user has to pop the bubbles on the screen , aimed by the cannon placed at the center , if the level of bubble crosses the red marker line the game ends, the space bar is used to shoot the ball whereas left right arrow key is used to handle the cannon target movement.",
+ "url":"http://game-assignment-d95745.pages.bajratechnologies.com/",
+ "gameControl": "user space-bar to shoot bubble and left, right arrow key to aim.",
+ "developer": "Gaurav Basnet",
+ "batchName": "Bajra Sapiens",
+ "stackName": "Python",
+ "tags": ["Single Player" , "2d"],
+ "categories": ["Puzzle", "Match-3"],
+ "thumbnail": "games/bajrasapiens_bubble_shooter/bajrasapiens_bubble_shooter.png"}
