@@ -1,0 +1,27 @@
+{
+  "id": 29,
+  "title": "Tetris Game",
+  "slug": "tetris-game-sapiens",
+  "releaseDate": "2025-12-01",
+  "description": "Tetris is a geometric puzzle game where players arrange falling four-block shapes (Tetriminos) to form and clear complete horizontal lines. The game's challenge lies in its escalating speed and the need for rapid spatial planning to prevent the stack from reaching the top of the screen.",
+  "gameControl": "Use arrow up left and right for shape rotation, arrow down for pulling the shape in pace",
+  "url": "https://tetris-749d8e.pages.bajratechnologies.com/",
+  "developer": "Anshal Thapa",
+  "batchName": "Bajra-Sapiens",
+  "stackName": "Ruby On Rails",
+  "tags": [
+    "tetris",
+    "puzzle-game",
+    "javascript",
+    "web-game",
+    "css",
+    "keyboard-controls",
+    "retro-game",
+    "classic-game",
+    "falling-blocks",
+    "2d-game"
+  ],
+
+  "categories": ["Puzzle", "Building-blocks", "2D"],
+  "thumbnail": "games/bajrasapiens_tetris/bajrasapiens_tetris.png"
+}
