@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
   fetch(`${window.btp_config.BTP_API_URL}/api/game`)
     .then((response) => response.json())
     .then((data) => {
-      const newGames = data.filter((game) => game.batch_name === "Bajra-Bali");
+      const newGames = data.filter((game) => game.batch_name === "Bajra Sapiens");
 
       newGames.forEach((game) => {
         const imageUrl = game.image_url
