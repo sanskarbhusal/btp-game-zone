@@ -572,17 +572,22 @@
           }
         }
 
+        const colors = gameNames.map((_, index) => {
+          const hue = (index * 360 / gameNames.length) % 360;
+          return `hsl(${hue}, 70%, 60%)`;
+        });
+
         const ctx = document.getElementById('playCountChart').getContext('2d');
         new Chart(ctx, {
-          type: 'bar',
+          type: 'pie',
           data: {
             labels: gameNames,
             datasets: [{
               label: 'Play Count',
               data: playCounts,
-              backgroundColor: '#3b82f6',
-              borderColor: '#2563eb',
-              borderWidth: 1
+              backgroundColor: colors,
+              borderColor: '#ffffff',
+              borderWidth: 2
             }]
           },
           options: {
@@ -590,15 +595,8 @@
             maintainAspectRatio: false,
             plugins: {
               legend: {
-                display: false
-              }
-            },
-            scales: {
-              y: {
-                beginAtZero: true,
-                ticks: {
-                  precision: 0
-                }
+                display: true,
+                position: 'right'
               }
             }
           }
@@ -647,7 +645,7 @@
       }
     }
 
-    // Chart 3: Donut Chart - Game Recency Breakdown
+    // Chart 3: Horizontal Bar Chart - Game Recency Breakdown
     async function createRecencyChart() {
       try {
         const data = await fetchWithAuth(`${API_BASE}/game/recently-played`);
@@ -674,10 +672,11 @@
 
         const ctx = document.getElementById('recencyChart').getContext('2d');
         new Chart(ctx, {
-          type: 'doughnut',
+          type: 'bar',
           data: {
             labels: ['Active Today', 'Recently Active (Last 7 Days)', 'Inactive (>7 Days)'],
             datasets: [{
+              label: 'Number of Games',
               data: [activeToday, recentlyActive, inactive],
               backgroundColor: ['#8b5cf6', '#06b6d4', '#f59e0b'],
               borderColor: ['#7c3aed', '#0891b2', '#d97706'],
@@ -685,11 +684,20 @@
             }]
           },
           options: {
+            indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
               legend: {
-                position: 'bottom'
+                display: false
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                ticks: {
+                  stepSize: 1
+                }
               }
             }
           }
