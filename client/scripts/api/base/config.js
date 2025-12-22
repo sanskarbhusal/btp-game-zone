@@ -1,5 +1,5 @@
 (function () {
-  hostName = window.location.hostname
+  const hostName = window.location.hostname
   const btp_config = {
     BTP_API_URL: `http://${hostName}:9000`,
     FRONT_END_URL: `http://${hostName}:8080`,
