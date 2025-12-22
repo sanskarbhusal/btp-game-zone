@@ -36,12 +36,21 @@ async function createPlayCountChart() {
 
         const gameNames = [];
         const playCounts = [];
+        const batchCounts = {};
 
         for (const game of games) {
             try {
                 const data = await fetchWithAuth(`${API_BASE}/game/${game.id}`);
-                gameNames.push(game.title || `Game ${game.id}`);
-                playCounts.push(data.play_count || 0);
+                if (data.play_count > 0) {
+                    gameNames.push(game.title);
+                    playCounts.push(data.play_count);
+                    const batchNames = data.batch_name;
+
+                    if (!batchCounts[batchNames]) {
+                        batchCounts[batchNames] = 0;
+                    }
+                    batchCounts[batchNames] += data.play_count;
+                }
             } catch (err) {
                 console.error(`Error fetching game ${game.id}:`, err);
                 gameNames.push(game.title || `Game ${game.id}`);
@@ -71,37 +80,29 @@ async function createPlayCountChart() {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: {
-                        display: true,
-                        position: 'right'
-                    }
+                    legend: { display: true, position: 'right' }
                 }
             }
         });
-    } catch (error) {
-        document.getElementById('playCountError').innerHTML =
-            `<div class="error">Error loading play count data: ${error.message}</div>`;
-    }
-}
 
-// Chart 2: Donut Chart - Favourite vs Non-Favourite
-async function createFavouriteChart() {
-    try {
-        const games = await fetchAllGames();
-        const totalGames = games.length;
+        // char2: total game played based on batch name
+        const batchName = Object.keys(batchCounts);
+        const batchValues = Object.values(batchCounts);
 
-        const data = await fetchWithAuth(`${API_BASE}/game/favorite/${userId}`);
-        const favouriteCount = data.length || 0;
-        const nonFavouriteCount = totalGames - favouriteCount;
+        const colors1 = batchName.map((_, index) => {
+            const hue = (index * 360 / batchName.length) % 360;
+            return `hsl(${hue}, 70%, 60%)`;
+        });
 
-        const ctx = document.getElementById('favouriteChart').getContext('2d');
-        new Chart(ctx, {
+
+        const ctx1 = document.getElementById('favouriteChart').getContext('2d');
+        new Chart(ctx1, {
             type: 'doughnut',
             data: {
-                labels: ['Favourite Games', 'Non-Favourite Games'],
+                labels: batchName,
                 datasets: [{
-                    data: [favouriteCount, nonFavouriteCount],
-                    backgroundColor: ['#10b981', '#e5e7eb'],
+                    data: batchValues,
+                    backgroundColor: colors1,
                     borderColor: ['#059669', '#d1d5db'],
                     borderWidth: 1
                 }]
@@ -110,15 +111,13 @@ async function createFavouriteChart() {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: {
-                        position: 'bottom'
-                    }
+                    legend: { position: 'bottom' }
                 }
             }
         });
     } catch (error) {
-        document.getElementById('favouriteError').innerHTML =
-            `<div class="error">Error loading favourite data: ${error.message}</div>`;
+        document.getElementById('playCountError').innerHTML =
+            `<div class="error">Error loading play count data: ${error.message}</div>`;
     }
 }
 
@@ -142,16 +141,14 @@ async function createRecencyChart() {
                 activeToday++;
             } else if (lastPlayed >= sevenDaysAgo) {
                 recentlyActive++;
-            } else {
-                inactive++;
-            }
+            } else { inactive++; }
         });
 
         const ctx = document.getElementById('recencyChart').getContext('2d');
         new Chart(ctx, {
             type: 'bar',
             data: {
-                labels: ['Active Today', 'Recently Active (Last 7 Days)', 'Inactive (>7 Days)'],
+                labels: ['Game played Today', 'Game Played in (Last 7 Days)', 'Game Played in (>7 Days)'],
                 datasets: [{
                     label: 'Number of Games',
                     data: [activeToday, recentlyActive, inactive],
@@ -165,16 +162,12 @@ async function createRecencyChart() {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: {
-                        display: false
-                    }
+                    legend: { display: false }
                 },
                 scales: {
                     x: {
                         beginAtZero: true,
-                        ticks: {
-                            stepSize: 1
-                        }
+                        ticks: { stepSize: 1 }
                     }
                 }
             }
@@ -185,12 +178,124 @@ async function createRecencyChart() {
     }
 }
 
+async function createWeeklyGameplayChart() {
+    try {
+        const data = await fetchWithAuth(`${API_BASE}/game/recently-played`);
+
+        // Get current date
+        const now = new Date();
+
+        // Calculate start of current week (Sunday 00:00:00)
+        const currentDay = now.getDay(); // 0 = Sunday, 1 = Monday, etc.
+        const startOfWeek = new Date(now);
+        startOfWeek.setDate(now.getDate() - currentDay);
+        startOfWeek.setHours(0, 0, 0, 0);
+
+        // Calculate end of current week (next Sunday 00:00:00)
+        const endOfWeek = new Date(startOfWeek);
+        endOfWeek.setDate(startOfWeek.getDate() + 7);
+
+        // Initialize count for each day of the week
+        const dayCounts = {
+            0: 0, // Sunday
+            1: 0, // Monday
+            2: 0, // Tuesday
+            3: 0, // Wednesday
+            4: 0, // Thursday
+            5: 0, // Friday
+            6: 0  // Saturday
+        };
+
+        // Filter and group games by day of week for current week only
+        data.forEach(game => {
+            const lastPlayed = new Date(game.last_played);
+
+            // Only include if played within current week
+            if (lastPlayed >= startOfWeek && lastPlayed < endOfWeek) {
+                const dayOfWeek = lastPlayed.getDay();
+                dayCounts[dayOfWeek]++;
+            }
+        });
+
+        // Prepare data for chart
+        const dayLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const dayData = [
+            dayCounts[0],
+            dayCounts[1],
+            dayCounts[2],
+            dayCounts[3],
+            dayCounts[4],
+            dayCounts[5],
+            dayCounts[6]
+        ];
+
+        const ctx = document.getElementById('weeklyChart').getContext('2d');
+        const responsiveConfig = {
+            responsive: true,
+            maintainAspectRatio: false,
+            resizeDelay: 200
+        };
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: dayLabels,
+                datasets: [{
+                    label: 'Games Played',
+                    data: dayData,
+                    backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                    borderColor: '#3b82f6',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#3b82f6',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    pointHoverRadius: 6
+                }]
+            },
+            options: {
+                ...responsiveConfig,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function (context) {
+                                const dayIndex = context[0].dataIndex;
+                                const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+                                return dayNames[dayIndex];
+                            },
+                            label: function (context) { return `Games Played: ${context.parsed.y}`; } }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 5, font: { size: 11 } },
+                        title: { display: true, text: 'Number of Games Played', font: { size: 12 } }
+                    },
+                    x: {
+                        ticks: { font: { size: 11 } },
+                        title: { display: true, text: 'Day of Week', font: {size: 12} }
+                    }
+                }
+            }
+        });
+    } catch (error) {
+        document.getElementById('weeklyError').innerHTML =
+            `<div class="error">Error loading weekly gameplay data: ${error.message}</div>`;
+    }
+}
+
 // Initialize all charts
 async function initDashboard() {
     await Promise.all([
         createPlayCountChart(),
-        createFavouriteChart(),
-        createRecencyChart()
+        createRecencyChart(),
+        createWeeklyGameplayChart()
     ]);
 }
 
