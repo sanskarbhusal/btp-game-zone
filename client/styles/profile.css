@@ -213,8 +213,9 @@ button .icon {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1rem;
-  h2{
+  p{
     font-weight: bolder;
+    font-size: 2rem;
   }
   
 }
@@ -227,27 +228,28 @@ button .icon {
 
   button{
     padding: 0.5rem 1rem;
-    border: none;
-    background-color: #f0f0f0;
+    border: #D4D4D4 solid 1px;
     cursor: pointer;
     font-size: 1rem;
     border-radius: 4px;
   }
 
   button.active {
-    background-color: #be263b;
-    color: white;
+    background-color: #FCEEF0;
+    color: #BE263B;
   }
 
   button:hover {
-    background-color: #be263b;
-    color: white;
+    background-color: #FCEEF0;
+    color: #BE263B;
   }
 }
 
 .milestone-overlay-container{
     padding-inline: 2rem;
     padding-block-start: 1rem;
+    padding-block-end: 0.5rem;
+
 
 }
 
