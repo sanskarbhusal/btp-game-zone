@@ -4,6 +4,7 @@ const profileIcon = document.getElementById("profile-icon");
 const overlay = document.getElementById("overlay");
 const signOutButton = document.getElementById("signout-button");
 const accountSettings = document.getElementById("account-settings-page");
+const analyticsPage = document.getElementById("analytics-page");
 
 const profileName = document.getElementById("profile-name");
 const profileEmail = document.getElementById("profile-email");
@@ -52,6 +53,10 @@ window.addEventListener("click", (e) => {
 
 accountSettings.addEventListener("click", () => {
   window.location.href = `${basePath}account.html`;
+});
+
+analyticsPage.addEventListener("click", () => {
+  window.location.href = `${basePath}analytics.html`;
 });
 
 signOutButton.addEventListener("click", () => {
