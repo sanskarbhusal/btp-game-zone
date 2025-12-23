@@ -11,3 +11,5 @@
 
   window.btp_config = btp_config;
 })();
+
+// For staging change the ports as required (normally, +1)
