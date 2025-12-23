@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:9000/api';
+const API_BASE = `${window.btp_config.BTP_API_URL}/api`;
 const AUTH_TOKEN = localStorage.getItem('auth-token');
 const userId = localStorage.getItem("user-id");
 
