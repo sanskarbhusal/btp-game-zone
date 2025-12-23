@@ -37,6 +37,7 @@ async function createPlayCountChart() {
         const gameNames = [];
         const playCounts = [];
         const batchCounts = {};
+        const stackCounts = {};
 
         for (const game of games) {
             try {
@@ -45,11 +46,19 @@ async function createPlayCountChart() {
                     gameNames.push(game.title);
                     playCounts.push(data.play_count);
                     const batchNames = data.batch_name;
+                    const stackName = data.stack_name;
 
+                    // group play count based on batch
                     if (!batchCounts[batchNames]) {
                         batchCounts[batchNames] = 0;
                     }
                     batchCounts[batchNames] += data.play_count;
+
+                    // group play_count based on stack_name
+                    if (!stackCounts[stackName]){
+                        stackCounts[stackName] = 0;
+                    }
+                    stackCounts[stackName] += data.play_count;
                 }
             } catch (err) {
                 console.error(`Error fetching game ${game.id}:`, err);
@@ -85,7 +94,7 @@ async function createPlayCountChart() {
             }
         });
 
-        // char2: total game played based on batch name
+        // chart2: total game played based on batch name
         const batchName = Object.keys(batchCounts);
         const batchValues = Object.values(batchCounts);
 
@@ -103,6 +112,38 @@ async function createPlayCountChart() {
                 datasets: [{
                     data: batchValues,
                     backgroundColor: colors1,
+                    borderColor: ['#059669', '#d1d5db'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+
+        // char2: total game played based on stack
+        const stackNames = Object.keys(stackCounts);
+        const stackValues = Object.values(stackCounts);
+
+        const colors2 = stackNames.map((_, index) => {
+            const hue = (index * 360 / stackNames.length) % 360;
+            return `hsl(${hue}, 70%, 60%)`;
+        });
+
+
+        const ctx2 = document.getElementById('stackChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: stackNames,
+                datasets: [{
+                    data: stackValues,
+                    backgroundColor: colors2,
                     borderColor: ['#059669', '#d1d5db'],
                     borderWidth: 1
                 }]
