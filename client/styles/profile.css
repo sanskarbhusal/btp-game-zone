@@ -88,11 +88,172 @@ button .icon {
   padding-right: 11%;
 }
 
-.game-collection {
+.main-content {
+  display: flex;
+  flex-direction: column;
   flex: 0 0 70%;
+  /* height: auto; */
+  background-color: red;
+  gap: 44px;
+  border-radius: 1%;
+}
+
+.milestone-container{
+  padding: 0.5rem;
+  /* width: 100%; */
+  gap: 1.5rem;
+  display: flex;
+  flex-direction: column;
+
+}
+
+.milestone-card{
+  padding: 8px;
+  display: flex;
+  flex-direction: row ;
+  justify-content: space-between;
+  align-items: center;
+  height: 6rem;
+}
+
+.milestone{
+  display: flex;
+  flex-direction: column;
+  min-width: 30%;
+  gap: 1rem;
+  
+}
+
+.milestone p {
+  font-size: 1.1rem;
+  font-weight: bolder;
+  
+}
+
+.milestone-star-rating{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 20%;
+}
+
+.milestone-progress{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 50%;
+}
+.milestone-progress-bar {
+  width: 80%;
+  height: 20px;
+  background-color: #E9E9E9;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.milestone-progress-bar .milestone-current-progress-bar{
+    height: 100%;
+    background-color: #676767; 
+    width: 40%; 
+    border-radius: 8px;
+  }
+
+.game-collection {
+  /* display: flex; */
+  width: 100%;
   height: auto;
   background-color: #ffffffb2;
   border-radius: 1%;
+}
+
+#view-all-button {
+  text-decoration: underline;
+  /* background-color: #be263b; */
+  cursor: pointer;
+  color: #be263b;
+  align-self: end;
+}
+
+.milestone-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.milestone-modal-content {
+  background-color: white;
+  border-radius: 8px;
+  width: 70%;
+  /* max-width:  */
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+
+.milestone-overlay.active {
+  display: flex;
+  .milestone{
+    text-align: left;
+  }
+}
+
+.milestone-title {
+  display: flex;
+  padding-inline: 2rem;
+  padding-block-start: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  h2{
+    font-weight: bolder;
+  }
+  
+}
+
+.milestone-tab-buttons {
+  display: flex;
+  justify-content: start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  button{
+    padding: 0.5rem 1rem;
+    border: none;
+    background-color: #f0f0f0;
+    cursor: pointer;
+    font-size: 1rem;
+    border-radius: 4px;
+  }
+
+  button.active {
+    background-color: #be263b;
+    color: white;
+  }
+
+  button:hover {
+    background-color: #be263b;
+    color: white;
+  }
+}
+
+.milestone-overlay-container{
+    padding-inline: 2rem;
+    padding-block-start: 1rem;
+
+}
+
+.sub-content {
+  flex: 1;
+  min-width: 220px;
 }
 
 .your-stats {
