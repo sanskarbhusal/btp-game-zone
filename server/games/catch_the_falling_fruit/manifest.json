@@ -5,7 +5,7 @@
   "releaseDate": "2025-05-01",
   "description": "The goal is to move the basket left and right to catch as many fruits as possible before they hit the ground Each fruit you catch gives you points If you miss point will be deducted There are bombs that you need to avoid Catching any bomb will also deduct your point",
   "gameControl": "Use the Arrow Left or Arrow Right keys to move the basket in left or right direction Alternatively you can also use A and D to move the basket",
-  "url": "http://catch-the-falling-fruit-316d3a.pages.bajratechnologies.com/",
+  "url": "https://catch-the-falling-fruit-316d3a.pages.bajratechnologies.com/",
   "developer": "Binamra Khadka",
   "batchName": "Neptune",
   "stackName": "Ruby on Rails",

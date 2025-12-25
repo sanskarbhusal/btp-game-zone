@@ -5,7 +5,7 @@
   "releaseDate": "2025-04-18",
   "description": "Space Invader is a classic-style shooter where you defend from waves of alien invaders.\nShoot down enemies, avoid incoming fire, and kill alieans to survive.\nRelive the arcade nostalgia with a modern twist.",
   "gameControl": "Use Left and Right Arrow keys to move spaceship.\nPress Spacebar to shoot.",
-  "url": "http://space-invader-ec880b.pages.bajratechnologies.com/",
+  "url": "https://space-invader-ec880b.pages.bajratechnologies.com/",
   "developer": "ram_timalsina",
   "batchName": "Neptune",
   "stackName": "QA",

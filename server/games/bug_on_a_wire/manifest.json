@@ -5,7 +5,7 @@
   "releaseDate": "2025-05-01",
   "description": "Bug on a Wire is an exciting and fastpaced game where you control a small bug navigating a dangerous wire Your goal is to help the bug move left right up and down and space could jump over the obstacles to avoid a variety of obstacles that appear along the way Game Mechanics Movement The bug moves across the wire using simple keyboard controls or touch controls depending on your setup You can move the bug in all directionsleft right up and downon the wire Obstacles As you progress various obstacles will appear on the wire The key is to avoid them while staying on the wire Increasing Difficulty The game becomes progressively more difficult as you survive longer with more obstacles and faster speeds making the challenge even greater Objective Your objective is to survive for as long as possible avoiding obstacles and mastering the controls The longer you stay alive the higher your score becomes",
   "gameControl": "UP DOWN  LEFT  RIGHT Arrows for directions , SPACE For Jumping",
-  "url": "http://btp-j-25-03.pages.bajratechnologies.com/angular/sadip/bugonawire/",
+  "url": "https://btp-j-25-03.pages.bajratechnologies.com/angular/sadip/bugonawire/",
   "developer": "Sadip Khadka",
   "batchName": "Neptune",
   "stackName": "Angular",
