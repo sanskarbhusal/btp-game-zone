@@ -66,12 +66,17 @@
           },
         }
       );
-
       if (!res.ok) {
         const errorData = await res.json();
+        if (res.status == 401) {
+          localStorage.removeItem("auth-token");
+          localStorage.removeItem("email");
+          localStorage.removeItem("username");
+          localStorage.removeItem("user-id");
+          window.location.href = ("../pages/login")
+        }
         throw new Error(errorData.message || "Failed to fetch user details");
       }
-
       const userData = await res.json();
       const usernameInput = document.getElementById("username");
       if (userData.data.username) {
