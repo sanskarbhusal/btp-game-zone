@@ -409,6 +409,7 @@ li {
 }
 
 .esc-hint {
+  display: none;
   position: fixed;
   bottom: 80px;
   left: 50%;
@@ -424,6 +425,7 @@ li {
 }
 
 .esc-hint.show {
+  display: none;
   opacity: 0.8;
 }
 

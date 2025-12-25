@@ -204,8 +204,8 @@ const gameCtrl = document.querySelector(
 
 // Press esc key to exit
 const escHint = document.createElement("div");
-escHint.className = "esc-hint";
-escHint.textContent = "Press ESC to exit full view mode";
+escHint.className = "";
+escHint.textContent = "";
 document.body.appendChild(escHint);
 
 // Fullscreen on and off
