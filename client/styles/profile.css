@@ -113,13 +113,15 @@ button .icon {
   flex-direction: row ;
   justify-content: space-between;
   align-items: center;
-  height: 6rem;
+  flex-wrap: wrap;
+  /* height: 6rem; */
 }
 
 .milestone{
   display: flex;
   flex-direction: column;
-  min-width: 30%;
+  flex: 2;
+  /* min-width: 30%; */
   gap: 1rem;
   
 }
@@ -142,6 +144,7 @@ button .icon {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  position: relative;
   width: 50%;
 }
 .milestone-progress-bar {
@@ -552,9 +555,63 @@ h2 {
   .game-collection {
     order: 2;
   }
-  .game-collection {
+  .main-content {
     flex: 0 0 100%;
   }
+  .milestone-modal-content {
+    width: 90%;
+  }
+
+  .milestone-tab-buttons {
+    gap: 1rem;
+    margin-bottom: 1rem;
+    button{
+      padding: 0.25rem 0.75rem;
+      border: #D4D4D4 solid 1px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      border-radius: 4px;
+    }
+  }
+
+  .milestone-card {
+    display: flex;
+  }
+
+  .milestone {
+    order: 1;
+    flex: 1;
+  }
+
+  .milestone-star-rating {
+    order: 2;
+    flex: 0 0 auto;
+  }
+
+  .milestone-progress {
+    order: 3;
+    flex: 0 0 100%;
+    margin-top: 10px;
+  }
+
+  .milestone-progress-bar {
+    width: 100%;
+  }
+
+  .milestone-progress > div:first-child {
+    top: 8px;
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 20px;
+    color: grey;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  
 }
 
 @media screen and (max-width: 1150px) {
