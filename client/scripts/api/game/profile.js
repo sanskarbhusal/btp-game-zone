@@ -79,7 +79,7 @@ async function loadUserStats() {
     const data = await response.json();
     console.log(data.data);
     gamesPlayed.innerText = data.data.playedGamesCount;
-    playStreak.innerText = data.data.streak;
+    playStreak.innerText = `${data.data.streak} days`;
     favouriteGames.innerText = data.data.favoriteGamesCount;
   } catch (error) {
     console.error("Error loading user stats:", error);
