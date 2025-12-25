@@ -79,7 +79,20 @@ async function loadUserStats() {
     const data = await response.json();
     console.log(data.data);
     gamesPlayed.innerText = data.data.playedGamesCount;
-    playStreak.innerText = `${data.data.streak} days`;
+    
+    streakSuffix = "days"
+    streakValue = data.data.streak
+
+    if ((streakValue === undefined) || (streakValue === null)){
+       //this ensures that the streak remains 0 even if the vlaue is undefiend or null
+       streakValue = 0
+       console.log("Streak count is undefined or null")
+    }
+    else if (streakValue == 1){
+        streakSuffix = "day"
+    }    
+    playStreak.innerText = `${streakValue} ${streakSuffix}`;
+    
     favouriteGames.innerText = data.data.favoriteGamesCount;
   } catch (error) {
     console.error("Error loading user stats:", error);
