@@ -82,7 +82,6 @@ async function loadUserStats() {
     
     streakSuffix = "days"
     streakValue = data.data.streak
-    streakValue = null
 
     if ((streakValue === undefined) || (streakValue === null)){
        //this ensures that the streak remains 0 even if the vlaue is undefiend or null
