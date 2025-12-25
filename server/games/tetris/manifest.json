@@ -5,7 +5,7 @@
   "releaseDate": "2025-08-06",
   "description": "Tetris is a classic puzzle game where players must arrange falling blocks, called tetrominoes, to create and clear complete horizontal lines. As lines are cleared, the game speeds up, increasing difficulty. The goal is to prevent the blocks from stacking to the top of the screen for as long as possible.",
   "gameControl": "Use arrow up left and right for shape rotation, arrow down for pulling the shape in pace",
-  "url": "http://tetris-game-306d7e.pages.bajratechnologies.com/",
+  "url": "https://tetris-game-306d7e.pages.bajratechnologies.com/",
   "developer": "Nischal",
   "batchName": "Bajra-Bali",
   "stackName": "React",

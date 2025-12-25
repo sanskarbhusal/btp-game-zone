@@ -5,7 +5,7 @@
   "releaseDate": "2025-04-07",
   "description": "Skittish is a fast-paced arcade game where you play as a clever cat dodging dogs and leaping across logs to stay alive. Inspired by classic Frogger mechanics, the game features real-time action, rising difficulty, and charming animal-themed visuals. Test your reflexes and see how long you can survive the chaos!",
   "gameControl": "Use arrow keys to move the cat in all directions",
-  "url": "http://btp-j-25-03.pages.bajratechnologies.com/ror/sabin/sheepish-skittish/",
+  "url": "https://btp-j-25-03.pages.bajratechnologies.com/ror/sabin/sheepish-skittish/",
   "developer": "Sabin Thapa",
   "batchName": "Neptune",
   "stackName": "Ruby on Rails",

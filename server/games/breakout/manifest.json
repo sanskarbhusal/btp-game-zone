@@ -5,7 +5,7 @@
   "releaseDate": "2025-05-01",
   "description": "Breakout is a classic arcade game where you bounce a ball to smash through colorful brick walls.\nUse your paddle to keep the ball in play and clear all bricks to advance to higher levels.\nTest your precision and reflexes in this timeless brick-breaking experience.",
   "gameControl": "Use A and D keys or Left/Right Arrow keys to move the paddle.\nOn mobile, swipe left or right to control the paddle movement.",
-  "url": "http://btp-j-25-03.pages.bajratechnologies.com/qa/saumya-neupane/breakout-game/",
+  "url": "https://btp-j-25-03.pages.bajratechnologies.com/qa/saumya-neupane/breakout-game/",
   "developer": "saumya",
   "batchName": "Neptune",
   "stackName": "Quality Assurance",
