@@ -181,17 +181,19 @@ export const saveStreak = async (userId) => {
   );
 };
 
-export const incrementPlayCount = async  (gameId) => {
+export const incrementPlayCount = async  (gameId, userId) => {
   const query = `
-    UPDATE games
-    SET play_count = play_count + 1,
-        updated_at = CURRENT_TIMESTAMP
-    WHERE id = $1
+    INSERT INTO game_user_plays (game_id, user_id, play_count)
+    VALUES ($1, $2, 1)
+    ON CONFLICT (game_id, user_id)
+    DO UPDATE SET
+      play_count = game_user_plays.play_count + 1,
+      updated_at = CURRENT_TIMESTAMP
     RETURNING play_count;
   `;
 
   try {
-    const result = await pool.query(query, [gameId]);
+    const result = await pool.query(query, [gameId, userId]);
     return result.rows[0]; // returns the updated play_count
   } catch (err) {
     console.error('Error incrementing play_count:', err);
