@@ -202,8 +202,8 @@ if (similarGamesId && similarGamesId.success) {
 
 async function getData(url) {
   try {
-    const response = await fetch(url);
-    const gameDetails = await response.json();
+    const response = await fetchWithAuth(url);
+    const gameDetails = response;
     console.log({ gameDetails });
     return gameDetails;
   } catch (error) {
