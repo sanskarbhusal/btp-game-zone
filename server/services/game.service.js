@@ -3,7 +3,9 @@ import {
   getGameByIdDb,
   getGamesByIdsDb,
 } from "../queries/game.db.js";
+import pool from "../config/db.js";
 
+// const result = await pool.query(query, values);
 import { ErrorHandler } from "../helpers/error.js";
 
 class GameService {
@@ -47,6 +49,24 @@ class GameService {
     } catch (error) {
       throw new ErrorHandler(error.statusCode, error.message);
     }
+  }
+
+  async getPlayCountById(id, userId) {
+    const query = `
+      SELECT play_count AS play_count
+    FROM game_play_count
+    WHERE game_id = $1 AND user_id = $2
+    LIMIT 1;`;
+
+    try {
+      const result = await pool.query(query, [id, userId]);
+      return result.rows; // returns the updated play_count
+    } catch (err) {
+      console.error('Error incrementing play_count:', err);
+      throw err;
+    }
+
+
   }
 
   async getSuggestedGames(id) {

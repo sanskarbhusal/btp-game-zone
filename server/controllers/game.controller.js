@@ -204,6 +204,17 @@ const getGameById = async (req, res) => {
   }
 };
 
+const getGamePlayCount = async (req, res) => {
+  const { id } = req.params;
+  const userId = req.userId;
+  try {
+    const results = await gameService.getPlayCountById(id, userId);
+    return res.status(200).json(results);
+  } catch (error) {
+    throw new ErrorHandler(error.statusCode, error.message);
+  }
+};
+
 const getSuggestedGames = async (req, res) => {
   const { id } = req.params;
   try {
@@ -251,7 +262,7 @@ const setGameCount = async(req, res) => {
     const id = parseInt(req.params.id, 10); 
     const userId = req.userId;
     await setOnFavorite(userId, id);
-    const setPlayCount = await incrementPlayCount(id);
+    const setPlayCount = await incrementPlayCount(id, userId);
     if(setPlayCount){
       res.status(200).json({
         success: true,
@@ -278,4 +289,5 @@ export {
   getRecentlyPlayedGames,
   setStreak,
   setGameCount,
+  getGamePlayCount
 };

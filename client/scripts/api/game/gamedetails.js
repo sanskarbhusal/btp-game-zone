@@ -1,3 +1,4 @@
+AUTH_TOKEN = localStorage.getItem("auth-token");
 function capitalizeWords(str) {
   return str
     .split(" ")
@@ -5,14 +6,33 @@ function capitalizeWords(str) {
     .join(" ");
 }
 
+// Fetch with auth header
+async function fetchWithAuth(url) {
+    const response = await fetch(url, {
+        headers: {
+            'auth-token': AUTH_TOKEN
+        }
+    });
+    if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    return response.json();
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   // Game Route
   const urlParams = new URLSearchParams(window.location.search);
   const id = urlParams.get("id");
   const url = `${window.btp_config.BTP_API_URL}/api/game/`;
+  const gameCountUrl = `${window.btp_config.BTP_API_URL}/api/game/playcount/`;
 
   // Fetch game data
   const gameDetails = await getData(url + id);
+  const gameCount = await fetchWithAuth(gameCountUrl + id);
+  let gamePlayCount = 0
+  if(gameCount.length != 0) {
+    gamePlayCount = gameCount[0].play_count
+  }
 
   // Dynamic game card details for head__container
   const gameCardImage = document.querySelector(
@@ -130,7 +150,7 @@ if (similarGamesId && similarGamesId.success) {
     }
 
     developerName.textContent = capitalizeWords(gameDetails.developer_name);
-    playCount.textContent = gameDetails.play_count;
+    playCount.textContent = gamePlayCount;
     stackName.textContent = capitalizeWords(gameDetails.stack_name);
     batchName.textContent = capitalizeWords(gameDetails.batch_name);
     releasedDate.textContent = new Date(gameDetails.release_date)
@@ -183,7 +203,7 @@ if (similarGamesId && similarGamesId.success) {
 async function getData(url) {
   try {
     const response = await fetch(url);
-    const gameDetails = await response.json();
+    const gameDetails = response.json();
     console.log({ gameDetails });
     return gameDetails;
   } catch (error) {

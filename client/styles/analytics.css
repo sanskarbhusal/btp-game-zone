@@ -140,3 +140,15 @@ canvas {
   height: 100% !important;
   display: block;
 }
+.no-text{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.noChartMessage{
+  display: none;
+  font-size: 2rem;
+  justify-content: center;
+  color: red;
+}

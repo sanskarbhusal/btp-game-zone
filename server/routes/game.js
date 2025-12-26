@@ -2,6 +2,7 @@ import { Router } from "express";
 import {
   getAllGames,
   getGameById,
+  getGamePlayCount,
   getSuggestedGames,
   syncAllGames,
   setFavoriteGame,
@@ -22,6 +23,7 @@ router.put("/setcount/:id", verifyToken,setGameCount);
 router.post("/batch", verifyToken, getGamesByIds);
 router.get("/recently-played", verifyToken, getRecentlyPlayedGames);
 router.get("/:id",verifyToken, getGameById);
+router.get("/playcount/:id",verifyToken, getGamePlayCount);
 router.get("/suggested/:id",verifyToken, getSuggestedGames);
 router.get("/favorite/status", verifyToken, getFavoriteStatus);
 router.post("/favorite/:id", verifyToken, setFavoriteGame);

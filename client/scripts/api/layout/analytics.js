@@ -1,6 +1,7 @@
 const API_BASE = `${window.btp_config.BTP_API_URL}/api`;
 const AUTH_TOKEN = localStorage.getItem('auth-token');
 const userId = localStorage.getItem("user-id");
+const noMessage = document.getElementsByClassName("noChartMessage")[0];
 
 // Fetch with auth header
 async function fetchWithAuth(url) {
@@ -39,25 +40,27 @@ async function createPlayCountChart() {
         for (const game of games) {
             try {
                 const data = await fetchWithAuth(`${API_BASE}/game/${game.id}`);
-                if (data.play_count > 0) {
+                const gamePlayCount = await fetchWithAuth(`${API_BASE}/game/playcount/${game.id}`);
+                if (gamePlayCount.length == 0) {
+                    continue
+                }
+                totalPlayCount = gamePlayCount[0].play_count;
+
+                if (totalPlayCount > 0) {
                     gameData.push({
                         name: game.title || `Game ${game.id}`,
-                        count: data.play_count || 0
+                        count: totalPlayCount
                     });
 
-                     const batchNames = data.batch_name;
+                    const batchNames = data.batch_name;
                     // group play count based on batch
                     if (!batchCounts[batchNames]) {
                         batchCounts[batchNames] = 0;
                     }
-                    batchCounts[batchNames] += data.play_count;
+                    batchCounts[batchNames] += totalPlayCount;
                 }
             } catch (err) {
                 console.error(`Error fetching game ${game.id}:`, err);
-                gameData.push({
-                    name: game.title || `Game ${game.id}`,
-                    count: 0
-                });
             }
         }
 
@@ -73,41 +76,47 @@ async function createPlayCountChart() {
         });
 
         const ctx = document.getElementById('playCountChart').getContext('2d');
-        const responsiveConfig = {
-            responsive: true,
-            maintainAspectRatio: false,
-            resizeDelay: 200
-        };
+        if (gameData.length == 0) {
+            noMessage.style.display = "block";
+        }
+        else {
+            const responsiveConfig = {
+                responsive: true,
+                maintainAspectRatio: false,
+                resizeDelay: 200
+            };
 
-        new Chart(ctx, {
-            type: 'pie',
-            data: {
-                labels: gameNames,
-                datasets: [{
-                    label: 'Play Count',
-                    data: playCounts,
-                    backgroundColor: colors,
-                    borderColor: '#ffffff',
-                    borderWidth: 2
-                }]
-            },
-            options: {
-                ...responsiveConfig,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: 'right',
-                        labels: {
-                            boxWidth: 15,
-                            padding: 5,
-                            font: {
-                                size: 20
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: gameNames,
+                    datasets: [{
+                        label: 'Play Count',
+                        data: playCounts,
+                        backgroundColor: colors,
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    ...responsiveConfig,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'right',
+                            labels: {
+                                boxWidth: 15,
+                                padding: 5,
+                                font: {
+                                    size: 20
+                                }
                             }
                         }
                     }
                 }
-            }
-        });
+            });
+
+        }
 
         // chart2: total game played based on batch name
         const batchName = Object.keys(batchCounts);
@@ -117,7 +126,6 @@ async function createPlayCountChart() {
             const hue = (index * 360 / batchName.length) % 360;
             return `hsl(${hue}, 70%, 60%)`;
         });
-
 
         const ctx2 = document.getElementById('favouriteChart').getContext('2d');
         new Chart(ctx2, {
@@ -139,7 +147,7 @@ async function createPlayCountChart() {
                 }
             }
         });
-        
+
     } catch (error) {
         document.getElementById('playCountError').innerHTML =
             `<div class="error">Error loading play count data: ${error.message}</div>`;
