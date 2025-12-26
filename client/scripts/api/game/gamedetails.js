@@ -105,11 +105,11 @@ if (similarGamesId && similarGamesId.success) {
   // Containers
   if (gameDetails && breadcrumb) {
     breadcrumb.innerHTML = `
-      <a href="#" id="home">
-      <img src="../assets/icons/HomeOutlined.svg" alt="bread crumb home icon" >
+      <a href="/" id="home">
+      <img src="../assets/icons/HomeOutlined.svg" alt="breadcrumb home icon" >
       </a>
       <span>/</span>
-      <a href="#">${gameDetails.tags[1]}</a>
+      <span>${gameDetails.tags[0]}</span>
       <span>/</span>
       <span style="color: red">${capitalizeWords(gameDetails.title)}</span>`;
   }
