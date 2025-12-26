@@ -10,9 +10,9 @@ const router = Router();
 router.use(verifyToken);
 
 // Save new score
-router.post("/", saveGameScore);
+router.post("/",verifyToken, saveGameScore);
 
 // Get highest score for a specific game
-router.get("/highest/:game_id", getHighestScore);
+router.get("/highest/:game_id", verifyToken,getHighestScore);
 
 export default router;

@@ -5,11 +5,11 @@ import {
   getUserDetails,
 } from "../controllers/auth.controller.js";
 import imageUploadMiddleware from "../middlewares/multer.js";
-
+import verifyToken from "../middlewares/verifyToken.js"
 const router = Router();
 
 router.post("/signup", imageUploadMiddleware, createAccount);
 router.post("/login", login);
-router.get("/user/:id", getUserDetails);
+router.get("/user/:id",getUserDetails);
 
 export default router;
