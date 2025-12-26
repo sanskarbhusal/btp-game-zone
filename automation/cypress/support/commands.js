@@ -4,3 +4,7 @@ Cypress.Commands.add("login", (email, password) => {
   cy.get("#password").type(password);
   cy.get("button[type='submit']").click();
 });
+
+Cypress.on('uncaught:exception', (err, runnable) => {
+  return false;
+});

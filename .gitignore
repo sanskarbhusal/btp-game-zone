@@ -101,3 +101,4 @@ Thumbs.db
 #recommender
 /recommender/_pycache_
 /recommender/venv
+.vscode/
