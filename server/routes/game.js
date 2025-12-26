@@ -19,18 +19,18 @@ import verifyToken from "../middlewares/verifyToken.js";
 const router = Router();
 
 router.get("/", getAllGames);
-router.put("/setcount/:id", verifyToken,setGameCount);
+router.put("/setcount/:id", setGameCount);
 router.post("/batch", verifyToken, getGamesByIds);
 router.get("/recently-played", verifyToken, getRecentlyPlayedGames);
-router.get("/:id",verifyToken, getGameById);
-router.get("/playcount/:id",verifyToken, getGamePlayCount);
-router.get("/suggested/:id",verifyToken, getSuggestedGames);
+router.get("/:id", getGameById);
+router.get("/playcount/:id", getGamePlayCount);
+router.get("/suggested/:id", verifyToken, getSuggestedGames);
 router.get("/favorite/status", verifyToken, getFavoriteStatus);
 router.post("/favorite/:id", verifyToken, setFavoriteGame);
-router.get("/favorite/:id",verifyToken, getFavoriteGames);
+router.get("/favorite/:id", verifyToken, getFavoriteGames);
 router.post("/last-played/:id", verifyToken, setLastPlayedGame);
 
-router.get("/sync/games",verifyToken, syncAllGames);
+router.get("/sync/games", syncAllGames);
 router.put("/setstreak", verifyToken, setStreak);
 
 export default router;
