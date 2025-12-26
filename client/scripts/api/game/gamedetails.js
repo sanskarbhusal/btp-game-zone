@@ -81,7 +81,7 @@ if (similarGamesId && similarGamesId.success) {
 
   if (gameDetails) {
     const gameIframe = document.querySelector(".head__container iframe");
-    if (gameIframe) {
+    if (gameIframe && gameIframe.src !== gameDetails.game_url) {
       gameIframe.src = gameDetails.game_url;
     }
 
