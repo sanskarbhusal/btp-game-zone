@@ -54,7 +54,7 @@ class GameService {
   async getPlayCountById(id, userId) {
     const query = `
       SELECT play_count AS play_count
-    FROM game_user_plays
+    FROM game_play_count
     WHERE game_id = $1 AND user_id = $2
     LIMIT 1;`;
 
