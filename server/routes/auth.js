@@ -10,6 +10,6 @@ const router = Router();
 
 router.post("/signup", imageUploadMiddleware, createAccount);
 router.post("/login", login);
-router.get("/user/:id",getUserDetails);
+router.get("/user/:id", verifyToken, getUserDetails);
 
 export default router;
