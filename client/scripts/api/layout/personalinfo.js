@@ -128,56 +128,73 @@
       return;
     }
 
+    const dateError = document.getElementById("userdetails_birthdate_error");
+    dateError.textContent = "";
+    dateError.style.display = "none";
+
+    const birthYearVal = document.getElementById("birthyear").value;
+    const birthMonthVal = document.getElementById("birthmonth").value;
+    const birthDayVal = document.getElementById("birthday").value;
+
+    if (birthYearVal && birthMonthVal && birthDayVal) {
+      const year = parseInt(birthYearVal);
+      const month = parseInt(birthMonthVal) - 1;
+      const day = parseInt(birthDayVal);
+
+      const selectedDate = new Date(year, month, day);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const isValidDate = selectedDate.getFullYear() === year &&
+        selectedDate.getMonth() === month &&
+        selectedDate.getDate() === day;
+
+      if (!isValidDate) {
+        dateError.textContent = "Please enter a valid calendar date.";
+        dateError.style.display = "block";
+        return;
+      }
+
+      if (selectedDate >= today) {
+        dateError.textContent = "Date of birth must be before today.";
+        dateError.style.display = "block";
+        return;
+      }
+    } else {
+      dateError.textContent = "Please complete all birthday fields.";
+      dateError.style.display = "block";
+      return;
+    }
+
     try {
       const formData = new FormData();
-
-      let birthDay = "";
-      let birthMonth = "";
-      let birthYear = "";
 
       for (const input of inputs) {
         const fieldName = input.name || input.id;
 
-        if (fieldName === "birthday") birthDay = input.value;
-        if (fieldName === "birthmonth") birthMonth = input.value;
-        if (fieldName === "birthyear") birthYear = input.value;
+        if (["birthday", "birthmonth", "birthyear"].includes(fieldName)) continue;
 
         if (input.type === "file") {
           if (input.files && input.files.length > 0) {
             formData.append("image", input.files[0]);
-          } else if (existingProfilePicture) {
-            // convert base64 string to Blob
+          } else if (existingProfilePicture && existingProfilePicture.startsWith("data:")) {
             const byteString = atob(existingProfilePicture.split(",")[1]);
-            const mimeString = existingProfilePicture
-              .split(",")[0]
-              .split(":")[1]
-              .split(";")[0];
+            const mimeString = existingProfilePicture.split(",")[0].split(":")[1].split(";")[0];
             const ab = new ArrayBuffer(byteString.length);
             const ia = new Uint8Array(ab);
             for (let i = 0; i < byteString.length; i++) {
               ia[i] = byteString.charCodeAt(i);
             }
             const blob = new Blob([ab], { type: mimeString });
-            formData.append(
-              "image",
-              blob,
-              existingProfilePictureName || "profile.png"
-            );
+            formData.append("image", blob, existingProfilePictureName || "profile.png");
           }
-        } else if (
-          !["birth-day", "birth-month", "birth-year"].includes(fieldName)
-        ) {
+        } else {
           formData.append(fieldName, input.value);
         }
       }
 
-      if (birthYear && birthMonth && birthDay) {
-        const formattedDOB = `${birthYear}-${birthMonth.padStart(
-          2,
-          "0"
-        )}-${birthDay.padStart(2, "0")}`;
-        formData.append("date_of_birth", formattedDOB);
-      }
+      const formattedDOB = `${birthYearVal}-${birthMonthVal.padStart(2, "0")}-${birthDayVal.padStart(2, "0")}`;
+      formData.append("date_of_birth", formattedDOB);
 
       const res = await fetch(
         `${window.btp_config.BTP_API_URL}/api/user/update`,
