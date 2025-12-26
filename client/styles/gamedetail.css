@@ -76,6 +76,7 @@ li {
   color: #777;
   font-size: 0.875rem;
   gap: 1.2rem;
+  margin-left: 17px;
 }
 
 .breadcrumb a {
