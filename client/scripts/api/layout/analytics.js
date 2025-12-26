@@ -80,7 +80,6 @@ async function createPlayCountChart() {
             noMessage.style.display = "block";
         }
         else {
-            noMessage.style.display = "none";
             const responsiveConfig = {
                 responsive: true,
                 maintainAspectRatio: false,
