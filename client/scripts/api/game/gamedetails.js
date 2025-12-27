@@ -28,10 +28,21 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // Fetch game data
   const gameDetails = await getData(url + id);
-  const gameCount = await fetchWithAuth(gameCountUrl + id);
-  let gamePlayCount = 0
-  if(gameCount.length != 0) {
-    gamePlayCount = gameCount[0].play_count
+
+  // Fetch game play count
+  let gamePlayCount;
+  if (AUTH_TOKEN == null){
+    gamePlayCount = 0
+  }
+  else{
+    const gameCount = await fetchWithAuth(gameCountUrl + id);
+    if(gameCount.length != 0) {
+      gamePlayCount = gameCount[0].play_count;
+    }
+    else{
+      gamePlayCount = 0;
+    }
+
   }
 
   // Dynamic game card details for head__container
