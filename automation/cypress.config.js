@@ -2,14 +2,14 @@ const { defineConfig } = require("cypress");
 
 module.exports = defineConfig({
   e2e: {
-    baseUrl: "http://127.0.0.1:5500",
+    baseUrl: "http://127.0.0.1:8080",
     env: {
       loginUrl: "/client/pages/login.html",
     },
     setupNodeEvents(on, config) {
       return config;
     },
-    pageLoadTimeout: 10000,
-    defaultCommandTimeout: 8000,
+    pageLoadTimeout: 5000,
+    defaultCommandTimeout: 1000,
   },
 });
