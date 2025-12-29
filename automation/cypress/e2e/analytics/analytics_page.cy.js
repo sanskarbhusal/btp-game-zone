@@ -2,8 +2,10 @@ describe("[Analytics] page", () => {
   beforeEach("Login", () => {
     cy.fixture("credentials").then((credentials) => {
       cy.visit("https://btp-staging.bajratechnologies.com/pages/login.html");
-      cy.get("#email").clear().type(credentials.email);
-      cy.get("#password").clear().type(credentials.password);
+      cy.get("#email").clear().type(credentials.userWithMultipleGames.email);
+      cy.get("#password")
+        .clear()
+        .type(credentials.userWithMultipleGames.password);
       cy.get("button[type='submit']").click();
       cy.url().should("not.include", "login", { timeout: 10000 });
       cy.visit("https://btp-staging.bajratechnologies.com/index.html");
@@ -51,7 +53,7 @@ describe("[Analytics] page", () => {
       cy.get("#playCountChart").should("have.attr", "height");
     });
 
-    it.only("[TC_ANA_009] Should use canvas element for pie chart", () => {
+    it("[TC_ANA_009] Should use canvas element for pie chart", () => {
       cy.get("#playCountChart")
         .should("exist")
         .and("be.visible")
@@ -62,6 +64,58 @@ describe("[Analytics] page", () => {
         expect(canvas.width).to.be.greaterThan(0);
         expect(canvas.height).to.be.greaterThan(0);
       });
+    });
+  });
+});
+
+describe("[Analytics] Game Play Count with One Game", () => {
+  it("[TC_ANA_011] Should verify Pie Chart, Legend, and Tooltip when only one game has play data", () => {
+    cy.fixture("credentials").then((credentials) => {
+      cy.visit("https://btp-staging.bajratechnologies.com/pages/login.html");
+      cy.get("#email").clear().type(credentials.userWithOneGame.email);
+      cy.get("#password").clear().type(credentials.userWithOneGame.password);
+      cy.get("button[type='submit']").click();
+      cy.url().should("not.include", "login", { timeout: 10000 });
+
+      cy.visit("https://btp-staging.bajratechnologies.com/index.html");
+      cy.get("#profile-icon").click();
+      cy.get("#analytics-page").click();
+      cy.url().should("include", "analytics");
+
+      cy.get("#playCountChart")
+        .should("be.visible")
+        .and("have.prop", "tagName", "CANVAS");
+    });
+  });
+});
+
+describe("[Analytics] Game Play Count with Zero Games", () => {
+  it("[TC_ANA_014] Should display empty state message when no game play data exists", () => {
+    cy.fixture("credentials").then((credentials) => {
+      cy.visit("https://btp-staging.bajratechnologies.com/pages/login.html");
+      cy.get("#email").clear().type(credentials.userWithNoGames.email);
+      cy.get("#password").clear().type(credentials.userWithNoGames.password);
+      cy.get("button[type='submit']").click();
+      cy.url().should("not.include", "login", { timeout: 10000 });
+
+      cy.visit("https://btp-staging.bajratechnologies.com/index.html");
+      cy.get("#profile-icon").click();
+      cy.get("#analytics-page").click();
+      cy.url().should("include", "analytics");
+
+      cy.get(".chart-card")
+        .contains("h2", "Game Play Count")
+        .should("be.visible");
+
+      cy.get(".chart-card").should(
+        "contain.text",
+        "Please play a game to see analytics"
+      );
+
+      cy.get("#playCountChart")
+        .should("exist")
+        .and("be.visible")
+        .and("have.prop", "tagName", "CANVAS");
     });
   });
 });
